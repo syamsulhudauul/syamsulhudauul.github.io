@@ -348,14 +348,18 @@
       margin: 0 auto 22px;
     }
   </style>
-  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-consultation">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-clay">
 </head>
 <body>
 
   <div class="container" id="top">
     <!-- Nav Bar -->
     <header class="nav">
-      <div class="nav-brand"><a href="#top">⚡ Syamsul Huda (Uul)</a></div>
+      <div class="nav-brand">
+        <a href="#top" id="umkm-brand" aria-label="Syamsul Huda (Uul) — beranda">
+          <img src="/static/art/umkm-hero.webp" width="1408" height="768" alt="">
+        </a>
+      </div>
       <nav class="site-links" aria-label="Main navigation"><a href="#layanan" data-i18n="navServices"></a><a href="#contact" data-i18n="navContact"></a></nav>
       <div class="nav-right">
         <div class="lang-toggle" role="group" aria-label="Language">
@@ -383,31 +387,6 @@
         </div>
       </div>
     </section>
-  <!-- 3D mascot stage: Three.js (cdnjs), procedural geometry, no model files -->
-      <section class="mascot-stage" id="stage" aria-label="Trio karakter 3D interaktif">
-        <canvas id="stage3d" aria-hidden="true"></canvas>
-        <div class="stage-fallback" aria-hidden="true">
-          <img src="/bisnis/bot.webp" alt="" width="240" height="240">
-          <img src="/bisnis/uul.webp" alt="" width="240" height="240">
-          <img src="/bisnis/gear.webp" alt="" width="240" height="240">
-        </div>
-        <div class="stage-tag" data-i18n="stageTag">Gerakkan kursor · sentuh · klik karakter</div>
-        <div class="stage-status" id="stageStatus" role="status"></div>
-        <div class="trio">
-          <div class="char bot">
-            <div class="bubble" id="bubbleBot" aria-hidden="true"></div>
-            <button type="button" class="label" id="btnBot" aria-label="Chat-Bot, maskot layanan pelanggan">Chat-Bot <small data-i18n="lblBot"></small></button>
-          </div>
-          <div class="char uul">
-            <div class="bubble" id="bubbleUul" aria-hidden="true"></div>
-            <button type="button" class="label" id="btnUul" aria-label="Uul, AI builder">Uul <small data-i18n="lblUul"></small></button>
-          </div>
-          <div class="char gear">
-            <div class="bubble" id="bubbleGear" aria-hidden="true"></div>
-            <button type="button" class="label" id="btnGear" aria-label="Workflow-Gear, maskot otomasi">Workflow-Gear <small data-i18n="lblGear"></small></button>
-          </div>
-        </div>
-      </section>
 
     <div id="layanan">
       <section class="solution-card" id="chat" aria-labelledby="chat-title">
@@ -508,6 +487,33 @@
         <img src="/static/art/uul-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
       </div>
     </section>
+    <details class="mascot-archive" id="mascot-archive">
+      <summary data-i18n="archiveTitle">Arsip maskot 3D</summary>
+      <section class="mascot-stage" id="stage" aria-label="Trio karakter 3D interaktif">
+        <canvas id="stage3d" aria-hidden="true"></canvas>
+        <div class="stage-fallback" aria-hidden="true">
+          <img src="/bisnis/bot.webp" alt="" width="240" height="240">
+          <img src="/bisnis/uul.webp" alt="" width="240" height="240">
+          <img src="/bisnis/gear.webp" alt="" width="240" height="240">
+        </div>
+        <div class="stage-tag" data-i18n="stageTag">Gerakkan kursor · sentuh · klik karakter</div>
+        <div class="stage-status" id="stageStatus" role="status"></div>
+        <div class="trio">
+          <div class="char bot">
+            <div class="bubble" id="bubbleBot" aria-hidden="true"></div>
+            <button type="button" class="label" id="btnBot" aria-label="Chat-Bot, maskot layanan pelanggan">Chat-Bot <small data-i18n="lblBot"></small></button>
+          </div>
+          <div class="char uul">
+            <div class="bubble" id="bubbleUul" aria-hidden="true"></div>
+            <button type="button" class="label" id="btnUul" aria-label="Uul, AI builder">Uul <small data-i18n="lblUul"></small></button>
+          </div>
+          <div class="char gear">
+            <div class="bubble" id="bubbleGear" aria-hidden="true"></div>
+            <button type="button" class="label" id="btnGear" aria-label="Workflow-Gear, maskot otomasi">Workflow-Gear <small data-i18n="lblGear"></small></button>
+          </div>
+        </div>
+      </section>
+    </details>
     </main>
   </div>
 
@@ -520,6 +526,8 @@
     "h1": "Jawab chat pelanggan dan <span>rapikan pesanan toko.</span>",
     "sub": "Saya Syamsul Huda. Mulai dari satu pekerjaan rutin di toko Anda, seperti menjawab pertanyaan stok atau mencatat pesanan dari chat.",
     "stageTag": "Pilih karakter untuk berkenalan",
+    "archiveTitle": "Arsip maskot 3D",
+    "brandAria": "Syamsul Huda (Uul) — beranda",
     "lblBot": "· Layanan pelanggan",
     "lblUul": "· AI Builder",
     "lblGear": "· Otomasi",
@@ -624,6 +632,8 @@
     "h1": "Answer customer chats and <span>keep orders organised.</span>",
     "sub": "I’m Syamsul Huda. Start with one routine job in your shop, such as answering stock questions or recording orders from chat.",
     "stageTag": "Select a character to meet them",
+    "archiveTitle": "3D mascot archive",
+    "brandAria": "Syamsul Huda (Uul) — home",
     "lblBot": "· Customer support",
     "lblUul": "· AI Builder",
     "lblGear": "· Automation",
@@ -784,6 +794,7 @@
       document.title = t.title;
       document.getElementById('stage').setAttribute('aria-label', t.stageAria);
       document.querySelector('.lang-toggle').setAttribute('aria-label', t.langAria);
+      document.getElementById('umkm-brand').setAttribute('aria-label', t.brandAria);
       document.getElementById('btnBot').setAttribute('aria-label', t.botAria);
       document.getElementById('btnUul').setAttribute('aria-label', t.uulAria);
       document.getElementById('btnGear').setAttribute('aria-label', t.gearAria);
@@ -807,9 +818,8 @@
   </script>
 
   <!-- 3D mascot stage: Three.js r128 (open source, MIT) from cdnjs; all geometry is procedural -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
   <script>
-  (() => {
+  (async () => {
     'use strict';
     const $ = id => document.getElementById(id);
     const stage = $('stage'), cv = $('stage3d');
@@ -833,6 +843,30 @@
     const buttons = { uul: $('btnUul'), bot: $('btnBot'), gear: $('btnGear') };
     let onPoke = key => say(key, nextLine(key));
     Object.keys(buttons).forEach(k => buttons[k].addEventListener('click', () => onPoke(k)));
+
+    const archive = $('mascot-archive');
+    await new Promise(resolve => {
+      function onOpen() {
+        if (!archive.open || motionPreference.matches) return;
+        archive.removeEventListener('toggle', onOpen);
+        motionPreference.removeEventListener('change', onOpen);
+        resolve();
+      }
+      archive.addEventListener('toggle', onOpen);
+      motionPreference.addEventListener('change', onOpen);
+      onOpen();
+    });
+
+    const loaded = await new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      script.integrity = 'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';
+      script.crossOrigin = 'anonymous';
+      script.addEventListener('load', () => resolve(true), { once: true });
+      script.addEventListener('error', () => resolve(false), { once: true });
+      document.head.append(script);
+    });
+    if (!loaded) return;
 
     /* ---------- WebGL bootstrap ---------- */
     let renderer;
