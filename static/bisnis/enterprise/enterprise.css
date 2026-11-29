@@ -1,0 +1,44 @@
+.enterprise-page { --maxw: 1120px; }
+.enterprise-page .topbar { border-bottom: 1px solid var(--line); gap: .8rem; }
+.enterprise-page .topbar nav { margin-inline-start: auto; }
+.enterprise-page .locale { display: flex; gap: 3px; }
+.enterprise-page .locale button {
+  min-width: 42px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.enterprise-page .locale button[aria-pressed="true"] { background: #17382b; color: #fff; }
+.enterprise-page :where(a, button):focus-visible { outline: 3px solid #ad7225; outline-offset: 3px; }
+.enterprise-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 68px); align-items: center; padding-top: clamp(3rem, 8vw, 6rem); }
+.enterprise-hero h1 { max-width: 19ch; text-wrap: balance; }
+.enterprise-kicker { color: #116b48; font-weight: 800; font-size: .875rem; letter-spacing: .07em; text-transform: uppercase; }
+.architecture {
+  margin: 0;
+  padding: clamp(16px, 4vw, 30px);
+  border-radius: 20px;
+  color: #f6f8f2;
+  background: radial-gradient(ellipse at top right, #31584a, #172e26 70%);
+  box-shadow: 0 16px 32px -22px #17382b;
+}
+.architecture figcaption { color: #f5d38b; font-weight: 800; }
+.architecture ol { list-style: none; padding: 0 0 0 8px; margin: 16px 0 0; }
+.architecture li { position: relative; padding: 10px 12px; border-inline-start: 1px solid #a5c9b4; }
+.architecture li::before { content: ''; position: absolute; inset: 17px auto auto -4px; width: 7px; height: 7px; border-radius: 50%; background: #f5d38b; }
+.enterprise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+.enterprise-grid article { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 20px; }
+.enterprise-grid article p { color: var(--muted); margin: 0; }
+.enterprise-grid article a { color: #116b48; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.enterprise-contact { padding: clamp(24px, 5vw, 46px); background: #f9edcf; border: 1px solid #e3d0a1; border-radius: 20px; }
+.enterprise-contact p { max-width: 62ch; }
+@media (max-width: 760px) {
+  .enterprise-page .topbar { flex-wrap: wrap; }
+  .enterprise-page .topbar nav { order: 3; width: 100%; margin: 0; flex-wrap: wrap; gap: .55rem .9rem; }
+  .enterprise-page .locale { margin-inline-start: auto; }
+  .enterprise-hero, .enterprise-grid { grid-template-columns: minmax(0, 1fr); }
+}

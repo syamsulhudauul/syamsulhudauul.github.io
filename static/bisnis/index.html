@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="canonical" href="https://syamsulhudauul.github.io/bisnis/">
-  <title>Syamsul Huda — Solusi AI & Otomasi Alur Bisnis</title>
+  <title>Syamsul Huda | AI dan otomasi untuk UMKM</title>
   <style>
     :root {
       --bg: #fffdf9;
@@ -83,7 +83,6 @@
     .audience-card:hover,.audience-card:focus-visible { transform:translateY(-3px); box-shadow:0 14px 32px rgba(41,50,38,.13); outline:2px solid #147d52; outline-offset:3px; }
     .audience-image { width:100%; height:120px; object-fit:cover; object-position:center 47%; border-radius:12px; margin-bottom:18px; }
     .audience-card.enterprise { background:#f1f5eb; }
-    .path-kicker { color:#147d52; font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; }
     .audience-card h2 { margin:14px 0 8px; font-size:clamp(21px,3vw,28px); }
     .audience-card p { color:#475569; line-height:1.6; }
     .path-link { margin-top:auto; color:#116b48; font-weight:800; }
@@ -188,7 +187,7 @@
       .nav-brand { flex:1 1 auto; white-space:nowrap; }
       .nav-badge { display:none; }
       .nav-right { margin-left:auto; }
-      .site-links { order:3; margin:0; font-size:12px; }
+      .site-links { order:3; margin:0; font-size:12px; flex-wrap:wrap; gap: .25rem .7rem; }
       .lang-btn { padding:4px 8px; }
       .mascot-stage { height:clamp(260px, 78vw, 320px); }
       .trio { grid-template-columns:repeat(3,minmax(0,1fr)); }
@@ -328,8 +327,47 @@
     }
     .chip-btn:hover { background: var(--yellow); }
     .chip-btn[aria-pressed="true"] { background: #18372a; color: #fff; border-color: #18372a; }
-    .demo-output { background: #fff; padding: 10px 12px; border-radius: 10px; min-height: 106px; }
-    .sample-input { font-weight: 700; margin-bottom: 4px; }
+    .storyboard { margin-top: 14px; }
+    .storyboard figcaption, .quest-round { font-size: .875rem; font-weight: 800; }
+    .film-placeholder {
+      display: grid;
+      place-content: center;
+      gap: 4px;
+      min-height: 137px;
+      margin: 6px 0 14px;
+      padding: 16px;
+      border: 1px dashed #9dbaa8;
+      border-radius: 13px;
+      background: radial-gradient(ellipse at top, #315848, #152c25);
+      color: #fff;
+      text-align: center;
+    }
+    .film-icon { font-size: 2rem; line-height: 1; }
+    .storyboard ol { padding-inline-start: 21px; margin-top: 4px; }
+    .storyboard li + li { margin-top: 4px; }
+    .demo-disabled { margin-top: 17px; box-shadow: none; color: #45534b; background: #edece5; cursor: not-allowed; }
+    .demo-note { margin-top: 6px; color: var(--muted); font-size: .875rem; }
+    .activity-feed { list-style: none; border-radius: 12px; padding: 12px; background: #fff; }
+    .activity-feed li { position: relative; display: grid; padding: 4px 8px 8px 17px; border-inline-start: 2px solid #e5d1bc; }
+    .activity-feed li::before { content: ''; position: absolute; inset: 10px auto auto -5px; width: 8px; height: 8px; border-radius: 50%; background: #a25426; }
+    .activity-feed li span { color: var(--muted); }
+    .clue { padding: 12px 14px; margin: 5px 0 9px; border-radius: 12px; background: #dbeefb; }
+    .quest-round { color: #355466; }
+    .quest-query { margin: 4px 0; }
+    .quest-feedback { min-height: 3.25rem; color: #203f51; }
+    .quest-next { background: #fff; font: inherit; font-weight: 800; padding: 8px 13px; margin-top: 6px; }
+    .quest-solved .quest-feedback { font-weight: 700; color: #116b48; }
+    #catalogue-quest .companion-button {
+      width: 100%;
+      background: radial-gradient(ellipse at 15% 50%, #fff5cd, transparent 70%), #e8f4fc;
+      border-color: #90b1c5;
+    }
+    #catalogue-quest .companion-art { width: clamp(96px, 16vw, 152px); }
+    .quest-solved .companion.in-view .companion-art { animation: case-cracked .6s ease-out; }
+    @keyframes case-cracked {
+      35% { transform: translateY(-9px) rotate(-9deg); }
+      63% { transform: translateY(-3px) rotate(6deg); }
+    }
     .evidence ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 20px; }
     .evidence li { background: #f7faf6; border-radius: 12px; padding: 14px; }
     .evidence li a { color: #116b48; font-weight: 800; }
@@ -340,7 +378,8 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .companion.in-view .companion-art, [data-character="uul"].in-view .companion-art img { animation: none; }
+      .companion.in-view .companion-art, .quest-solved .companion.in-view .companion-art,
+      [data-character="uul"].in-view .companion-art img { animation: none; }
       .audience-card, .bubble, .btn { transition: none; }
       .audience-card:hover, .audience-card:focus-visible, .btn:hover { transform: none; }
     }
@@ -374,7 +413,7 @@
     <!-- Nav Bar -->
     <header class="nav">
       <div class="nav-brand"><a href="/" aria-label="Syamsul Huda portfolio">⚡ Syamsul Huda (Uul)</a></div>
-      <nav class="site-links" aria-label="Main navigation"><a href="#layanan" data-i18n="navServices"></a><a href="#contact" data-i18n="navContact"></a><a href="/" data-i18n="navPortfolio"></a></nav>
+      <nav class="site-links" aria-label="Main navigation"><a href="#layanan" data-i18n="navServices"></a><a href="#contact" data-i18n="navContact"></a><a href="/bisnis/enterprise/" data-i18n="navEnterprise"></a><a href="/" data-i18n="navPortfolio"></a></nav>
       <div class="nav-right">
         <div class="nav-badge" data-i18n="auth"></div>
         <div class="lang-toggle" role="group" aria-label="Language">
@@ -394,7 +433,7 @@
       <p class="hero-desc" data-i18n="sub"></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#contact" data-i18n="heroContact"></a>
-        <a class="btn btn-secondary" href="#bukti" data-i18n="heroWork"></a>
+        <a class="btn btn-secondary" href="#layanan" data-i18n="heroWork"></a>
       </div>
 
 
@@ -428,13 +467,12 @@
 
     <nav class="audience-paths" aria-label="Choose your business type">
       <a class="audience-card" href="#chat">
-        <img class="audience-image" src="/static/umkm-workflow-hero.jpg" alt="Pemilik kedai meninjau alur pesanan di tablet" loading="lazy"><span class="path-kicker" data-i18n="pathSmall"></span>
+        <img class="audience-image" src="/static/umkm-workflow-hero.jpg" alt="Pemilik kedai meninjau alur pesanan di tablet" loading="lazy">
         <h2 data-i18n="pathSmallTitle"></h2>
         <p data-i18n="pathSmallBody"></p>
         <span class="path-link" data-i18n="pathSmallLink"></span>
       </a>
-      <a class="audience-card enterprise" href="#bukti">
-        <span class="path-kicker" data-i18n="pathEnterprise"></span>
+      <a class="audience-card enterprise" href="/bisnis/enterprise/">
         <h2 data-i18n="pathEnterpriseTitle"></h2>
         <p data-i18n="pathEnterpriseBody"></p>
         <span class="path-link" data-i18n="pathEnterpriseLink"></span>
@@ -449,7 +487,7 @@
           <p data-i18n="s1sol"></p>
         </div>
         <div class="workflow-layout">
-          <div class="demo-box" data-demo="0">
+          <div class="demo-box">
             <div class="companion" data-character="bot">
               <button class="companion-button" type="button" aria-controls="chat-hint" aria-expanded="false">
                 <span class="companion-art" aria-hidden="true"><img src="/bisnis/bot.webp" alt="" width="240" height="240" loading="lazy"></span>
@@ -457,17 +495,15 @@
               </button>
               <p id="chat-hint" class="companion-hint" data-i18n="s1tip" hidden></p>
             </div>
-            <p class="demo-label" data-i18n="simLabel"></p>
-            <h3 data-i18n="tryChat"></h3>
-            <div class="chip-row">
-              <button type="button" class="chip-btn" aria-pressed="true"></button>
-              <button type="button" class="chip-btn" aria-pressed="false"></button>
-              <button type="button" class="chip-btn" aria-pressed="false"></button>
-            </div>
-            <div class="demo-output" role="status" aria-atomic="true">
-              <p class="sample-input"></p>
-              <p class="sample-output"></p>
-            </div>
+            <figure class="storyboard">
+              <figcaption data-i18n="videoLabel"></figcaption>
+              <div class="film-placeholder">
+                <span class="film-icon" aria-hidden="true">▤</span>
+                <p data-i18n="videoPending"></p>
+              </div>
+              <h3 data-i18n="filmTitle"></h3>
+              <ol><li data-i18n="frame1"></li><li data-i18n="frame2"></li><li data-i18n="frame3"></li></ol>
+            </figure>
           </div>
           <div class="workflow-features">
             <h3 data-i18n="features"></h3>
@@ -476,6 +512,8 @@
               <li data-i18n="s1r2" data-html></li>
               <li data-i18n="s1r3" data-html></li>
             </ul>
+            <button class="btn demo-disabled" type="button" disabled aria-describedby="wa-demo-status" data-i18n="waDemo"></button>
+            <p id="wa-demo-status" class="demo-note" data-i18n="waPending"></p>
           </div>
         </div>
       </section>
@@ -487,7 +525,7 @@
           <p data-i18n="s2sol"></p>
         </div>
         <div class="workflow-layout">
-          <div class="demo-box" data-demo="1">
+          <div class="demo-box" id="workflow-feed">
             <div class="companion" data-character="gear">
               <button class="companion-button" type="button" aria-controls="otomasi-hint" aria-expanded="false">
                 <span class="companion-art" aria-hidden="true"><img src="/bisnis/gear.webp" alt="" width="240" height="240" loading="lazy"></span>
@@ -495,16 +533,21 @@
               </button>
               <p id="otomasi-hint" class="companion-hint" data-i18n="s2tip" hidden></p>
             </div>
-            <p class="demo-label" data-i18n="simLabel"></p>
+            <p class="demo-label" data-i18n="feedLabel"></p>
             <h3 data-i18n="tryFlow"></h3>
             <div class="chip-row">
               <button type="button" class="chip-btn" aria-pressed="true"></button>
               <button type="button" class="chip-btn" aria-pressed="false"></button>
               <button type="button" class="chip-btn" aria-pressed="false"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
             </div>
-            <div class="demo-output" role="status" aria-atomic="true">
-              <p class="sample-input"></p>
-              <p class="sample-output"></p>
+            <div role="status" aria-atomic="true">
+              <ol class="activity-feed">
+                <li><strong data-i18n="feedStart"></strong><span></span></li>
+                <li><strong data-i18n="feedCheck"></strong><span></span></li>
+                <li><strong data-i18n="feedEnd"></strong><span></span></li>
+              </ol>
             </div>
           </div>
           <div class="workflow-features">
@@ -525,28 +568,30 @@
           <p data-i18n="s3sol"></p>
         </div>
         <div class="workflow-layout">
-          <div class="demo-box" data-demo="2">
+          <div class="demo-box" id="catalogue-quest">
             <div class="companion" data-character="uul">
               <button class="companion-button" type="button" aria-controls="katalog-hint" aria-expanded="false">
                 <span class="companion-art" aria-hidden="true">
                   <img src="/bisnis/uul.webp" alt="" width="240" height="240" loading="lazy">
                   <img class="companion-wave" src="/bisnis/uul-wave.webp" alt="" width="240" height="240" loading="lazy">
                 </span>
-                <span><strong>Uul</strong><span class="companion-action" data-i18n="tipButton"></span></span>
+                <span><strong>Uul</strong><span class="companion-action" data-i18n="questHint"></span></span>
               </button>
-              <p id="katalog-hint" class="companion-hint" data-i18n="s3tip" hidden></p>
+              <p id="katalog-hint" class="companion-hint" hidden></p>
             </div>
-            <p class="demo-label" data-i18n="simLabel"></p>
-            <h3 data-i18n="trySearch"></h3>
+            <p class="demo-label" data-i18n="questLabel"></p>
+            <div class="clue" role="status" aria-atomic="true">
+              <p class="quest-round"></p>
+              <h3 class="quest-query"></h3>
+            </div>
+            <p data-i18n="questPrompt"></p>
             <div class="chip-row">
-              <button type="button" class="chip-btn" aria-pressed="true"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
               <button type="button" class="chip-btn" aria-pressed="false"></button>
               <button type="button" class="chip-btn" aria-pressed="false"></button>
             </div>
-            <div class="demo-output" role="status" aria-atomic="true">
-              <p class="sample-input"></p>
-              <p class="sample-output"></p>
-            </div>
+            <p class="quest-feedback" role="status" aria-atomic="true"></p>
+            <button type="button" class="btn btn-secondary quest-next" data-i18n="questNext"></button>
           </div>
           <div class="workflow-features">
             <h3 data-i18n="features"></h3>
@@ -592,30 +637,30 @@
   <script>
   window.I18N = {
   "id": {
-    "title": "Syamsul Huda — Solusi AI & Otomasi Alur Bisnis",
-    "auth": "AI & otomasi alur kerja bisnis",
-    "heroBadge": "Solusi AI dan software untuk alur kerja bisnis",
-    "h1": "Jawab chat pelanggan, catat pesanan, dan <span>permudah pencarian produk.</span>",
-    "sub": "Saya Syamsul Huda, pengembang AI dan software. Saya membantu UMKM merapikan proses harian dan tim enterprise merancang integrasi dengan sistem yang sudah dipakai.",
+    "title": "Syamsul Huda | AI dan otomasi untuk UMKM",
+    "auth": "Untuk UMKM",
+    "heroBadge": "AI dan otomasi untuk UMKM",
+    "h1": "Layani pelanggan, catat pesanan, dan <span>temukan produk lebih mudah.</span>",
+    "sub": "Saya Syamsul Huda. Mulai dari satu tugas yang menyita waktu di toko atau bisnis Anda, seperti menjawab pertanyaan stok, merapikan pesanan, atau membantu pelanggan menemukan produk.",
     "stageTag": "Pilih karakter untuk berkenalan",
     "lblBot": "· Layanan pelanggan",
     "lblUul": "· AI Builder",
     "lblGear": "· Otomasi",
     "s1tag": "Penjualan & layanan pelanggan",
-    "s1title": "Asisten AI untuk chat pelanggan",
+    "s1title": "Jawab pertanyaan pelanggan",
     "s2tag": "Alur kerja & pencatatan",
-    "s2title": "Otomasi pesanan dan pencatatan",
+    "s2title": "Rapikan pekerjaan rutin",
     "s3tag": "Katalog & e-commerce",
-    "s3title": "Pencarian katalog dengan sinonim",
-    "s1sol": "Asisten percakapan dapat dirancang berdasarkan katalog, kebijakan, dan sumber data bisnis yang disepakati.",
+    "s3title": "Main tebak produk bersama Uul",
+    "s1sol": "Susun jawaban dari informasi toko Anda. Pertanyaan seperti retur dapat diteruskan ke staf yang bertanggung jawab.",
     "s1r1": "<strong>Respons pelanggan</strong> dengan informasi dari sumber yang ditentukan.",
     "s1r2": "<strong>Alur eskalasi</strong> untuk pertanyaan yang perlu ditangani manusia.",
     "s1r3": "<strong>Integrasi bertahap</strong> dengan kanal dan sistem yang digunakan.",
-    "s2sol": "Otomasi dapat menghubungkan input, validasi, pencatatan, dan notifikasi sesuai proses bisnis.",
+    "s2sol": "Hubungkan langkah yang berulang, seperti mencatat pesanan dari chat atau mengecek stok sebelum tutup toko.",
     "s2r1": "<strong>Pencatatan terstruktur</strong> ke spreadsheet atau sistem bisnis.",
     "s2r2": "<strong>Pemeriksaan dokumen</strong> dengan aturan yang ditinjau bersama.",
     "s2r3": "<strong>Jejak proses</strong> untuk membantu tim meninjau hasil.",
-    "s3sol": "Pencarian dapat dirancang untuk memahami variasi istilah dan sinonim dalam bahasa Indonesia.",
+    "s3sol": "Tebak produk dari cara pelanggan menyebutnya. Uul akan menunjukkan kenapa satu pilihan cocok.",
     "s3r1": "<strong>Pencarian katalog</strong> yang dapat dirancang untuk variasi istilah.",
     "s3r2": "<strong>Hasil relevan</strong> berdasarkan data dan kebutuhan pengguna.",
     "s3r3": "<strong>Integrasi pencarian</strong> dengan katalog produk.",
@@ -638,14 +683,12 @@
         "Otomasi dimulai dari proses Anda."
       ]
     },
-    "pathSmall": "Untuk UMKM",
-    "pathSmallTitle": "Mulai dari tugas yang sering diulang",
-    "pathSmallBody": "Bahas satu kebutuhan konkret, seperti menjawab pertanyaan stok di WhatsApp atau menyalin pesanan ke spreadsheet.",
-    "pathSmallLink": "Coba simulasi chat",
-    "pathEnterprise": "Untuk enterprise",
-    "pathEnterpriseTitle": "Rancang integrasi dengan sistem Anda",
-    "pathEnterpriseBody": "Petakan API, hak akses, dan cara mengevaluasi hasil sebelum menghubungkan AI ke katalog atau layanan internal.",
-    "pathEnterpriseLink": "Baca studi kasus teknis",
+    "pathSmallTitle": "Mulai dari chat yang sering berulang",
+    "pathSmallBody": "Lihat bagaimana pertanyaan stok, jam buka, atau retur bisa ditangani dengan jawaban yang sesuai.",
+    "pathSmallLink": "Lihat rancangan demo chat",
+    "pathEnterpriseTitle": "Mencari solusi untuk tim enterprise?",
+    "pathEnterpriseBody": "Lihat halaman khusus untuk integrasi, akses data, dan evaluasi sistem.",
+    "pathEnterpriseLink": "Ke layanan enterprise",
     "navServices": "Solusi",
     "stageAria": "Trio karakter 3D interaktif",
     "pathAria": "Pilih jalur bisnis",
@@ -657,7 +700,7 @@
     "navContact": "Kontak",
     "navPortfolio": "Portofolio",
     "heroContact": "Mulai konsultasi",
-    "heroWork": "Lihat studi kasus",
+    "heroWork": "Jelajahi contoh alur",
     "evidence": "Studi kasus terkait",
     "commerce": "Asisten belanja untuk marketplace bahan makanan",
     "commerceDesc": "Pencarian katalog, pengelolaan keranjang, dan streaming jawaban melalui layanan Go dan MCP.",
@@ -667,96 +710,127 @@
     "step1": "Ceritakan siapa yang menjalankan proses, kendalanya, dan hasil yang diinginkan.",
     "step2": "Kita petakan data, integrasi, serta langkah yang perlu ditinjau manusia.",
     "step3": "Jika cocok, kita sepakati ruang lingkup awal dan cara menilai hasilnya sebelum pengerjaan.",
-    "simLabel": "Simulasi dengan data contoh",
-    "tryChat": "Pilih pertanyaan pelanggan",
-    "tryFlow": "Pilih contoh pesanan",
-    "trySearch": "Pilih kueri katalog",
+    "tryFlow": "Pilih alur untuk melihat jejak proses",
     "features": "Fitur yang bisa dibahas",
     "tipButton": "Lihat petunjuk",
-    "s1tip": "Bandingkan jawaban stok dengan alur penerusan retur ke staf.",
-    "s2tip": "Bandingkan pesanan lengkap dengan pesanan yang belum memiliki alamat.",
-    "s3tip": "Coba dua istilah untuk produk yang sama, lalu lihat contoh saat katalog tidak punya hasil.",
+    "s1tip": "Perhatikan kapan Chat-Bot menjawab dari katalog dan kapan staf perlu mengambil alih.",
+    "s2tip": "Lihat langkah masuk, pemeriksaan, dan tindak lanjut. Coba alur dengan pengecekan manual.",
     "mainNav": "Navigasi utama",
     "imageAlt": "Ilustrasi pemilik kedai melihat tablet",
-    "demos": [
+    "navEnterprise": "Enterprise",
+    "videoLabel": "Rancangan video demo · ilustrasi",
+    "videoPending": "Video demo sedang disiapkan",
+    "filmTitle": "Dari pertanyaan stok ke bantuan staf",
+    "frame1": "Pelanggan menanyakan stok kopi botol.",
+    "frame2": "Chat-Bot membaca stok dari katalog contoh.",
+    "frame3": "Permintaan retur diteruskan untuk ditinjau staf.",
+    "waDemo": "Coba di WhatsApp Business",
+    "waPending": "Akun WhatsApp Business khusus demo belum tersedia.",
+    "feedLabel": "Contoh alur · data ilustrasi",
+    "feedStart": "Masuk",
+    "feedCheck": "Diperiksa",
+    "feedEnd": "Langkah berikutnya",
+    "questLabel": "Mini-gim · katalog ilustrasi",
+    "questPrompt": "Pilih produk yang cocok",
+    "questNext": "Petunjuk berikutnya",
+    "questIdle": "Pilih jawaban untuk melihat penjelasan Uul.",
+    "questGood": "Tepat!",
+    "questRetry": "Belum cocok. Coba lagi.",
+    "questHint": "Lihat petunjuk Uul",
+    "questRound": "Petunjuk {n} dari {total}",
+    "flows": [
       [
-        [
-          "Cek stok",
-          "Ada kopi botol?",
-          "Katalog contoh mencatat 8 botol kopi."
-        ],
-        [
-          "Pengiriman",
-          "Bisa dikirim ke Bandung?",
-          "Bandung masuk area pengiriman contoh."
-        ],
-        [
-          "Retur",
-          "Bagaimana cara retur pesanan?",
-          "Permintaan retur diteruskan ke staf untuk diperiksa."
-        ]
+        "Pesanan",
+        "Pesanan masuk dari chat.",
+        "Alamat dan jumlah barang lengkap.",
+        "Pesanan siap masuk spreadsheet."
       ],
       [
-        [
-          "Pesanan lengkap",
-          "A-104 · 2 botol · alamat tersedia",
-          "Validasi lolos. Pesanan siap dicatat ke spreadsheet contoh."
-        ],
-        [
-          "Alamat kosong",
-          "A-105 · 1 botol · alamat kosong",
-          "Pencatatan ditunda sampai alamat dilengkapi."
-        ],
-        [
-          "Nomor duplikat",
-          "A-104 · nomor sudah ada",
-          "Duplikat ditemukan dan diteruskan untuk diperiksa."
-        ]
+        "Stok",
+        "Stok kopi botol tersisa 3.",
+        "Jumlah melewati batas minimum contoh.",
+        "Buat pengingat restok."
       ],
       [
+        "Tagihan",
+        "Bukti transfer pesanan A-104 masuk.",
+        "Jumlah berbeda dari tagihan.",
+        "Teruskan selisih ke staf."
+      ],
+      [
+        "Pengiriman",
+        "Paket A-105 siap dikirim.",
+        "Nomor resi sudah tersedia.",
+        "Siapkan pesan status untuk pelanggan."
+      ],
+      [
+        "Rekap harian",
+        "Toko selesai beroperasi.",
+        "Pesanan duplikat ditandai.",
+        "Siapkan rekap penjualan untuk diperiksa."
+      ]
+    ],
+    "quests": [
+      [
+        "“Susu buat kopi, yang dari oat.”",
         [
-          "Susu oat",
-          "1 hasil di katalog contoh",
-          "Susu gandum oat 1 L"
+          "Sirup karamel",
+          "Susu oat 1 L",
+          "Kopi botol"
         ],
+        1,
+        "Cari bahan yang diminta pelanggan, yaitu oat.",
+        "“Dari oat” memperjelas jenis susu yang pelanggan cari."
+      ],
+      [
+        "“Mau kopi yang sudah siap diminum.”",
         [
-          "Oat milk",
-          "1 hasil via padanan istilah contoh",
-          "Susu gandum oat 1 L"
+          "Biji kopi",
+          "Sirup vanila",
+          "Kopi botol"
         ],
+        2,
+        "Cari produk yang bisa langsung diminum.",
+        "Kopi botol sudah siap diminum, sedangkan biji kopi perlu diseduh."
+      ],
+      [
+        "“Ada teh melati tanpa gula?”",
         [
-          "Susu kedelai",
-          "0 hasil di katalog contoh",
-          "Coba istilah lain atau tanyakan ke staf."
-        ]
+          "Tidak ada di katalog",
+          "Teh melati manis",
+          "Teh lemon"
+        ],
+        0,
+        "Periksa semua syarat dalam pertanyaannya.",
+        "Teh melati yang tersedia mengandung gula, jadi katalog contoh tidak punya padanan."
       ]
     ]
   },
   "en": {
-    "title": "Syamsul Huda — AI & Business Workflow Automation",
-    "auth": "AI and business workflow software",
-    "heroBadge": "AI and software for business workflows",
-    "h1": "Answer customer chats, record orders, and <span>make products easier to find.</span>",
-    "sub": "I’m Syamsul Huda, an AI and software developer. I help small businesses improve everyday workflows and enterprise teams design integrations around existing systems.",
+    "title": "Syamsul Huda | AI and automation for small businesses",
+    "auth": "For small businesses",
+    "heroBadge": "AI and automation for small businesses",
+    "h1": "Answer customers, log orders, and <span>make products easier to find.</span>",
+    "sub": "I’m Syamsul Huda. Start with one task that takes up time in your shop or business, such as answering stock questions, organising orders, or helping customers find products.",
     "stageTag": "Select a character to meet them",
     "lblBot": "· Customer support",
     "lblUul": "· AI Builder",
     "lblGear": "· Automation",
     "s1tag": "Sales & customer support",
-    "s1title": "AI assistant for customer chat",
+    "s1title": "Answer customer questions",
     "s2tag": "Workflow & record keeping",
-    "s2title": "Order and record automation",
+    "s2title": "Keep routine work organised",
     "s3tag": "Catalogue & e-commerce",
-    "s3title": "Catalogue search with synonyms",
-    "s1sol": "A conversational assistant can be designed around agreed catalogues, policies, and business data.",
+    "s3title": "Play Catalogue Detective with Uul",
+    "s1sol": "Build replies around your shop’s information. Questions such as return requests can go to the staff member who handles them.",
     "s1r1": "<strong>Customer responses</strong> grounded in agreed sources.",
     "s1r2": "<strong>Escalation paths</strong> for questions that need a person.",
     "s1r3": "<strong>Phased integration</strong> with your channels and systems.",
-    "s2sol": "Automation can connect intake, validation, record keeping, and notifications to fit your process.",
+    "s2sol": "Connect recurring steps, such as recording orders from chat or checking stock before closing.",
     "s2r1": "<strong>Structured records</strong> in spreadsheets or business systems.",
     "s2r2": "<strong>Document checks</strong> with rules reviewed together.",
     "s2r3": "<strong>Process trails</strong> that help teams review outcomes.",
-    "s3sol": "Search can be designed to understand variations and synonyms in Indonesian.",
+    "s3sol": "Match a product to the way a customer describes it. Uul explains what makes an answer fit.",
     "s3r1": "<strong>Catalogue search</strong> designed for varied wording.",
     "s3r2": "<strong>Relevant results</strong> shaped by your data and user needs.",
     "s3r3": "<strong>Search integration</strong> with product catalogues.",
@@ -779,14 +853,12 @@
         "Automation starts with your process."
       ]
     },
-    "pathSmall": "For small businesses",
-    "pathSmallTitle": "Start with a task you repeat often",
-    "pathSmallBody": "Pick a concrete need, such as answering stock questions in WhatsApp or moving orders into a spreadsheet.",
-    "pathSmallLink": "Try the chat simulation",
-    "pathEnterprise": "For enterprise",
-    "pathEnterpriseTitle": "Design integrations around your systems",
-    "pathEnterpriseBody": "Map APIs, access rules, and evaluation criteria before connecting AI to your catalogue or internal services.",
-    "pathEnterpriseLink": "Read technical case studies",
+    "pathSmallTitle": "Start with questions you hear every day",
+    "pathSmallBody": "See how stock, opening hours, and returns questions could be handled.",
+    "pathSmallLink": "See the chat demo storyboard",
+    "pathEnterpriseTitle": "Looking for solutions for an enterprise team?",
+    "pathEnterpriseBody": "Visit the dedicated page for integrations, data access, and system evaluation.",
+    "pathEnterpriseLink": "Go to enterprise services",
     "navServices": "Solutions",
     "stageAria": "Interactive trio of 3D characters",
     "pathAria": "Choose a business path",
@@ -798,7 +870,7 @@
     "navContact": "Contact",
     "navPortfolio": "Portfolio",
     "heroContact": "Start a consultation",
-    "heroWork": "View case studies",
+    "heroWork": "Explore example workflows",
     "evidence": "Related case studies",
     "commerce": "Shopping assistant for a grocery marketplace",
     "commerceDesc": "Catalogue search, cart management, and streamed answers using Go services and MCP.",
@@ -808,68 +880,99 @@
     "step1": "Describe who runs the process, where it gets stuck, and what you want to achieve.",
     "step2": "We’ll map the data, integrations, and steps that need human review.",
     "step3": "If it’s a fit, we’ll agree on an initial scope and how to evaluate it before work begins.",
-    "simLabel": "Simulation with sample data",
-    "tryChat": "Choose a customer question",
-    "tryFlow": "Choose a sample order",
-    "trySearch": "Choose a catalogue query",
+    "tryFlow": "Choose a workflow to see its activity",
     "features": "Features we can discuss",
     "tipButton": "Show a hint",
-    "s1tip": "Compare the stock answer with the handoff to a staff member for a return request.",
-    "s2tip": "Compare a complete order with one that has no delivery address.",
-    "s3tip": "Try two terms for the same product, then see what happens when the catalogue has no match.",
+    "s1tip": "Watch for when Chat-Bot uses the catalogue and when a staff member needs to take over.",
+    "s2tip": "Look at intake, the check, and the next step. Try a workflow that calls for human review.",
     "mainNav": "Main navigation",
     "imageAlt": "Illustration of a shop owner looking at a tablet",
-    "demos": [
+    "navEnterprise": "Enterprise",
+    "videoLabel": "Demo video storyboard · illustration",
+    "videoPending": "Demo video pending",
+    "filmTitle": "From stock questions to staff handoff",
+    "frame1": "A customer asks about bottled coffee stock.",
+    "frame2": "Chat-Bot checks stock in the sample catalogue.",
+    "frame3": "A return request goes to a staff member for review.",
+    "waDemo": "Try on WhatsApp Business",
+    "waPending": "A dedicated WhatsApp Business demo account is pending.",
+    "feedLabel": "Workflow examples · illustrative data",
+    "feedStart": "Received",
+    "feedCheck": "Checked",
+    "feedEnd": "Next step",
+    "questLabel": "Mini-game · sample catalogue",
+    "questPrompt": "Pick the matching product",
+    "questNext": "Next clue",
+    "questIdle": "Pick an answer to see Uul’s explanation.",
+    "questGood": "You got it!",
+    "questRetry": "That one doesn’t fit. Try again.",
+    "questHint": "Ask Uul for a hint",
+    "questRound": "Clue {n} of {total}",
+    "flows": [
       [
-        [
-          "Stock check",
-          "Do you have bottled coffee?",
-          "The sample catalogue shows 8 bottles of coffee."
-        ],
-        [
-          "Shipping",
-          "Can you ship to Bandung?",
-          "Bandung is in the sample delivery area."
-        ],
-        [
-          "Return request",
-          "How can I return my order?",
-          "The return request is handed off to a staff member for review."
-        ]
+        "Orders",
+        "An order comes in from chat.",
+        "The address and item quantities are complete.",
+        "The order is ready for the spreadsheet."
       ],
       [
-        [
-          "Complete order",
-          "A-104 · 2 bottles · address provided",
-          "Validation passed. The order is ready to record in the sample spreadsheet."
-        ],
-        [
-          "Missing address",
-          "A-105 · 1 bottle · no address",
-          "Recording waits until the address is provided."
-        ],
-        [
-          "Duplicate number",
-          "A-104 · number already exists",
-          "A duplicate was detected and routed for review."
-        ]
+        "Stock",
+        "Three bottles of coffee remain.",
+        "Stock is below the sample minimum.",
+        "Create a restock reminder."
       ],
       [
+        "Payments",
+        "A receipt arrives for order A-104.",
+        "The amount differs from the invoice.",
+        "Flag the difference for staff review."
+      ],
+      [
+        "Shipping",
+        "Parcel A-105 is ready to ship.",
+        "A tracking number is available.",
+        "Prepare a delivery update for the customer."
+      ],
+      [
+        "Daily recap",
+        "The shop has closed for the day.",
+        "Duplicate orders are flagged.",
+        "Prepare the daily sales recap for review."
+      ]
+    ],
+    "quests": [
+      [
+        "“The milk for coffee, the one made from oats.”",
         [
-          "Susu oat",
-          "1 result in the sample catalogue",
-          "Oat milk, 1 L"
+          "Caramel syrup",
+          "Oat milk, 1 L",
+          "Bottled coffee"
         ],
+        1,
+        "Look for the ingredient the customer named: oats.",
+        "“Made from oats” identifies the kind of milk the customer wants."
+      ],
+      [
+        "“I want coffee that’s already ready to drink.”",
         [
-          "Oat milk",
-          "1 result via a sample synonym",
-          "Oat milk, 1 L"
+          "Coffee beans",
+          "Vanilla syrup",
+          "Bottled coffee"
         ],
+        2,
+        "Look for a product the customer can drink straight away.",
+        "Bottled coffee is ready to drink, while coffee beans still need brewing."
+      ],
+      [
+        "“Do you have unsweetened jasmine tea?”",
         [
-          "Soy milk",
-          "0 results in the sample catalogue",
-          "Try another term or ask a staff member."
-        ]
+          "No catalogue match",
+          "Sweetened jasmine tea",
+          "Lemon tea"
+        ],
+        0,
+        "Check that the product matches every part of the request.",
+        "The sample catalogue only has sweetened jasmine tea, so there’s no match."
       ]
     ]
   }
@@ -882,34 +985,60 @@
     window.getLang = () => lang;
 
     const html = document.documentElement;
-    const demos = [...document.querySelectorAll('[data-demo]')].map(demo => {
-      const buttons = [...demo.querySelectorAll('.chip-btn')];
-      const input = demo.querySelector('.sample-input');
-      const output = demo.querySelector('.sample-output');
-      const companion = demo.querySelector('.companion-button');
-      const hint = document.getElementById(companion.getAttribute('aria-controls'));
-      let selected = 0;
-      function renderSelection() {
-        const [, example, result] = window.I18N[lang].demos[demo.dataset.demo][selected];
-        buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === selected)));
-        input.textContent = example;
-        output.textContent = result;
-      }
-      buttons.forEach((button, index) => button.addEventListener('click', () => {
-        if (selected === index) return;
-        selected = index;
-        renderSelection();
-      }));
-      companion.addEventListener('click', () => {
+    document.querySelectorAll('.companion-button').forEach(button => {
+      const hint = document.getElementById(button.getAttribute('aria-controls'));
+      button.addEventListener('click', () => {
         hint.hidden = !hint.hidden;
-        companion.setAttribute('aria-expanded', String(!hint.hidden));
+        button.setAttribute('aria-expanded', String(!hint.hidden));
       });
-      return () => {
-        buttons.forEach((button, index) => {
-          button.textContent = window.I18N[lang].demos[demo.dataset.demo][index][0];
-        });
-        renderSelection();
-      };
+    });
+
+    const feed = document.getElementById('workflow-feed');
+    const flowButtons = [...feed.querySelectorAll('.chip-btn')];
+    const feedEvents = [...feed.querySelectorAll('.activity-feed span')];
+    let selectedFlow = 0;
+    function renderFeed() {
+      const flows = window.I18N[lang].flows;
+      flowButtons.forEach((button, index) => {
+        button.textContent = flows[index][0];
+        button.setAttribute('aria-pressed', String(index === selectedFlow));
+      });
+      feedEvents.forEach((entry, index) => { entry.textContent = flows[selectedFlow][index + 1]; });
+    }
+    flowButtons.forEach((button, index) => button.addEventListener('click', () => {
+      selectedFlow = index;
+      renderFeed();
+    }));
+
+    const quest = document.getElementById('catalogue-quest');
+    const answers = [...quest.querySelectorAll('.chip-btn')];
+    const questHint = document.getElementById('katalog-hint');
+    const feedback = quest.querySelector('.quest-feedback');
+    let round = 0;
+    let answer = -1;
+    function renderQuest() {
+      const t = window.I18N[lang];
+      const [query, choices, correct, hint, explanation] = t.quests[round];
+      quest.querySelector('.quest-round').textContent = t.questRound.replace('{n}', round + 1).replace('{total}', t.quests.length);
+      quest.querySelector('.quest-query').textContent = query;
+      questHint.textContent = hint;
+      answers.forEach((button, index) => {
+        button.textContent = choices[index];
+        button.setAttribute('aria-pressed', String(index === answer));
+      });
+      feedback.textContent = answer === -1 ? t.questIdle : answer === correct ? t.questGood + ' ' + explanation : t.questRetry;
+      quest.classList.toggle('quest-solved', answer === correct);
+    }
+    answers.forEach((button, index) => button.addEventListener('click', () => {
+      answer = index;
+      renderQuest();
+    }));
+    quest.querySelector('.quest-next').addEventListener('click', () => {
+      round = (round + 1) % window.I18N[lang].quests.length;
+      answer = -1;
+      questHint.hidden = true;
+      quest.querySelector('.companion-button').setAttribute('aria-expanded', 'false');
+      renderQuest();
     });
 
     if ('IntersectionObserver' in window) {
@@ -939,7 +1068,8 @@
       document.querySelector('.audience-image').alt = t.imageAlt;
       document.querySelectorAll('.bubble.on').forEach(bubble => bubble.classList.remove('on'));
       document.getElementById('stageStatus').textContent = '';
-      demos.forEach(render => render());
+      renderFeed();
+      renderQuest();
       const cta = document.getElementById('ctaBtn');
       if (cta) cta.href = 'https://wa.me/6281212888355?text=' + encodeURIComponent(t.waText);
       document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));

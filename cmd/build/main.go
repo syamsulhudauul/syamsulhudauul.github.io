@@ -398,6 +398,7 @@ func writeSitemap(s Site, works []Work) error {
 	b.WriteString(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">` + "\n")
 	fmt.Fprintf(&b, "  <url><loc>%s/</loc></url>\n", s.BaseURL)
 	fmt.Fprintf(&b, "  <url><loc>%s/bisnis/</loc></url>\n", s.BaseURL)
+	fmt.Fprintf(&b, "  <url><loc>%s/bisnis/enterprise/</loc></url>\n", s.BaseURL)
 	for _, w := range works {
 		fmt.Fprintf(&b, "  <url><loc>%s%s</loc></url>\n", s.BaseURL, w.URL)
 	}
