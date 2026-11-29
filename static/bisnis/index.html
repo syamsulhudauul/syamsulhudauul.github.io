@@ -16,7 +16,6 @@
       --border: #0f172a;
       --yellow: #fef08a;
       --orange: #ffedd5;
-      --blue: #e0f2fe;
       --shadow: 4px 4px 0px #0f172a;
       --radius: 16px;
     }
@@ -214,7 +213,7 @@
 
     :where(a, button):focus-visible { outline: 3px solid #147d52; outline-offset: 4px; }
     .hero-desc, .final-cta p { font-size: 1rem; }
-    .solution-card, .evidence {
+    .solution-card {
       margin-bottom: 24px;
       padding: clamp(16px, 3.8vw, 32px);
       border: 2px solid var(--border);
@@ -223,7 +222,7 @@
       box-shadow: var(--shadow);
     }
     .solution-intro { max-width: 68ch; margin-bottom: 20px; }
-    .solution-intro p, .workflow-features li, .evidence p { color: var(--muted); }
+    .solution-intro p, .workflow-features li { color: var(--muted); }
     .service-tag {
       display: inline-block;
       background: #e8f4e8;
@@ -233,13 +232,11 @@
       font-weight: 800;
     }
     #otomasi .service-tag { background: var(--orange); }
-    #katalog .service-tag { background: var(--blue); }
     .card-title { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.25; margin: 8px 0; }
     .workflow-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
     .demo-box, .workflow-features { padding: clamp(12px, 2.2vw, 20px); border-radius: 16px; }
     .demo-box { background: #f6faf3; border: 1px solid #c9d9ca; }
     #otomasi .demo-box { background: #fff7ed; border-color: #e5d1bc; }
-    #katalog .demo-box { background: #f1f8fc; border-color: #c6dce8; }
     .workflow-features { background: #fffaf0; border: 1px solid #e5dbca; }
     .workflow-features ul { padding-inline-start: 20px; margin-top: 8px; }
     .workflow-features li + li { margin-top: 12px; }
@@ -260,7 +257,6 @@
     .companion-button:hover, .companion-button[aria-expanded="true"] { border-color: #147d52; background: #f8fff9; }
     .companion-art { display: grid; place-items: center; width: clamp(84px, 13vw, 120px); aspect-ratio: 1; }
     .companion-art img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
-    .companion-wave { visibility: hidden; }
     .companion-action { display: block; color: #116b48; font-size: .875rem; text-decoration: underline; }
     .companion-hint {
       margin-top: 8px;
@@ -271,22 +267,12 @@
       font-size: .9375rem;
     }
     .companion.in-view .companion-art { animation: mascot-greeting .85s ease-out; transform-origin: 50% 80%; }
-    [data-character="uul"].in-view .companion-art img:first-child { animation: wave-rest .85s steps(1) both; }
-    [data-character="uul"].in-view .companion-wave { animation: wave-raised .85s steps(1) both; }
     @keyframes mascot-greeting {
       0% { opacity: 0; transform: translate(-12px, 8px) rotate(-8deg); }
       35% { opacity: 1; transform: translateY(-5px) rotate(10deg); }
       58% { transform: translateY(-2px) rotate(-7deg); }
       78% { transform: rotate(5deg); }
       100% { transform: none; }
-    }
-    @keyframes wave-rest {
-      0%, 80% { visibility: visible; }
-      23% { visibility: hidden; }
-    }
-    @keyframes wave-raised {
-      0%, 80% { visibility: hidden; }
-      23% { visibility: visible; }
     }
     .demo-label { color: #324c3e; font-size: .875rem; font-weight: 700; margin-bottom: 3px; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -305,7 +291,7 @@
     .chip-btn[aria-pressed="true"] { background: #18372a; color: #fff; border-color: #18372a; }
     .storyboard-guide p { color: var(--muted); font-size: .9375rem; }
     .storyboard { margin-top: 14px; }
-    .storyboard figcaption, .quest-round { font-size: .875rem; font-weight: 800; }
+    .storyboard figcaption { font-size: .875rem; font-weight: 800; }
     .film-placeholder {
       display: grid;
       place-content: center;
@@ -328,35 +314,14 @@
     .activity-feed li { position: relative; display: grid; padding: 4px 8px 8px 17px; border-inline-start: 2px solid #e5d1bc; }
     .activity-feed li::before { content: ''; position: absolute; inset: 10px auto auto -5px; width: 8px; height: 8px; border-radius: 50%; background: #a25426; }
     .activity-feed li span { color: var(--muted); }
-    .clue { padding: 12px 14px; margin: 5px 0 9px; border-radius: 12px; background: #dbeefb; }
-    .quest-round { color: #355466; }
-    .quest-query { margin: 4px 0; }
-    .quest-feedback { min-height: 3.25rem; color: #203f51; }
-    .quest-next { background: #fff; font: inherit; font-weight: 800; padding: 8px 13px; margin-top: 6px; }
-    .quest-solved .quest-feedback { font-weight: 700; color: #116b48; }
-    #catalogue-quest .companion-button {
-      width: 100%;
-      background: radial-gradient(ellipse at 15% 50%, #fff5cd, transparent 70%), #e8f4fc;
-      border-color: #90b1c5;
-    }
-    #catalogue-quest .companion-art { width: clamp(96px, 16vw, 152px); }
-    .quest-solved .companion.in-view .companion-art { animation: case-cracked .6s ease-out; }
-    @keyframes case-cracked {
-      35% { transform: translateY(-9px) rotate(-9deg); }
-      63% { transform: translateY(-3px) rotate(6deg); }
-    }
-    .evidence ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 20px; }
-    .evidence li { background: #f7faf6; border-radius: 12px; padding: 14px; }
-    .evidence h3 { color: #116b48; font-size: 1rem; margin-bottom: 4px; }
     .consultation-steps { max-width: 55ch; margin: 0 auto 20px; padding-inline-start: 24px; text-align: start; }
     .consultation-steps li + li { margin-top: 8px; }
     @media (max-width: 635px) {
-      .workflow-layout, .evidence ul { grid-template-columns: minmax(0, 1fr); }
+      .workflow-layout { grid-template-columns: minmax(0, 1fr); }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .companion.in-view .companion-art, .quest-solved .companion.in-view .companion-art,
-      [data-character="uul"].in-view .companion-art img { animation: none; }
+      .companion.in-view .companion-art { animation: none; }
       .bubble, .btn { transition: none; }
       .btn:hover { transform: none; }
     }
@@ -383,7 +348,7 @@
       margin: 0 auto 22px;
     }
   </style>
-  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-artwork">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-consultation">
 </head>
 <body>
 
@@ -526,76 +491,22 @@
         </div>
       </section>
 
-      <section class="solution-card" id="katalog" aria-labelledby="katalog-title">
-        <div class="solution-intro">
-          <span class="service-tag" data-i18n="s3tag"></span>
-          <h2 class="card-title" id="katalog-title" data-i18n="s3title"></h2>
-          <p data-i18n="s3sol"></p>
-        </div>
-        <div class="workflow-layout">
-          <div class="demo-box" id="catalogue-quest">
-            <div class="companion" data-character="uul">
-              <button class="companion-button" type="button" aria-controls="katalog-hint" aria-expanded="false">
-                <span class="companion-art" aria-hidden="true">
-                  <img src="/bisnis/uul.webp" alt="" width="240" height="240" loading="lazy">
-                  <img class="companion-wave" src="/bisnis/uul-wave.webp" alt="" width="240" height="240" loading="lazy">
-                </span>
-                <span><strong>Uul</strong><span class="companion-action" data-i18n="questHint"></span></span>
-              </button>
-              <p id="katalog-hint" class="companion-hint" hidden></p>
-            </div>
-            <p class="demo-label" data-i18n="questLabel"></p>
-            <div class="clue" role="status" aria-atomic="true">
-              <p class="quest-round"></p>
-              <h3 class="quest-query"></h3>
-            </div>
-            <p data-i18n="questPrompt"></p>
-            <div class="chip-row">
-              <button type="button" class="chip-btn" aria-pressed="false"></button>
-              <button type="button" class="chip-btn" aria-pressed="false"></button>
-              <button type="button" class="chip-btn" aria-pressed="false"></button>
-            </div>
-            <p class="quest-feedback" role="status" aria-atomic="true"></p>
-            <button type="button" class="btn btn-secondary quest-next" data-i18n="questNext"></button>
-          </div>
-          <div class="workflow-features">
-            <div class="workflow-illustration" data-art-reveal>
-              <img src="/static/art/uul-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
-            </div>
-            <h3 data-i18n="features"></h3>
-            <ul>
-              <li data-i18n="s3r1" data-html></li>
-              <li data-i18n="s3r2" data-html></li>
-              <li data-i18n="s3r3" data-html></li>
-            </ul>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <section class="evidence" id="bukti" aria-labelledby="evidence-heading">
-      <h2 id="evidence-heading" data-i18n="evidence"></h2>
-      <ul>
-        <li>
-          <h3 data-i18n="commerce"></h3>
-          <p data-i18n="commerceDesc"></p>
-        </li>
-        <li>
-          <h3 data-i18n="bridge"></h3>
-          <p data-i18n="bridgeDesc"></p>
-        </li>
-      </ul>
-    </section>
-
     <section class="final-cta" id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading" data-i18n="ctaH"></h2>
-      <p data-i18n="ctaP"></p>
-      <ol class="consultation-steps">
-        <li data-i18n="step1"></li>
-        <li data-i18n="step2"></li>
-        <li data-i18n="step3"></li>
-      </ol>
-      <a class="btn btn-primary" id="ctaBtn" href="https://wa.me/6281212888355" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
+      <div class="consultation-copy">
+        <h2 id="contact-heading" data-i18n="ctaH"></h2>
+        <p data-i18n="ctaP"></p>
+        <ol class="consultation-steps">
+          <li data-i18n="step1"></li>
+          <li data-i18n="step2"></li>
+          <li data-i18n="step3"></li>
+        </ol>
+        <a class="btn btn-primary" id="ctaBtn" href="https://wa.me/6281212888355" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
+      </div>
+      <div class="workflow-illustration consultation-art" data-art-reveal>
+        <img src="/static/art/uul-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
+      </div>
     </section>
     </main>
   </div>
@@ -606,8 +517,8 @@
   "id": {
     "title": "Syamsul Huda | AI dan otomasi untuk UMKM",
     "heroBadge": "AI dan otomasi untuk UMKM",
-    "h1": "Layani pelanggan, catat pesanan, dan <span>temukan produk lebih mudah.</span>",
-    "sub": "Saya Syamsul Huda. Mulai dari satu tugas yang menyita waktu di toko atau bisnis Anda, seperti menjawab pertanyaan stok, merapikan pesanan, atau membantu pelanggan menemukan produk.",
+    "h1": "Jawab chat pelanggan dan <span>rapikan pesanan toko.</span>",
+    "sub": "Saya Syamsul Huda. Mulai dari satu pekerjaan rutin di toko Anda, seperti menjawab pertanyaan stok atau mencatat pesanan dari chat.",
     "stageTag": "Pilih karakter untuk berkenalan",
     "lblBot": "· Layanan pelanggan",
     "lblUul": "· AI Builder",
@@ -616,8 +527,6 @@
     "s1title": "Jawab pertanyaan pelanggan",
     "s2tag": "Alur kerja & pencatatan",
     "s2title": "Rapikan pekerjaan rutin",
-    "s3tag": "Katalog & e-commerce",
-    "s3title": "Main tebak produk bersama Uul",
     "s1sol": "Susun jawaban dari informasi toko Anda. Pertanyaan seperti retur dapat diteruskan ke staf yang bertanggung jawab.",
     "s1r1": "<strong>Respons pelanggan</strong> dengan informasi dari sumber yang ditentukan.",
     "s1r2": "<strong>Alur eskalasi</strong> untuk pertanyaan yang perlu ditangani manusia.",
@@ -626,10 +535,6 @@
     "s2r1": "<strong>Pencatatan terstruktur</strong> ke spreadsheet atau sistem bisnis.",
     "s2r2": "<strong>Pemeriksaan dokumen</strong> dengan aturan yang ditinjau bersama.",
     "s2r3": "<strong>Jejak proses</strong> untuk membantu tim meninjau hasil.",
-    "s3sol": "Tebak produk dari cara pelanggan menyebutnya. Uul akan menunjukkan kenapa satu pilihan cocok.",
-    "s3r1": "<strong>Pencarian katalog</strong> yang dapat dirancang untuk variasi istilah.",
-    "s3r2": "<strong>Hasil relevan</strong> berdasarkan data dan kebutuhan pengguna.",
-    "s3r3": "<strong>Integrasi pencarian</strong> dengan katalog produk.",
     "ctaH": "Mulai dari satu alur kerja",
     "ctaP": "Kirim gambaran singkat tentang proses yang ingin Anda perbaiki dan alat yang dipakai tim saat ini.",
     "ctaBtn": "Hubungi Syamsul melalui WhatsApp",
@@ -659,11 +564,6 @@
     "navContact": "Kontak",
     "heroContact": "Mulai konsultasi",
     "heroWork": "Jelajahi contoh alur",
-    "evidence": "Studi kasus terkait",
-    "commerce": "Asisten belanja untuk marketplace bahan makanan",
-    "commerceDesc": "Pencarian katalog, pengelolaan keranjang, dan streaming jawaban melalui layanan Go dan MCP.",
-    "bridge": "Menghubungkan layanan gRPC ke alat MCP",
-    "bridgeDesc": "Definisi protobuf dipakai untuk mengekspos metode gRPC dengan pengaturan akses.",
     "step1": "Ceritakan siapa yang menjalankan proses, kendalanya, dan hasil yang diinginkan.",
     "step2": "Kita petakan data, integrasi, serta langkah yang perlu ditinjau manusia.",
     "step3": "Jika cocok, kita sepakati ruang lingkup awal dan cara menilai hasilnya sebelum pengerjaan.",
@@ -685,14 +585,6 @@
     "feedStart": "Masuk",
     "feedCheck": "Diperiksa",
     "feedEnd": "Langkah berikutnya",
-    "questLabel": "Mini-gim · katalog ilustrasi",
-    "questPrompt": "Pilih produk yang cocok",
-    "questNext": "Petunjuk berikutnya",
-    "questIdle": "Pilih jawaban untuk melihat penjelasan Uul.",
-    "questGood": "Tepat!",
-    "questRetry": "Belum cocok. Coba lagi.",
-    "questHint": "Lihat petunjuk Uul",
-    "questRound": "Petunjuk {n} dari {total}",
     "flows": [
       [
         "Pesanan",
@@ -724,48 +616,13 @@
         "Pesanan duplikat ditandai.",
         "Siapkan rekap penjualan untuk diperiksa."
       ]
-    ],
-    "quests": [
-      [
-        "“Susu buat kopi, yang dari oat.”",
-        [
-          "Sirup karamel",
-          "Susu oat 1 L",
-          "Kopi botol"
-        ],
-        1,
-        "Cari bahan yang diminta pelanggan, yaitu oat.",
-        "“Dari oat” memperjelas jenis susu yang pelanggan cari."
-      ],
-      [
-        "“Mau kopi yang sudah siap diminum.”",
-        [
-          "Biji kopi",
-          "Sirup vanila",
-          "Kopi botol"
-        ],
-        2,
-        "Cari produk yang bisa langsung diminum.",
-        "Kopi botol sudah siap diminum, sedangkan biji kopi perlu diseduh."
-      ],
-      [
-        "“Ada teh melati tanpa gula?”",
-        [
-          "Tidak ada di katalog",
-          "Teh melati manis",
-          "Teh lemon"
-        ],
-        0,
-        "Periksa semua syarat dalam pertanyaannya.",
-        "Teh melati yang tersedia mengandung gula, jadi katalog contoh tidak punya padanan."
-      ]
     ]
   },
   "en": {
     "title": "Syamsul Huda | AI and automation for small businesses",
     "heroBadge": "AI and automation for small businesses",
-    "h1": "Answer customers, log orders, and <span>make products easier to find.</span>",
-    "sub": "I’m Syamsul Huda. Start with one task that takes up time in your shop or business, such as answering stock questions, organising orders, or helping customers find products.",
+    "h1": "Answer customer chats and <span>keep orders organised.</span>",
+    "sub": "I’m Syamsul Huda. Start with one routine job in your shop, such as answering stock questions or recording orders from chat.",
     "stageTag": "Select a character to meet them",
     "lblBot": "· Customer support",
     "lblUul": "· AI Builder",
@@ -774,8 +631,6 @@
     "s1title": "Answer customer questions",
     "s2tag": "Workflow & record keeping",
     "s2title": "Keep routine work organised",
-    "s3tag": "Catalogue & e-commerce",
-    "s3title": "Play Catalogue Detective with Uul",
     "s1sol": "Build replies around your shop’s information. Questions such as return requests can go to the staff member who handles them.",
     "s1r1": "<strong>Customer responses</strong> grounded in agreed sources.",
     "s1r2": "<strong>Escalation paths</strong> for questions that need a person.",
@@ -784,10 +639,6 @@
     "s2r1": "<strong>Structured records</strong> in spreadsheets or business systems.",
     "s2r2": "<strong>Document checks</strong> with rules reviewed together.",
     "s2r3": "<strong>Process trails</strong> that help teams review outcomes.",
-    "s3sol": "Match a product to the way a customer describes it. Uul explains what makes an answer fit.",
-    "s3r1": "<strong>Catalogue search</strong> designed for varied wording.",
-    "s3r2": "<strong>Relevant results</strong> shaped by your data and user needs.",
-    "s3r3": "<strong>Search integration</strong> with product catalogues.",
     "ctaH": "Start with one workflow",
     "ctaP": "Send a short description of the process you want to improve and the tools your team uses today.",
     "ctaBtn": "Contact Syamsul on WhatsApp",
@@ -817,11 +668,6 @@
     "navContact": "Contact",
     "heroContact": "Start a consultation",
     "heroWork": "Explore example workflows",
-    "evidence": "Related case studies",
-    "commerce": "Shopping assistant for a grocery marketplace",
-    "commerceDesc": "Catalogue search, cart management, and streamed answers using Go services and MCP.",
-    "bridge": "Connecting gRPC services to MCP tools",
-    "bridgeDesc": "Protobuf definitions expose gRPC methods with access controls.",
     "step1": "Describe who runs the process, where it gets stuck, and what you want to achieve.",
     "step2": "We’ll map the data, integrations, and steps that need human review.",
     "step3": "If it’s a fit, we’ll agree on an initial scope and how to evaluate it before work begins.",
@@ -843,14 +689,6 @@
     "feedStart": "Received",
     "feedCheck": "Checked",
     "feedEnd": "Next step",
-    "questLabel": "Mini-game · sample catalogue",
-    "questPrompt": "Pick the matching product",
-    "questNext": "Next clue",
-    "questIdle": "Pick an answer to see Uul’s explanation.",
-    "questGood": "You got it!",
-    "questRetry": "That one doesn’t fit. Try again.",
-    "questHint": "Ask Uul for a hint",
-    "questRound": "Clue {n} of {total}",
     "flows": [
       [
         "Orders",
@@ -881,41 +719,6 @@
         "The shop has closed for the day.",
         "Duplicate orders are flagged.",
         "Prepare the daily sales recap for review."
-      ]
-    ],
-    "quests": [
-      [
-        "“The milk for coffee, the one made from oats.”",
-        [
-          "Caramel syrup",
-          "Oat milk, 1 L",
-          "Bottled coffee"
-        ],
-        1,
-        "Look for the ingredient the customer named: oats.",
-        "“Made from oats” identifies the kind of milk the customer wants."
-      ],
-      [
-        "“I want coffee that’s already ready to drink.”",
-        [
-          "Coffee beans",
-          "Vanilla syrup",
-          "Bottled coffee"
-        ],
-        2,
-        "Look for a product the customer can drink straight away.",
-        "Bottled coffee is ready to drink, while coffee beans still need brewing."
-      ],
-      [
-        "“Do you have unsweetened jasmine tea?”",
-        [
-          "No catalogue match",
-          "Sweetened jasmine tea",
-          "Lemon tea"
-        ],
-        0,
-        "Check that the product matches every part of the request.",
-        "The sample catalogue only has sweetened jasmine tea, so there’s no match."
       ]
     ]
   }
@@ -953,37 +756,6 @@
       renderFeed();
     }));
 
-    const quest = document.getElementById('catalogue-quest');
-    const answers = [...quest.querySelectorAll('.chip-btn')];
-    const questHint = document.getElementById('katalog-hint');
-    const feedback = quest.querySelector('.quest-feedback');
-    let round = 0;
-    let answer = -1;
-    function renderQuest() {
-      const t = window.I18N[lang];
-      const [query, choices, correct, hint, explanation] = t.quests[round];
-      quest.querySelector('.quest-round').textContent = t.questRound.replace('{n}', round + 1).replace('{total}', t.quests.length);
-      quest.querySelector('.quest-query').textContent = query;
-      questHint.textContent = hint;
-      answers.forEach((button, index) => {
-        button.textContent = choices[index];
-        button.setAttribute('aria-pressed', String(index === answer));
-      });
-      feedback.textContent = answer === -1 ? t.questIdle : answer === correct ? t.questGood + ' ' + explanation : t.questRetry;
-      quest.classList.toggle('quest-solved', answer === correct);
-    }
-    answers.forEach((button, index) => button.addEventListener('click', () => {
-      answer = index;
-      renderQuest();
-    }));
-    quest.querySelector('.quest-next').addEventListener('click', () => {
-      round = (round + 1) % window.I18N[lang].quests.length;
-      answer = -1;
-      questHint.hidden = true;
-      quest.querySelector('.companion-button').setAttribute('aria-expanded', 'false');
-      renderQuest();
-    });
-
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => entry.target.classList.toggle('in-view', entry.intersectionRatio >= 0.4));
@@ -1019,7 +791,6 @@
       document.querySelectorAll('.bubble.on').forEach(bubble => bubble.classList.remove('on'));
       document.getElementById('stageStatus').textContent = '';
       renderFeed();
-      renderQuest();
       const cta = document.getElementById('ctaBtn');
       if (cta) cta.href = 'https://wa.me/6281212888355?text=' + encodeURIComponent(t.waText);
       document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
