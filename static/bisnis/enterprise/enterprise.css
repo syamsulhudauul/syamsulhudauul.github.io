@@ -33,7 +33,7 @@
 .enterprise-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
 .enterprise-grid article { min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 20px; }
 .enterprise-grid article p { color: var(--muted); margin: 0; }
-.enterprise-grid article a { color: #116b48; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+#case-studies h3 { color: #116b48; }
 .enterprise-contact { padding: clamp(24px, 5vw, 46px); background: #f9edcf; border: 1px solid #e3d0a1; border-radius: 20px; }
 .enterprise-contact p { max-width: 62ch; }
 @media (max-width: 760px) {

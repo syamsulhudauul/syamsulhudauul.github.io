@@ -8,11 +8,11 @@
   <link rel="stylesheet" href="/static/style.css">
   <link rel="stylesheet" href="enterprise.css">
 </head>
-<body class="enterprise-page">
+<body class="enterprise-page" id="top">
   <header class="topbar">
-    <a class="mark" href="/">Syamsul Huda (Uul)</a>
+    <a class="mark" href="#top">Syamsul Huda (Uul)</a>
     <nav aria-label="Navigasi utama">
-      <a href="/bisnis/" data-copy="small">Layanan UMKM</a> <a href="/#work" data-copy="portfolio">Portofolio</a> <a href="#contact" class="nav-cta" data-copy="navContact">Kontak</a>
+      <a href="#scope" data-copy="navScope">Layanan</a> <a href="#case-studies" data-copy="navWork">Contoh proyek</a> <a href="#contact" class="nav-cta" data-copy="navContact">Kontak</a>
     </nav>
     <div class="locale" role="group" aria-label="Bahasa / Language">
       <button type="button" lang="id" data-lang="id" aria-pressed="true">ID</button>
@@ -27,7 +27,7 @@
         <p class="lede" data-copy="lead">Mulai dari satu alur yang bisa diuji. Saya membantu tim memetakan layanan, akses data, dan evaluasi sebelum menghubungkan AI ke sistem internal.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="#contact" data-copy="contact">Bahas kebutuhan integrasi</a>
-          <a class="btn" href="#case-studies" data-copy="evidence">Baca studi kasus</a>
+          <a class="btn" href="#case-studies" data-copy="evidence">Lihat contoh proyek</a>
         </div>
       </div>
       <figure class="architecture">
@@ -40,7 +40,7 @@
         </ol>
       </figure>
     </section>
-    <section aria-labelledby="scope-heading">
+    <section id="scope" aria-labelledby="scope-heading">
       <h2 id="scope-heading" data-copy="scope">Ruang lingkup yang bisa dibahas</h2>
       <div class="enterprise-grid">
         <article><h3 data-copy="integration">Integrasi layanan</h3><p data-copy="integrationDesc">Petakan API, identitas, dan izin tindakan. Uji perilaku ketika layanan gagal atau akses ditolak.</p></article>
@@ -51,9 +51,9 @@
     <section id="case-studies" aria-labelledby="case-heading">
       <h2 id="case-heading" data-copy="works">Studi kasus teknis</h2>
       <div class="enterprise-grid">
-        <article><h3><a href="/work/conversational-commerce-agent/" data-copy="commerce">Asisten belanja untuk marketplace bahan makanan</a></h3><p data-copy="commerceDesc">Pencarian produk, pengelolaan keranjang, dan jawaban streaming dengan Go, gRPC, dan MCP.</p></article>
-        <article><h3><a href="/work/mcp-grpc-bridge/" data-copy="bridge">Jembatan gRPC ke MCP</a></h3><p data-copy="bridgeDesc">Definisi protobuf menjadi alat MCP dengan pengaturan akses.</p></article>
-        <article><h3><a href="/work/vector-db-evaluation/" data-copy="vector">Evaluasi basis data vektor</a></h3><p data-copy="vectorDesc">Perbandingan Qdrant, ChromaDB, dan pgvector dengan katalog produk.</p></article>
+        <article><h3 data-copy="commerce">Asisten belanja untuk marketplace bahan makanan</h3><p data-copy="commerceDesc">Pencarian produk, pengelolaan keranjang, dan jawaban streaming dengan Go, gRPC, dan MCP.</p></article>
+        <article><h3 data-copy="bridge">Jembatan gRPC ke MCP</h3><p data-copy="bridgeDesc">Definisi protobuf menjadi alat MCP dengan pengaturan akses.</p></article>
+        <article><h3 data-copy="vector">Evaluasi basis data vektor</h3><p data-copy="vectorDesc">Perbandingan Qdrant, ChromaDB, dan pgvector dengan katalog produk.</p></article>
       </div>
     </section>
     <section class="enterprise-contact" id="contact" aria-labelledby="contact-heading">
@@ -69,14 +69,6 @@
           "Enterprise",
           "Enterprise"
         ],
-        "small": [
-          "Layanan UMKM",
-          "Small-business services"
-        ],
-        "portfolio": [
-          "Portofolio",
-          "Portfolio"
-        ],
         "title": [
           "Integrasi AI untuk sistem yang sudah berjalan",
           "Integrate AI with systems you already run"
@@ -89,13 +81,21 @@
           "Bahas kebutuhan integrasi",
           "Discuss an integration"
         ],
+        "navScope": [
+          "Layanan",
+          "Services"
+        ],
+        "navWork": [
+          "Contoh proyek",
+          "Project examples"
+        ],
         "navContact": [
           "Kontak",
           "Contact"
         ],
         "evidence": [
-          "Baca studi kasus",
-          "Read case studies"
+          "Lihat contoh proyek",
+          "View project examples"
         ],
         "archTitle": [
           "Contoh rancangan integrasi",

@@ -78,16 +78,8 @@
     .nav-brand a { color: inherit; text-decoration: none; }
     .site-links { display:flex; gap:1rem; margin-left:auto; margin-right:1rem; }
     .site-links a { color:var(--text); text-decoration:none; font-size:13px; font-weight:700; }
-    .audience-paths { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:24px 0 38px; }
-    .audience-card { display:flex; flex-direction:column; min-height:230px; padding:24px; background:#fff; border:1px solid #d7d4c9; border-radius:20px; color:var(--text); text-decoration:none; box-shadow:0 8px 26px rgba(41,50,38,.07); transition:transform .2s ease, box-shadow .2s ease; }
-    .audience-card:hover,.audience-card:focus-visible { transform:translateY(-3px); box-shadow:0 14px 32px rgba(41,50,38,.13); outline:2px solid #147d52; outline-offset:3px; }
-    .audience-image { width:100%; height:120px; object-fit:cover; object-position:center 47%; border-radius:12px; margin-bottom:18px; }
-    .audience-card.enterprise { background:#f1f5eb; }
-    .audience-card h2 { margin:14px 0 8px; font-size:clamp(21px,3vw,28px); }
-    .audience-card p { color:#475569; line-height:1.6; }
-    .path-link { margin-top:auto; color:#116b48; font-weight:800; }
     .lang-btn:focus-visible,.label:focus-visible,.chip-btn:focus-visible { outline:3px solid #147d52; outline-offset:3px; }
-    @media(max-width:600px) { .audience-paths { grid-template-columns:1fr; } .audience-card { min-height:190px; } .site-links { gap:.5rem; margin-right:.25rem; } }
+
 
     /* Hero Section */
     .hero {
@@ -327,6 +319,14 @@
     }
     .chip-btn:hover { background: var(--yellow); }
     .chip-btn[aria-pressed="true"] { background: #18372a; color: #fff; border-color: #18372a; }
+    .storyboard-guide {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding-inline-end: 8px;
+    }
+    .storyboard-guide p { color: var(--muted); font-size: .9375rem; }
     .storyboard { margin-top: 14px; }
     .storyboard figcaption, .quest-round { font-size: .875rem; font-weight: 800; }
     .film-placeholder {
@@ -370,7 +370,7 @@
     }
     .evidence ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 20px; }
     .evidence li { background: #f7faf6; border-radius: 12px; padding: 14px; }
-    .evidence li a { color: #116b48; font-weight: 800; }
+    .evidence h3 { color: #116b48; font-size: 1rem; margin-bottom: 4px; }
     .consultation-steps { max-width: 55ch; margin: 0 auto 20px; padding-inline-start: 24px; text-align: start; }
     .consultation-steps li + li { margin-top: 8px; }
     @media (max-width: 635px) {
@@ -380,8 +380,8 @@
       html { scroll-behavior: auto; }
       .companion.in-view .companion-art, .quest-solved .companion.in-view .companion-art,
       [data-character="uul"].in-view .companion-art img { animation: none; }
-      .audience-card, .bubble, .btn { transition: none; }
-      .audience-card:hover, .audience-card:focus-visible, .btn:hover { transform: none; }
+      .bubble, .btn { transition: none; }
+      .btn:hover { transform: none; }
     }
 
     /* Final CTA Section */
@@ -412,8 +412,8 @@
   <div class="container" id="top">
     <!-- Nav Bar -->
     <header class="nav">
-      <div class="nav-brand"><a href="/" aria-label="Syamsul Huda portfolio">⚡ Syamsul Huda (Uul)</a></div>
-      <nav class="site-links" aria-label="Main navigation"><a href="#layanan" data-i18n="navServices"></a><a href="#contact" data-i18n="navContact"></a><a href="/bisnis/enterprise/" data-i18n="navEnterprise"></a><a href="/" data-i18n="navPortfolio"></a></nav>
+      <div class="nav-brand"><a href="#top">⚡ Syamsul Huda (Uul)</a></div>
+      <nav class="site-links" aria-label="Main navigation"><a href="#layanan" data-i18n="navServices"></a><a href="#contact" data-i18n="navContact"></a></nav>
       <div class="nav-right">
         <div class="nav-badge" data-i18n="auth"></div>
         <div class="lang-toggle" role="group" aria-label="Language">
@@ -465,20 +465,6 @@
       </section>
     </section>
 
-    <nav class="audience-paths" aria-label="Choose your business type">
-      <a class="audience-card" href="#chat">
-        <img class="audience-image" src="/static/umkm-workflow-hero.jpg" alt="Pemilik kedai meninjau alur pesanan di tablet" loading="lazy">
-        <h2 data-i18n="pathSmallTitle"></h2>
-        <p data-i18n="pathSmallBody"></p>
-        <span class="path-link" data-i18n="pathSmallLink"></span>
-      </a>
-      <a class="audience-card enterprise" href="/bisnis/enterprise/">
-        <h2 data-i18n="pathEnterpriseTitle"></h2>
-        <p data-i18n="pathEnterpriseBody"></p>
-        <span class="path-link" data-i18n="pathEnterpriseLink"></span>
-      </a>
-    </nav>
-
     <div id="layanan">
       <section class="solution-card" id="chat" aria-labelledby="chat-title">
         <div class="solution-intro">
@@ -488,12 +474,12 @@
         </div>
         <div class="workflow-layout">
           <div class="demo-box">
-            <div class="companion" data-character="bot">
-              <button class="companion-button" type="button" aria-controls="chat-hint" aria-expanded="false">
-                <span class="companion-art" aria-hidden="true"><img src="/bisnis/bot.webp" alt="" width="240" height="240" loading="lazy"></span>
-                <span><strong>Chat-Bot</strong><span class="companion-action" data-i18n="tipButton"></span></span>
-              </button>
-              <p id="chat-hint" class="companion-hint" data-i18n="s1tip" hidden></p>
+            <div class="companion storyboard-guide" data-character="bot">
+              <span class="companion-art" aria-hidden="true"><img src="/bisnis/bot.webp" alt="" width="240" height="240" loading="lazy"></span>
+              <div>
+                <strong>Chat-Bot</strong>
+                <p data-i18n="storyboardGuide"></p>
+              </div>
             </div>
             <figure class="storyboard">
               <figcaption data-i18n="videoLabel"></figcaption>
@@ -609,15 +595,14 @@
       <h2 id="evidence-heading" data-i18n="evidence"></h2>
       <ul>
         <li>
-          <a href="/work/conversational-commerce-agent/" data-i18n="commerce"></a>
+          <h3 data-i18n="commerce"></h3>
           <p data-i18n="commerceDesc"></p>
         </li>
         <li>
-          <a href="/work/mcp-grpc-bridge/" data-i18n="bridge"></a>
+          <h3 data-i18n="bridge"></h3>
           <p data-i18n="bridgeDesc"></p>
         </li>
       </ul>
-      <a class="btn btn-secondary" href="/#work" data-i18n="allWork"></a>
     </section>
 
     <section class="final-cta" id="contact" aria-labelledby="contact-heading">
@@ -683,22 +668,14 @@
         "Otomasi dimulai dari proses Anda."
       ]
     },
-    "pathSmallTitle": "Mulai dari chat yang sering berulang",
-    "pathSmallBody": "Lihat bagaimana pertanyaan stok, jam buka, atau retur bisa ditangani dengan jawaban yang sesuai.",
-    "pathSmallLink": "Lihat rancangan demo chat",
-    "pathEnterpriseTitle": "Mencari solusi untuk tim enterprise?",
-    "pathEnterpriseBody": "Lihat halaman khusus untuk integrasi, akses data, dan evaluasi sistem.",
-    "pathEnterpriseLink": "Ke layanan enterprise",
     "navServices": "Solusi",
     "stageAria": "Trio karakter 3D interaktif",
-    "pathAria": "Pilih jalur bisnis",
     "langAria": "Bahasa",
     "botAria": "Chat-Bot, karakter layanan pelanggan",
     "uulAria": "Uul, AI Builder",
     "gearAria": "Workflow-Gear, karakter otomasi",
     "gearDizzy": "Pelan-pelan, saya mulai pusing! 🌀",
     "navContact": "Kontak",
-    "navPortfolio": "Portofolio",
     "heroContact": "Mulai konsultasi",
     "heroWork": "Jelajahi contoh alur",
     "evidence": "Studi kasus terkait",
@@ -706,18 +683,15 @@
     "commerceDesc": "Pencarian katalog, pengelolaan keranjang, dan streaming jawaban melalui layanan Go dan MCP.",
     "bridge": "Menghubungkan layanan gRPC ke alat MCP",
     "bridgeDesc": "Definisi protobuf dipakai untuk mengekspos metode gRPC dengan pengaturan akses.",
-    "allWork": "Lihat semua proyek",
     "step1": "Ceritakan siapa yang menjalankan proses, kendalanya, dan hasil yang diinginkan.",
     "step2": "Kita petakan data, integrasi, serta langkah yang perlu ditinjau manusia.",
     "step3": "Jika cocok, kita sepakati ruang lingkup awal dan cara menilai hasilnya sebelum pengerjaan.",
     "tryFlow": "Pilih alur untuk melihat jejak proses",
     "features": "Fitur yang bisa dibahas",
     "tipButton": "Lihat petunjuk",
-    "s1tip": "Perhatikan kapan Chat-Bot menjawab dari katalog dan kapan staf perlu mengambil alih.",
+    "storyboardGuide": "Perhatikan kapan Chat-Bot mengecek katalog dan kapan staf mengambil alih.",
     "s2tip": "Lihat langkah masuk, pemeriksaan, dan tindak lanjut. Coba alur dengan pengecekan manual.",
     "mainNav": "Navigasi utama",
-    "imageAlt": "Ilustrasi pemilik kedai melihat tablet",
-    "navEnterprise": "Enterprise",
     "videoLabel": "Rancangan video demo · ilustrasi",
     "videoPending": "Video demo sedang disiapkan",
     "filmTitle": "Dari pertanyaan stok ke bantuan staf",
@@ -853,22 +827,14 @@
         "Automation starts with your process."
       ]
     },
-    "pathSmallTitle": "Start with questions you hear every day",
-    "pathSmallBody": "See how stock, opening hours, and returns questions could be handled.",
-    "pathSmallLink": "See the chat demo storyboard",
-    "pathEnterpriseTitle": "Looking for solutions for an enterprise team?",
-    "pathEnterpriseBody": "Visit the dedicated page for integrations, data access, and system evaluation.",
-    "pathEnterpriseLink": "Go to enterprise services",
     "navServices": "Solutions",
     "stageAria": "Interactive trio of 3D characters",
-    "pathAria": "Choose a business path",
     "langAria": "Language",
     "botAria": "Chat-Bot, customer support character",
     "uulAria": "Uul, AI Builder",
     "gearAria": "Workflow-Gear, automation character",
     "gearDizzy": "Slow down, I’m getting dizzy! 🌀",
     "navContact": "Contact",
-    "navPortfolio": "Portfolio",
     "heroContact": "Start a consultation",
     "heroWork": "Explore example workflows",
     "evidence": "Related case studies",
@@ -876,18 +842,15 @@
     "commerceDesc": "Catalogue search, cart management, and streamed answers using Go services and MCP.",
     "bridge": "Connecting gRPC services to MCP tools",
     "bridgeDesc": "Protobuf definitions expose gRPC methods with access controls.",
-    "allWork": "View all projects",
     "step1": "Describe who runs the process, where it gets stuck, and what you want to achieve.",
     "step2": "We’ll map the data, integrations, and steps that need human review.",
     "step3": "If it’s a fit, we’ll agree on an initial scope and how to evaluate it before work begins.",
     "tryFlow": "Choose a workflow to see its activity",
     "features": "Features we can discuss",
     "tipButton": "Show a hint",
-    "s1tip": "Watch for when Chat-Bot uses the catalogue and when a staff member needs to take over.",
+    "storyboardGuide": "Watch for when Chat-Bot checks the catalogue and when a staff member takes over.",
     "s2tip": "Look at intake, the check, and the next step. Try a workflow that calls for human review.",
     "mainNav": "Main navigation",
-    "imageAlt": "Illustration of a shop owner looking at a tablet",
-    "navEnterprise": "Enterprise",
     "videoLabel": "Demo video storyboard · illustration",
     "videoPending": "Demo video pending",
     "filmTitle": "From stock questions to staff handoff",
@@ -1059,13 +1022,11 @@
       html.lang = lang;
       document.title = t.title;
       document.getElementById('stage').setAttribute('aria-label', t.stageAria);
-      document.querySelector('.audience-paths').setAttribute('aria-label', t.pathAria);
       document.querySelector('.lang-toggle').setAttribute('aria-label', t.langAria);
       document.getElementById('btnBot').setAttribute('aria-label', t.botAria);
       document.getElementById('btnUul').setAttribute('aria-label', t.uulAria);
       document.getElementById('btnGear').setAttribute('aria-label', t.gearAria);
       document.querySelector('.site-links').setAttribute('aria-label', t.mainNav);
-      document.querySelector('.audience-image').alt = t.imageAlt;
       document.querySelectorAll('.bubble.on').forEach(bubble => bubble.classList.remove('on'));
       document.getElementById('stageStatus').textContent = '';
       renderFeed();

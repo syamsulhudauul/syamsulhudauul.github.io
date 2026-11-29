@@ -8,10 +8,8 @@
       <h1>{{.Site.Tagline}}</h1>
       <p class="lede">{{.Site.Intro}}</p>
       <div class="btn-row">
-        {{with mailto .Site.Contact}}<a class="btn btn-primary" href="{{.}}">Start a project</a>{{end}}
+        <a class="btn btn-primary" href="#contact">Get in touch</a>
         <a class="btn btn-ghost" href="#work">View selected work</a>
-        {{with waLink .Site.Contact}}<a class="btn" href="{{.}}" rel="noopener">WhatsApp</a>{{end}}
-        {{with .Site.Contact.ChatDemo}}<a class="btn btn-ghost" href="{{.}}" rel="noopener">{{$.Site.Contact.ChatDemoLabel}} &rarr;</a>{{end}}
       </div>
     </div>
 
