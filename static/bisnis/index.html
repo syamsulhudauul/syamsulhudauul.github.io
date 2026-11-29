@@ -296,15 +296,15 @@
         </div>
         <div class="shop-hero-media mascot-stage" data-live>
           <div class="mascot-frame">
-          <img class="shop-hero-art" src="/static/art/hero/plate.webp?v=scene" alt="" data-i18n-alt="heroAlt" width="1312" height="816" fetchpriority="high">
+          <img class="shop-hero-art" src="/static/art/hero/plate.webp?v=scene2" srcset="/static/art/hero/plate.webp?v=scene2 1408w, /static/art/hero/plate-2x.webp?v=scene2 2816w" sizes="(min-width: 900px) 50vw, 100vw" alt="" data-i18n-alt="heroAlt" width="1408" height="768" fetchpriority="high">
           <div class="hero-cast" aria-hidden="true">
-            <span class="hero-actor hero-wann" data-actor="wann" style="left:6.94%;top:46.3%;width:20.3%"><img src="/static/art/hero/wann.webp" alt="" width="321" height="413" decoding="async"></span>
-            <span class="hero-actor" data-actor="uul" data-seq="heroUul" style="left:34.6%;top:44%;width:24.8%"><span class="sprite"><img src="/static/art/seq/uul-idle.webp" alt="" width="276" height="320" decoding="async"></span></span>
-            <span class="hero-actor" data-actor="zaff" data-seq="heroZaff" style="left:71.4%;top:50%;width:17.1%"><span class="sprite"><img src="/static/art/hero/zaff-idle.webp" alt="" width="444" height="614" decoding="async"></span></span>
+            <span class="hero-actor hero-wann" data-actor="wann" style="left:8.81%;top:45.44%;width:16.62%"><img src="/static/art/hero/wann.webp?v=scene2" alt="" width="234" height="307" decoding="async"></span>
+            <span class="hero-actor" data-actor="uul" data-seq="heroUul" style="left:37.71%;top:44.53%;width:19.74%"><span class="sprite"><img src="/static/art/hero/uul-idle.webp?v=scene2" alt="" width="278" height="345" decoding="async"></span></span>
+            <span class="hero-actor" data-actor="zaff" data-seq="heroZaff" style="left:71.02%;top:51.69%;width:17.9%"><span class="sprite"><img src="/static/art/hero/zaff-idle.webp?v=scene2" alt="" width="252" height="296" decoding="async"></span></span>
           </div>
-          <button type="button" class="mascot-hit" data-mascot="wann" data-i18n-aria="wannBtn" style="left:6.5%;top:46%;width:21.5%;height:40%"></button>
-          <button type="button" class="mascot-hit" data-mascot="uul" data-i18n-aria="uulBtn" style="left:34.8%;top:44.4%;width:24.5%;height:45%"></button>
-          <button type="button" class="mascot-hit" data-mascot="zaff" data-i18n-aria="zaffBtn" style="left:71.2%;top:50%;width:17.5%;height:40%"></button>
+          <button type="button" class="mascot-hit" data-mascot="wann" data-i18n-aria="wannBtn" style="left:7.8%;top:44.5%;width:18.6%;height:42%"></button>
+          <button type="button" class="mascot-hit" data-mascot="uul" data-i18n-aria="uulBtn" style="left:36%;top:43.5%;width:22.5%;height:47%"></button>
+          <button type="button" class="mascot-hit" data-mascot="zaff" data-i18n-aria="zaffBtn" style="left:70.3%;top:50.7%;width:19.5%;height:40%"></button>
           </div>
           <p class="mascot-bubble" role="status" hidden></p>
         </div>
@@ -654,17 +654,23 @@
           [4080, null, 0], [5600, 'blink', 0], [5710, null, 0]
         ]
       },
-      // hero cast: Uul waves with one body (hands down by default). Zaff's greet render differs in
-      // proportion from his idle render, so a swap pops; keep it off until the art is matched.
+      // hero cast (1408x768 canvas, boxes from hero/anchors.json). Uul changes pose with one body.
+      // Zaff idle and greet share head and baseline but are two renders, so the raise is a short
+      // cross-fade between poses, not a continuous flipper motion.
       heroUul: {
         cycle: 6200, phase: 300, hideBase: true,
-        poses: { blink: '/static/art/seq/uul-closed.webp', waveMid: '/static/art/seq/uul-wave-mid.webp', waveUp: '/static/art/seq/uul-wave-up.webp' },
+        poses: { blink: '/static/art/hero/uul-closed.webp?v=scene2', waveMid: '/static/art/hero/uul-waveMid.webp?v=scene2', waveUp: '/static/art/hero/uul-waveUp.webp?v=scene2' },
+        boxes: { waveMid: [-6.47, 103.96], waveUp: [-3.6, 99.64] },
         steps: [
           [500, 'waveMid', 0, 'tilt'], [650, 'waveUp', 0], [800, 'waveMid', 0], [950, 'waveUp', 0], [1100, 'waveMid', 0], [1250, 'waveUp', 0], [1400, 'waveMid', 0],
           [1650, null, 0, '-tilt'], [3900, 'blink', 0], [4010, null, 0]
         ]
       },
-      heroZaff: { cycle: 7500, phase: 2400, poses: {}, steps: [] },
+      heroZaff: {
+        cycle: 6800, phase: 1000,
+        poses: { greet: '/static/art/hero/zaff-greet.webp?v=scene2' },
+        steps: [[0, 'greet', 160, 'tilt'], [1800, null, 200, '-tilt']]
+      },
       zaff: {
         cycle: 7500, phase: 2400,
         poses: { greet: '/static/art/seq/zaff-greet.webp', chin: '/static/art/seq/zaff-chin.webp', chinClosed: '/static/art/seq/zaff-chin-closed.webp', closed: '/static/art/seq/zaff-closed.webp' },
@@ -683,6 +689,7 @@
       Object.entries(cfg.poses).forEach(([name, url]) => {
         const img = new Image();
         img.className = 'layer'; img.alt = ''; img.decoding = 'async'; img.src = url;
+        if (cfg.boxes && cfg.boxes[name]) { img.style.inset = 'auto'; img.style.top = '0'; img.style.height = '100%'; img.style.left = cfg.boxes[name][0] + '%'; img.style.width = cfg.boxes[name][1] + '%'; }
         sprite.insertBefore(img, sprite.querySelector('.zdots'));
         layers[name] = img;
       });

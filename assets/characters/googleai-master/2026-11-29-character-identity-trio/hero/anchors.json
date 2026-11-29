@@ -1,0 +1,120 @@
+{
+  "canvas": [
+    1408,
+    768
+  ],
+  "note": "x,y = kiri-atas kotak di kanvas hero; w,h = ukuran kotak. pivot = titik putar bahu (perkiraan, verifikasi di editor).",
+  "actors": [
+    {
+      "id": "wann",
+      "states": [
+        {
+          "state": "idle",
+          "file": "wann-hero-idle.webp",
+          "x": 124,
+          "y": 349,
+          "w": 234,
+          "h": 307,
+          "shoulder_pivot": [
+            241,
+            453
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uul",
+      "states": [
+        {
+          "state": "idle",
+          "file": "uul-hero-idle.webp",
+          "x": 531,
+          "y": 342,
+          "w": 278,
+          "h": 345,
+          "shoulder_pivot": [
+            670,
+            459
+          ]
+        },
+        {
+          "state": "grin",
+          "file": "uul-hero-grin.webp",
+          "x": 521,
+          "y": 342,
+          "w": 286,
+          "h": 345,
+          "shoulder_pivot": [
+            664,
+            459
+          ]
+        },
+        {
+          "state": "waveMid",
+          "file": "uul-hero-waveMid.webp",
+          "x": 513,
+          "y": 342,
+          "w": 289,
+          "h": 345,
+          "shoulder_pivot": [
+            658,
+            459
+          ]
+        },
+        {
+          "state": "waveUp",
+          "file": "uul-hero-waveUp.webp",
+          "x": 521,
+          "y": 342,
+          "w": 277,
+          "h": 345,
+          "shoulder_pivot": [
+            660,
+            459
+          ]
+        },
+        {
+          "state": "closed",
+          "file": "uul-hero-closed.webp",
+          "x": 531,
+          "y": 342,
+          "w": 278,
+          "h": 345,
+          "shoulder_pivot": [
+            670,
+            459
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zaff",
+      "states": [
+        {
+          "state": "idle",
+          "file": "zaff-hero-idle.webp",
+          "x": 1000,
+          "y": 397,
+          "w": 252,
+          "h": 296,
+          "shoulder_pivot": [
+            1171,
+            521
+          ]
+        },
+        {
+          "state": "greet",
+          "file": "zaff-hero-greet.webp",
+          "x": 1000,
+          "y": 397,
+          "w": 252,
+          "h": 296,
+          "shoulder_pivot": [
+            1171,
+            521
+          ]
+        }
+      ]
+    }
+  ]
+}

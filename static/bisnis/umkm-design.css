@@ -272,7 +272,6 @@ body .container { max-width: 1140px; }
 
 /* Hero cast: plate plus three transparent layers placed from scene.json anchors (percent of 1312x816).
    Uul changes pose in the sequencer; Wann floats; Zaff breathes. Only opacity/transform animate. */
-.mascot-stage .shop-hero-art { aspect-ratio: 1312 / 816; }
 .hero-cast { position: absolute; inset: 0; pointer-events: none; }
 .hero-actor { position: absolute; display: block; }
 .hero-actor > img, .hero-actor .sprite > img:first-child { display: block; width: 100%; height: auto; }
