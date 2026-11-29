@@ -1,0 +1,52 @@
+{
+  "plate": "warung-plate.png",
+  "soft_shadow": false,
+  "ground": 0.9,
+  "actors": [
+    {
+      "id": "wann",
+      "x": 0.17,
+      "y": 0.86,
+      "height": 0.42,
+      "states": {
+        "idle": {
+          "file": "wann-idle.png",
+          "height": 0.42
+        }
+      }
+    },
+    {
+      "id": "uul",
+      "x": 0.47,
+      "y": 0.9,
+      "height": 0.46,
+      "states": {
+        "idle": {
+          "file": "uul-idle.png",
+          "height": 0.46
+        },
+        "greet": {
+          "file": "uul-greet.png",
+          "height": 0.46
+        }
+      }
+    },
+    {
+      "id": "zaff",
+      "x": 0.8,
+      "y": 0.88,
+      "height": 0.38,
+      "states": {
+        "idle": {
+          "file": "zaff-idle.png",
+          "height": 0.38
+        },
+        "greet": {
+          "file": "zaff-greet.png",
+          "height": 0.38,
+          "dy": 0.025
+        }
+      }
+    }
+  ]
+}

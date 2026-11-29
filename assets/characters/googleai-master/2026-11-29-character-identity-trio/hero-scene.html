@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero warung — idle lalu menyapa</title>
+<style>
+  :root { --bg:#fffdf9; --ink:#0f172a; --muted:#475569; --line:#0f172a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); padding:clamp(18px,3vw,40px);
+         font:15px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { font-size:1.2rem; margin:0 0 .4em; }
+  p.note { color:var(--muted); font-size:.85rem; margin:.2em 0 1.4em; max-width:70ch; }
+  .scene { position:relative; border-radius:16px; overflow:hidden; border:2px solid var(--line);
+           box-shadow:4px 4px 0 var(--line); }
+  .scene > img.plate { display:block; width:100%; }
+  .actor { position:absolute; transform:translate(-50%,-100%); pointer-events:none; }
+  .actor img { display:block; width:100%; }
+  .actor .state { position:absolute; inset:0; }
+  .actor .state.hidden { visibility:hidden; }
+  .actor[data-id="wann"] { left:17%; top:86%; width:15.5%; }
+  .actor[data-id="uul"]  { left:47%; top:90%; width:17%; }
+  .actor[data-id="zaff"] { left:80%; top:90%; width:14%; }
+  .zaff-greet { animation: bob 2.4s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-1.2%) } }
+  @media (prefers-reduced-motion: reduce) { .zaff-greet { animation:none; } }
+  button { font:inherit; margin-top:16px; padding:.5em 1.1em; border:2px solid var(--line);
+           border-radius:999px; background:#fef08a; cursor:pointer; }
+  button:focus-visible { outline:3px solid #ad7225; outline-offset:3px; }
+</style>
+</head>
+<body>
+
+<h1>Hero warung — idle, lalu menyapa</h1>
+<p class="note">Pratinjau lokal, bukan bagian situs. Uul dan Zaff mulai dengan tangan turun,
+lalu menyapa. Wann melayang seperti biasa. Latar warung adalah plate terpisah; tiap
+karakter adalah lapisan transparan dengan anchor dari <code>scene.json</code>.</p>
+
+<div class="scene">
+  <img class="plate" src="scene/warung-plate.png" alt="Warung Uul">
+
+  <span class="actor" data-id="wann">
+    <span class="state"><img src="loops/wann-float-loop.webp" alt="Wann melayang"></span>
+  </span>
+
+  <span class="actor" data-id="uul">
+    <span class="state" data-state="idle"><img src="scene/uul-idle.png" alt="Uul tersenyum"></span>
+    <span class="state hidden" data-state="greet"><img src="loops/uul-wave-loop.webp" alt="Uul melambai"></span>
+  </span>
+
+  <span class="actor" data-id="zaff">
+    <span class="state" data-state="idle"><img src="scene/zaff-idle.png" alt="Zaff tersenyum"></span>
+    <span class="state hidden" data-state="greet"><img class="zaff-greet" src="scene/zaff-greet.png" alt="Zaff melambai"></span>
+  </span>
+</div>
+
+<button type="button" id="greet">Menyapa</button>
+
+<script>
+  // state swap, not a cross-fade: two different renders must never blend
+  const toggle = (on) => {
+    document.querySelectorAll('.actor').forEach(a => {
+      const states = a.querySelectorAll('.state');
+      if (states.length < 2) return;
+      states.forEach(s => s.classList.toggle('hidden',
+        (s.dataset.state === 'greet') !== on));
+      a.dispatchEvent(new CustomEvent('mascot:state', {
+        detail: { id: a.dataset.id, state: on ? 'greet' : 'idle' }, bubbles: true }));
+    });
+  };
+  document.getElementById('greet').addEventListener('click', () => toggle(true));
+  setTimeout(() => toggle(true), 1200);
+  // return to idle after a friendly beat
+  setInterval(() => {
+    toggle(false);
+    setTimeout(() => toggle(true), 600);
+  }, 9000);
+</script>
+
+</body>
+</html>
