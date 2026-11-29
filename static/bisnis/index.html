@@ -219,6 +219,7 @@
     .storyboard ol { padding-inline-start: 21px; margin-top: 4px; }
     .storyboard li + li { margin-top: 4px; }
     .demo-disabled { margin-top: 17px; box-shadow: none; color: #45534b; background: #edece5; cursor: not-allowed; }
+    .btn[hidden], .demo-note[hidden] { display: none; }
     .demo-note { margin-top: 6px; color: var(--muted); font-size: .875rem; }
     .activity-feed { list-style: none; border-radius: 12px; padding: 12px; background: #fff; }
     .activity-feed li { position: relative; display: grid; padding: 4px 8px 8px 17px; border-inline-start: 2px solid #e5d1bc; }
@@ -352,8 +353,9 @@
               <li data-i18n="s1r3" data-html></li>
               <li data-i18n="s1r4" data-html></li>
             </ul>
-            <button class="btn demo-disabled" type="button" disabled aria-describedby="wa-demo-status" data-i18n="waDemo"></button>
-            <p id="wa-demo-status" class="demo-note" data-i18n="waPending"></p>
+            <!-- WhatsApp demo CTA hidden until a dedicated demo account exists; restore by removing hidden. -->
+            <button class="btn demo-disabled" type="button" disabled hidden aria-describedby="wa-demo-status" data-i18n="waDemo"></button>
+            <p id="wa-demo-status" class="demo-note" hidden data-i18n="waPending"></p>
           </div>
         </div>
       </section>
@@ -435,36 +437,36 @@
   "id": {
     "title": "Syamsul Huda | AI dan otomasi untuk UMKM",
     "heroBadge": "AI dan otomasi untuk UMKM",
-    "h1": "Jawab chat pelanggan dan <span>rapikan pesanan toko.</span>",
-    "sub": "Saya Syamsul Huda. Mulai dari satu pekerjaan rutin di toko Anda, seperti menjawab pertanyaan stok atau mencatat pesanan dari chat.",
+    "h1": "Bantu jawab chat pelanggan dan <span>catat pesanan toko.</span>",
+    "sub": "Saya Syamsul Huda. Kita mulai dari satu pekerjaan rutin di toko Anda, misalnya menjawab \"stok masih ada?\" dari katalog, lalu mencatat pesanan dari chat ke spreadsheet.",
     "brandAria": "Syamsul Huda (Uul) — beranda",
     "s1tag": "Penjualan & layanan pelanggan",
     "s1title": "Jawab pertanyaan pelanggan",
     "s2tag": "Alur kerja & pencatatan",
     "s2title": "Rapikan pekerjaan rutin",
-    "s1sol": "Chatbot disusun untuk toko Anda: nama, gaya bahasa, dan aturan jawabnya ditentukan bersama. Pertanyaan seperti retur dapat diteruskan ke staf yang bertanggung jawab.",
+    "s1sol": "Chatbot disusun untuk toko Anda: nama, gaya bahasa, dan aturan jawabnya ditentukan bersama. Pertanyaan yang perlu keputusan, seperti retur, diteruskan ke staf.",
     "s1r4": "<strong>Nama dan gaya bicara bot</strong> mengikuti toko Anda. Wann hanyalah maskot contoh.",
     "s1r1": "<strong>Respons pelanggan</strong> dengan informasi dari sumber yang ditentukan.",
-    "s1r2": "<strong>Alur eskalasi</strong> untuk pertanyaan yang perlu ditangani manusia.",
-    "s1r3": "<strong>Integrasi bertahap</strong> dengan kanal dan sistem yang digunakan.",
-    "s2sol": "Hubungkan langkah yang berulang, seperti mencatat pesanan dari chat atau mengecek stok sebelum tutup toko.",
-    "s2r1": "<strong>Pencatatan terstruktur</strong> ke spreadsheet atau sistem bisnis.",
-    "s2r2": "<strong>Pemeriksaan dokumen</strong> dengan aturan yang ditinjau bersama.",
-    "s2r3": "<strong>Jejak proses</strong> untuk membantu tim meninjau hasil.",
+    "s1r2": "<strong>Diteruskan ke staf</strong> untuk pertanyaan yang perlu ditangani orang.",
+    "s1r3": "<strong>Disambungkan bertahap</strong> ke WhatsApp atau sistem yang Anda pakai.",
+    "s2sol": "Rapikan langkah yang berulang, seperti mencatat pesanan dari chat atau mengecek stok sebelum tutup toko.",
+    "s2r1": "<strong>Pesanan tercatat rapi</strong> di spreadsheet atau sistem toko.",
+    "s2r2": "<strong>Cek otomatis</strong> pada bukti transfer atau dokumen, dengan aturan yang kita sepakati.",
+    "s2r3": "<strong>Riwayat proses</strong> supaya tim bisa memeriksa hasilnya.",
     "ctaH": "Mulai dari satu alur kerja",
-    "ctaP": "Kirim gambaran singkat tentang proses yang ingin Anda perbaiki dan alat yang dipakai tim saat ini.",
-    "ctaBtn": "Hubungi Syamsul melalui WhatsApp",
-    "waText": "Halo Syamsul, saya mau konsultasi kebutuhan otomasi AI di bisnis saya",
+    "ctaP": "Cukup tulis satu pekerjaan rutin yang paling menyita waktu, dan alat yang dipakai sekarang (WhatsApp, spreadsheet, atau yang lain).",
+    "ctaBtn": "Chat Syamsul di WhatsApp",
+    "waText": "Halo Syamsul, saya punya satu pekerjaan rutin di toko yang ingin dirapikan: [tulis pekerjaannya, misalnya jawab chat stok atau catat pesanan].",
     "navServices": "Solusi",
     "langAria": "Bahasa",
     "navContact": "Kontak",
-    "heroContact": "Mulai konsultasi",
-    "heroWork": "Jelajahi contoh alur",
+    "heroContact": "Bahas kebutuhan toko",
+    "heroWork": "Lihat contoh cara kerjanya",
     "step1": "Ceritakan siapa yang menjalankan proses, kendalanya, dan hasil yang diinginkan.",
     "step2": "Kita petakan data, integrasi, serta langkah yang perlu ditinjau manusia.",
     "step3": "Jika cocok, kita sepakati ruang lingkup awal dan cara menilai hasilnya sebelum pengerjaan.",
-    "tryFlow": "Pilih alur untuk melihat jejak proses",
-    "features": "Fitur yang bisa dibahas",
+    "tryFlow": "Pilih pekerjaan untuk melihat contoh alurnya",
+    "features": "Yang bisa kita bahas",
     "heroAlt": "Uul melambai di depan warung bersama Wann, robot putih berantena, dan Zaff, seal kuning.",
     "wannAlt": "Wann, maskot robot putih dengan antena di kedua sisi kepala dan visor gelap, tampil sebagai contoh bot.",
     "wannBtn": "Wann, maskot robot. Tekan untuk mendengar sapaannya.",
@@ -476,38 +478,38 @@
     "zaffAlt": "Zaff, seal kuning dengan liontin roda gigi hijau mint.",
     "uulAlt": "Uul, tokoh ber-hoodie biru tua yang melambaikan tangan.",
     "storyLabel": "Contoh cerita demo",
-    "storyboardGuide": "Di cerita ini bot contoh diberi nama Wann. Bot toko Anda bisa memakai nama dan gaya bicara sendiri. Perhatikan kapan bot mengecek katalog dan kapan staf mengambil alih.",
+    "storyboardGuide": "Contoh tiga langkah: bot menjawab pertanyaan stok dari katalog. Di sini bot contohnya bernama Wann; bot toko Anda bisa punya nama dan gaya bicara sendiri.",
     "mainNav": "Navigasi utama",
     "videoLabel": "Rancangan video demo · ilustrasi",
     "videoPending": "Video demo sedang disiapkan",
-    "filmTitle": "Dari pertanyaan stok ke bantuan staf",
-    "frame1": "Pelanggan menanyakan stok kopi botol.",
-    "frame2": "Bot contoh (Wann) membaca stok dari katalog contoh.",
-    "frame3": "Permintaan retur diteruskan untuk ditinjau staf.",
+    "filmTitle": "Bot menjawab pertanyaan stok",
+    "frame1": "Pelanggan bertanya lewat chat: \"Kopi botol masih ada?\"",
+    "frame2": "Bot contoh (Wann) mengecek jumlah stok di katalog contoh.",
+    "frame3": "Bot membalas dengan stok yang tersedia. Jika datanya tidak ada, pertanyaan diteruskan ke staf.",
     "waDemo": "Coba di WhatsApp Business",
     "waPending": "Akun WhatsApp Business khusus demo belum tersedia.",
     "feedLabel": "Contoh alur · data ilustrasi",
-    "feedStart": "Masuk",
-    "feedCheck": "Diperiksa",
-    "feedEnd": "Langkah berikutnya",
+    "feedStart": "Yang masuk",
+    "feedCheck": "Dicek",
+    "feedEnd": "Lalu",
     "flows": [
       [
         "Pesanan",
         "Pesanan masuk dari chat.",
         "Alamat dan jumlah barang lengkap.",
-        "Pesanan siap masuk spreadsheet."
+        "Pesanan siap dicatat ke spreadsheet."
       ],
       [
         "Stok",
         "Stok kopi botol tersisa 3.",
-        "Jumlah melewati batas minimum contoh.",
-        "Buat pengingat restok."
+        "Stok di bawah batas minimum contoh (5 botol).",
+        "Buat pengingat untuk restok."
       ],
       [
         "Tagihan",
         "Bukti transfer pesanan A-104 masuk.",
-        "Jumlah berbeda dari tagihan.",
-        "Teruskan selisih ke staf."
+        "Jumlah transfer berbeda dari tagihan.",
+        "Teruskan selisihnya ke staf untuk dicek."
       ],
       [
         "Pengiriman",
@@ -519,43 +521,43 @@
         "Rekap harian",
         "Toko selesai beroperasi.",
         "Pesanan duplikat ditandai.",
-        "Siapkan rekap penjualan untuk diperiksa."
+        "Siapkan rekap penjualan untuk dicek pemilik toko."
       ]
     ]
   },
   "en": {
     "title": "Syamsul Huda | AI and automation for small businesses",
     "heroBadge": "AI and automation for small businesses",
-    "h1": "Answer customer chats and <span>keep orders organised.</span>",
-    "sub": "I’m Syamsul Huda. Start with one routine job in your shop, such as answering stock questions or recording orders from chat.",
+    "h1": "Help answer customer chats and <span>record shop orders.</span>",
+    "sub": "I’m Syamsul Huda. We start with one routine job in your shop, such as answering “is it in stock?” from your catalogue, then recording orders from chat into a spreadsheet.",
     "brandAria": "Syamsul Huda (Uul) — home",
     "s1tag": "Sales & customer support",
     "s1title": "Answer customer questions",
     "s2tag": "Workflow & record keeping",
     "s2title": "Keep routine work organised",
-    "s1sol": "Your chatbot is built for your shop: its name, tone of voice, and answering rules are agreed together. Questions such as return requests can go to the staff member who handles them.",
+    "s1sol": "Your chatbot is built for your shop: its name, tone of voice, and answering rules are agreed together. Questions that need a decision, such as returns, go to your staff.",
     "s1r4": "<strong>The bot’s name and voice</strong> follow your shop. Wann is only a sample mascot.",
     "s1r1": "<strong>Customer responses</strong> grounded in agreed sources.",
-    "s1r2": "<strong>Escalation paths</strong> for questions that need a person.",
-    "s1r3": "<strong>Phased integration</strong> with your channels and systems.",
-    "s2sol": "Connect recurring steps, such as recording orders from chat or checking stock before closing.",
-    "s2r1": "<strong>Structured records</strong> in spreadsheets or business systems.",
-    "s2r2": "<strong>Document checks</strong> with rules reviewed together.",
-    "s2r3": "<strong>Process trails</strong> that help teams review outcomes.",
+    "s1r2": "<strong>Handed to staff</strong> for questions that need a person.",
+    "s1r3": "<strong>Connected step by step</strong> to WhatsApp or the systems you use.",
+    "s2sol": "Tidy up recurring steps, such as recording orders from chat or checking stock before closing.",
+    "s2r1": "<strong>Orders recorded neatly</strong> in a spreadsheet or shop system.",
+    "s2r2": "<strong>Automatic checks</strong> on transfer receipts or documents, with rules we agree on.",
+    "s2r3": "<strong>A history of each step</strong> so your team can check the results.",
     "ctaH": "Start with one workflow",
-    "ctaP": "Send a short description of the process you want to improve and the tools your team uses today.",
-    "ctaBtn": "Contact Syamsul on WhatsApp",
-    "waText": "Hi Syamsul, I'd like to discuss AI automation for my business",
+    "ctaP": "Just write one routine job that eats the most time, and the tools you use now (WhatsApp, a spreadsheet, or anything else).",
+    "ctaBtn": "Chat with Syamsul on WhatsApp",
+    "waText": "Hi Syamsul, I have one routine job in my shop I'd like to tidy up: [write the job, e.g. answering stock chats or recording orders].",
     "navServices": "Solutions",
     "langAria": "Language",
     "navContact": "Contact",
-    "heroContact": "Start a consultation",
-    "heroWork": "Explore example workflows",
+    "heroContact": "Discuss your shop’s needs",
+    "heroWork": "See how it works",
     "step1": "Describe who runs the process, where it gets stuck, and what you want to achieve.",
     "step2": "We’ll map the data, integrations, and steps that need human review.",
     "step3": "If it’s a fit, we’ll agree on an initial scope and how to evaluate it before work begins.",
-    "tryFlow": "Choose a workflow to see its activity",
-    "features": "Features we can discuss",
+    "tryFlow": "Pick a job to see an example flow",
+    "features": "What we can discuss",
     "heroAlt": "Uul waves in front of a shop stall with Wann, a white robot with antennae, and Zaff, a yellow seal.",
     "wannAlt": "Wann, a white robot mascot with antennae on both sides of its head and a dark visor, shown as a sample bot.",
     "wannBtn": "Wann, the robot mascot. Press to hear its greeting.",
@@ -567,38 +569,38 @@
     "zaffAlt": "Zaff, a yellow seal wearing a mint-green gear pendant.",
     "uulAlt": "Uul, a character in a navy hoodie waving.",
     "storyLabel": "Demo story example",
-    "storyboardGuide": "In this story the sample bot is named Wann. Your shop’s bot can have its own name and voice. Watch for when the bot checks the catalogue and when a staff member takes over.",
+    "storyboardGuide": "A three-step example: the bot answers a stock question from the catalogue. Here the sample bot is named Wann; your shop’s bot can have its own name and voice.",
     "mainNav": "Main navigation",
     "videoLabel": "Demo video storyboard · illustration",
     "videoPending": "Demo video pending",
-    "filmTitle": "From stock questions to staff handoff",
-    "frame1": "A customer asks about bottled coffee stock.",
-    "frame2": "The sample bot (Wann) checks stock in the sample catalogue.",
-    "frame3": "A return request goes to a staff member for review.",
+    "filmTitle": "The bot answers a stock question",
+    "frame1": "A customer asks in chat: “Do you still have bottled coffee?”",
+    "frame2": "The sample bot (Wann) checks the quantity in the sample catalogue.",
+    "frame3": "The bot replies with the stock available. If the data is missing, the question goes to a staff member.",
     "waDemo": "Try on WhatsApp Business",
     "waPending": "A dedicated WhatsApp Business demo account is pending.",
     "feedLabel": "Workflow examples · illustrative data",
-    "feedStart": "Received",
+    "feedStart": "Comes in",
     "feedCheck": "Checked",
-    "feedEnd": "Next step",
+    "feedEnd": "Then",
     "flows": [
       [
         "Orders",
         "An order comes in from chat.",
         "The address and item quantities are complete.",
-        "The order is ready for the spreadsheet."
+        "The order is ready to record in the spreadsheet."
       ],
       [
         "Stock",
         "Three bottles of coffee remain.",
-        "Stock is below the sample minimum.",
-        "Create a restock reminder."
+        "Stock is below the sample minimum (5 bottles).",
+        "Create a reminder to restock."
       ],
       [
         "Payments",
         "A receipt arrives for order A-104.",
-        "The amount differs from the invoice.",
-        "Flag the difference for staff review."
+        "The transferred amount differs from the invoice.",
+        "Pass the difference to staff to check."
       ],
       [
         "Shipping",
@@ -610,7 +612,7 @@
         "Daily recap",
         "The shop has closed for the day.",
         "Duplicate orders are flagged.",
-        "Prepare the daily sales recap for review."
+        "Prepare the daily sales recap for the owner to check."
       ]
     ]
   }
