@@ -141,9 +141,17 @@ Aturan gerak:
 
 | Karakter | Loop | Isi | Catatan |
 | --- | --- | --- | --- |
-| Wann | `loops/wann-float-loop.webp` | 4 frame hover, transparan | melayang pelan; kedip terpisah di `wann-blink-friendly.webp` (latar krem) |
-| Uul | `loops/uul-wave-loop.webp` | 4 frame lambaian, transparan | lebar siluet berubah karena lengan, bukan drift |
-| Zaff | `loops/zaff-think-loop.webp` | 4 frame napas, transparan | satu frame sumber + pulsa 2%; pose berpikir dengan sirip di dagu |
+| Wann | `loops/wann-float-loop.webp` | 4 frame hover, transparan, 880 ms | disetujui owner; kedip terpisah `wann-blink-friendly.webp` (latar krem) |
+| Uul | `loops/uul-greet-loop.webp` | 5 frame, 2.000 ms, transparan | lambaian 4 pose lalu mata terpejam dengan senyum bergigi |
+| Zaff | `loops/zaff-cycle-loop.webp` | 3 frame, 2.660 ms, transparan | ceria (sirip naik) → berpikir + tiga titik → tangan ke dagu, mata terpejam |
+
+**Cara transisi dibuat.** Tiap pose adalah satu generasi terpisah, dipotong ke
+alpha, dinormalkan ukurannya, lalu **dipotong** (cut) — bukan dissolve. Saya uji
+dissolve 1–2 frame di 110–140 ms dan hasilnya double-exposure yang terlihat
+(hantu dua wajah). Potongan bersih lebih baik daripada tween palsu. Untuk
+gerak benar-benar halus, dibutuhkan in-between dari rig/animator atau lapisan
+terpisah (mata, sirip) yang dianimasikan CSS; lapisan titik berpikir sudah
+disediakan di `loops/layers/zaff-thinking-dots.png`.
 
 Aturan: satu loop per elemen, jangan menumpuk kedip di atas hover, sediakan still
 untuk reduced motion, dan jangan mengubah ukuran per frame.

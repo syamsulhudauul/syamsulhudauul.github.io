@@ -55,10 +55,10 @@ setel di peramban sebelum dipakai.</p>
     <img src="loops/wann-float-loop.webp" alt="Wann melayang" title="Wann — klik untuk chat">
   </span>
   <span class="actor" data-id="uul" style="left:47%; top:88%; width:17%">
-    <img src="loops/uul-wave-loop.webp" alt="Uul melambai" title="Uul — klik untuk layanan">
+    <img src="loops/uul-greet-loop.webp" alt="Uul melambai" title="Uul — klik untuk layanan">
   </span>
   <span class="actor" data-id="zaff" style="left:75%; top:86%; width:14%">
-    <img src="loops/zaff-think-loop.webp" alt="Zaff berpikir" title="Zaff — klik untuk alur kerja">
+    <img src="loops/zaff-cycle-loop.webp" alt="Zaff berpikir" title="Zaff — klik untuk alur kerja">
   </span>
 </div>
 <p class="note">Actor diposisikan dengan <code>%</code> terhadap kotak hero, bukan piksel,
@@ -73,15 +73,15 @@ supaya tetap menempel saat gambar diskalakan. Klik memicu <code>data-character</
     <p><button type="button" data-toggle>Jeda</button></p>
   </div>
   <div class="card" data-character="uul">
-    <h3>Uul — melambai</h3>
-    <div class="stage"><img src="loops/uul-wave-loop.webp" alt="Uul melambai" width="150"></div>
-    <div class="meta">4 frame · 260 ms · transparan · 45 KB</div>
+    <h3>Uul — melambai, lalu terpejam</h3>
+    <div class="stage"><img src="loops/uul-greet-loop.webp" alt="Uul melambai" width="150"></div>
+    <div class="meta">5 frame · 200 ms · transparan · 66 KB</div>
     <p><button type="button" data-toggle>Jeda</button></p>
   </div>
   <div class="card" data-character="zaff">
-    <h3>Zaff — berpikir</h3>
-    <div class="stage"><img src="loops/zaff-think-loop.webp" alt="Zaff berpikir" width="150"></div>
-    <div class="meta">4 frame · 300 ms · transparan · 85 KB</div>
+    <h3>Zaff — ceria → berpikir → terpejam</h3>
+    <div class="stage"><img src="loops/zaff-cycle-loop.webp" alt="Zaff berpikir" width="150"></div>
+    <div class="meta">3 frame · 140 ms · transparan · 68 KB</div>
     <p><button type="button" data-toggle>Jeda</button></p>
   </div>
 </div>
@@ -124,8 +124,8 @@ supaya tetap menempel saat gambar diskalakan. Klik memicu <code>data-character</
     btn.addEventListener('click', () => {
       const card = btn.closest('.card');
       const img = card.querySelector('.stage img');
-      const still = { wann: 'loops/wann-float-still.png', uul: 'loops/uul-wave-still.png', zaff: 'loops/zaff-think-still.png' }[card.dataset.character];
-      const loop = { wann: 'loops/wann-float-loop.webp', uul: 'loops/uul-wave-loop.webp', zaff: 'loops/zaff-think-loop.webp' }[card.dataset.character];
+      const still = { wann: 'loops/wann-float-still.png', uul: 'loops/uul-greet-still.png', zaff: 'loops/zaff-cycle-still.png' }[card.dataset.character];
+      const loop = { wann: 'loops/wann-float-loop.webp', uul: 'loops/uul-greet-loop.webp', zaff: 'loops/zaff-cycle-loop.webp' }[card.dataset.character];
       const paused = img.dataset.paused === '1';
       img.src = paused ? loop : still;
       img.dataset.paused = paused ? '0' : '1';

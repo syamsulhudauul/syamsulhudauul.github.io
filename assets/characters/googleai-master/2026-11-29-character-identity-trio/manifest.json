@@ -7,26 +7,26 @@
     "Zaff"
   ],
   "generator": "Gemini API (google-genai 3.6.1), models recorded in PROVENANCE.md",
-  "file_count": 72,
-  "total_bytes": 10768975,
+  "file_count": 83,
+  "total_bytes": 12847101,
   "files": [
     {
       "path": "GUIDE.md",
-      "bytes": 7386,
+      "bytes": 7944,
       "dimensions": null,
-      "sha256": "6373ae78dccc499f8b715da9162720eb80cea074dbcc079a286a6dc065200e2d"
+      "sha256": "91877dec315fc25a44aa210e816e869361e512df878f50f53f4a23892ef5ea6d"
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 4142,
+      "bytes": 4443,
       "dimensions": null,
-      "sha256": "89c7b643dbaebea96e5dd14a5b2124b4c7263e49db0ba2a78148bb734b022368"
+      "sha256": "4f909ab9d3dc0c7f04eae4248366b7ba4bf2fa74801fc3779b34c6179b3f9140"
     },
     {
       "path": "README.md",
-      "bytes": 4426,
+      "bytes": 4479,
       "dimensions": null,
-      "sha256": "2040a62a03b58707add9516fe07891398258f77f21ad2905dd54e4be49a606d9"
+      "sha256": "48a5dcb01c113b14e934d2687643ca46f27c4f8e5e972e9ddb2b1a789121730f"
     },
     {
       "path": "frames/uul-wave-1.png",
@@ -102,15 +102,42 @@
     },
     {
       "path": "loops-demo.html",
-      "bytes": 6928,
+      "bytes": 6970,
       "dimensions": null,
-      "sha256": "e4e28e6dcf9dd873d8f8807c7389670984d7ecffc98819bc6f276137777cfa66"
+      "sha256": "555306621e5d5dc8ff00efbfa7ae1bc641a47bc206047130af20e49260495fbd"
     },
     {
       "path": "loops/registry.json",
-      "bytes": 2446,
+      "bytes": 3303,
       "dimensions": null,
-      "sha256": "fe88062ff7ca9977712b406c781d6193d85c2038351fef678416f63138363a20"
+      "sha256": "0a7b8fbc19b9e47fd326220d6c2e01f9b1f58a341f3167e9913c7d18496a0945"
+    },
+    {
+      "path": "loops/uul-greet-loop-cream.webp",
+      "bytes": 46100,
+      "dimensions": [
+        287,
+        331
+      ],
+      "sha256": "6760c1f882f6508b8dbd07cee8693bed73fff9a2c5088567002159301d382cb8"
+    },
+    {
+      "path": "loops/uul-greet-loop.webp",
+      "bytes": 68392,
+      "dimensions": [
+        287,
+        331
+      ],
+      "sha256": "def242bf0186a369b9fbb76b038b81bbeb5dd862e1bdc2826a728018f6e777da"
+    },
+    {
+      "path": "loops/uul-greet-still.png",
+      "bytes": 98839,
+      "dimensions": [
+        287,
+        331
+      ],
+      "sha256": "03a96133e221a62d0df986a3902316d235b2d14fd7f12e61bd19f8558178a0ed"
     },
     {
       "path": "loops/uul-wave-loop-cream.webp",
@@ -176,6 +203,33 @@
       "sha256": "0a19f3497087f0818e97559263668bbc0730ab74182d65a233ff3fc23e4d76a9"
     },
     {
+      "path": "loops/zaff-cycle-loop-cream.webp",
+      "bytes": 44734,
+      "dimensions": [
+        441,
+        713
+      ],
+      "sha256": "7a00991afebdc9a9a3fcfdb07c2daf2d4be247e648191872b4cafda6843d9b4d"
+    },
+    {
+      "path": "loops/zaff-cycle-loop.webp",
+      "bytes": 68080,
+      "dimensions": [
+        441,
+        713
+      ],
+      "sha256": "75e8dbc27999df99b16b6fdf6c4f163d230945dcc194fbc53afbf546c4f7140c"
+    },
+    {
+      "path": "loops/zaff-cycle-still.png",
+      "bytes": 241882,
+      "dimensions": [
+        441,
+        713
+      ],
+      "sha256": "5790f9569e574ecaefd8441c320fafb5cef6083188a64851a101e5ecc54b5a64"
+    },
+    {
       "path": "loops/zaff-think-loop-cream.webp",
       "bytes": 50014,
       "dimensions": [
@@ -201,6 +255,15 @@
         480
       ],
       "sha256": "fbcd1bee8fbc8208c3b53175bfa3d0d84889c611a4efdd44b5d68a8d47ebf2dd"
+    },
+    {
+      "path": "loops/zaff-thinking-dots.png",
+      "bytes": 2874,
+      "dimensions": [
+        180,
+        76
+      ],
+      "sha256": "f18f7fdc1c837392b7d41280a46bd36c0f443bcc86332013a12c4b5809c60b69"
     },
     {
       "path": "mark/mark-uul-128-alpha.png",
@@ -329,6 +392,12 @@
       "sha256": "2e04e43d85985e691fd375827128028daa64e2a264f4d78bd276b60acbcf27ec"
     },
     {
+      "path": "source/make-transition",
+      "bytes": 7054,
+      "dimensions": null,
+      "sha256": "8a024789ed391d1aa49f3da244fba1fde2faf2d18f538b0ab09f5b9b8cd56bf9"
+    },
+    {
       "path": "source/portrait-source-magenta.png",
       "bytes": 319366,
       "dimensions": [
@@ -338,10 +407,37 @@
       "sha256": "d2e35162643650946337cc3d0f2d06cc6168473142f922a7558ec458154cec9f"
     },
     {
+      "path": "source/uul-closed-magenta.png",
+      "bytes": 491048,
+      "dimensions": [
+        960,
+        1113
+      ],
+      "sha256": "c47514131e12ca28dc74880febd8e68095c592c201d8da9588e6aab54f675107"
+    },
+    {
       "path": "source/verify-identity",
       "bytes": 8069,
       "dimensions": null,
       "sha256": "b4880f205f3733543830b163c3fd466d68d8a68ba7660e20f80661a83e8d7086"
+    },
+    {
+      "path": "source/zaff-a-cheer-magenta.png",
+      "bytes": 461345,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "717bae2eedec02d151b024d9bd7daf848a20e1168de50c12a0ad73e1159f3ece"
+    },
+    {
+      "path": "source/zaff-c-think-closed-magenta.png",
+      "bytes": 545967,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "1bbb4d1bcc1bca385e0aefa975776028cda44b333deb790d8f744ebafa08a914"
     },
     {
       "path": "uul/VERIFY.md",

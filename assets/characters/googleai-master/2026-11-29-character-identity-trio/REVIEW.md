@@ -60,3 +60,32 @@ Folder [`review/`](review/): screenshot hero dan bagian chat/alur kerja di deskt
 1. Lengan kiri Uul sebagai layer transparan terpisah (lalu lambaian bisa berada di hero).
 2. Wann sebagai potongan transparan tunggal (satu frame stabil) agar bisa melayang tanpa menggandakan karakter. Frame hover sekarang tidak stabil.
 3. Zaff dengan tangan terpisah, atau keputusan owner atas pose `zaff-think`.
+
+## Gerak Zaff dan Uul menurut arahan timing (29 November 2026, sore)
+
+Arahan: [`site-motion/motion-timing-spec.md`](site-motion/motion-timing-spec.md) (Zaff 7,5 dtk, Uul 6,8 dtk, fase Wann 0 s, Uul +0,9 s, Zaff +2,4 s). Wann tidak diubah.
+
+### Yang diterapkan di situs (potret Uul dan Zaff)
+
+Sequencer pose: beberapa pose terdaftar (satu latar krem dan bayangan yang sama), diganti dengan crossfade opacity, ditambah napas 1,5 px, miring 2 derajat, dan angguk 1,5 derajat. Hanya transform, opacity, dan properti `rotate`/`scale` yang dianimasikan. Layer dibuat hanya saat bingkai terlihat dan gerak diizinkan, dihapus saat keluar layar atau tab tersembunyi. Reduced motion: tidak ada layer, hanya satu gambar diam.
+
+| Karakter | Urutan yang benar-benar terjadi | Yang tidak ada aset pendukungnya |
+| --- | --- | --- |
+| Uul | senyum bergigi, mata terpejam (pose sheet, tilt 2 derajat), mata buka, angguk, lambaian tiga ayunan (2 pose lengan dari aset lambaian asli, jeda 0,13 dtk), kembali, kedip singkat | Transisi diam-senyum ke senyum bergigi: seluruh pose dasar sudah bergigi, jadi tidak ada perubahan mulut. Lambaian hanya dua pose lengan yang bergantian, bukan lengkungan mulus |
+| Zaff | lengan terentang ke samping (pose sheet "menjelaskan", pengganti kasar "tangan naik ceria"), tiga titik putih berdenyut bertahap 240 ms, pose tangan ke dagu (tampak 3/4, pose sheet), kelopak mata tertutup digambar CSS di atas pose dagu, kembali, kedip singkat | Tangan naik ceria sungguhan, transisi tangan turun, dan pose dagu menghadap depan. Pose dagu pada sheet berputar 3/4 sehingga crossfade tampak berputar. Kelopak mata CSS berupa tambalan datar, bukan mata terpejam yang digambar |
+
+Bukti: `review/seq-uul-10s-contact-sheet.jpg`, `review/seq-zaff-10s-contact-sheet.jpg`, `review/seq-*-mobile.jpg`. Ini kandidat, bukan animasi tubuh yang mulus. Ghosting tipis masih terlihat sesaat saat crossfade pose lengan.
+
+### Loop baru dari GOOGLEAI_MASTER (`loops/uul-greet-loop`, `loops/zaff-cycle-loop`)
+
+Diperiksa di browser dan secara numerik. Keduanya potongan pose (hard cut), bukan transisi mulus, dan tidak dipakai di situs:
+
+- `uul-greet-loop`: frame 1 sampai 4 sama dengan lambaian lama. Frame 5 (mata terpejam, senyum lebar, tangan terangkat) berasal dari generasi baru: hoodie lebih gelap dan kusam (rata-rata RGB biru 135,128,108 melawan 81,83,107), kulit lebih kuning, skala dan posisi berbeda. Memutar loop ini menampilkan loncatan warna dan skala pada frame terakhir.
+- `zaff-cycle-loop`: tiga pose persis yang diminta (angkat sirip, tangan ke dagu, mata terpejam), tetapi warna jauh lebih oranye dan merah muda dibanding sheet (perut merah muda, bukan krem), dan tinggi siluet berubah 594, 649, 647 px antar frame (selisih sekitar 9%), jadi antarframe tidak terdaftar. Upaya saya mencocokkan warna dan skala otomatis gagal (hidung jadi hijau, kepala terpotong), lihat `review/zaff-cycle-color-match-attempt.jpg`.
+- Dibutuhkan: pose-pose itu digenerasi ulang pada kanvas dan skala yang sama dengan sheet (atau diedit dari satu frame sumber seperti pasangan kedip), warna disamakan dengan sheet, lalu dipotong sebagai layer lengan dan mata terpisah.
+
+### Performa terukur (Chromium headless, CPU 4x, mobile)
+
+- Unduhan: 118 KB (reduced motion) melawan 170 KB (gerak, setelah menggulir semua). Delapan frame pose (total 56 KB) diunduh hanya saat potret terlihat.
+- 9 detik (satu siklus penuh) per karakter: sekitar 120 fps, frame terburuk 9,4 ms, nol frame di atas 33 ms. Angka headless tanpa GPU, hanya indikasi.
+- Animasi CSS aktif: 1 sampai 2 per potret saat terlihat, nol di luar layar atau saat tab tersembunyi. Layer 0 setelah menggulir menjauh atau tab tersembunyi.

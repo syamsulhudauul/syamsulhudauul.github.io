@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""make-transition — build a pose-to-pose loop from separate stills.
+
+  make-transition --key a.png --hold 3 --key b.png --hold 4 --key c.png --hold 4 \
+                  --tween 2 --ms 110 --name zaff-loop --outdir loops
+
+Why this shape: the model will not deliver a frame-consistent sequence, but it
+will deliver consistent *poses*. So each pose is generated once, cut to alpha,
+normalised by head width (the seal's head is the stable measure; bbox height
+changes when a flipper rises), aligned on the feet, and then cross-faded. A
+1–2 frame dissolve reads as a smooth transition at 9–11 fps without inventing
+in-between poses the artwork does not support.
+"""
+import argparse
+import math
+import pathlib
+import sys
+
+import numpy as np
+from PIL import Image
+
+
+def head_width(im):
+    """Width of the head band — stable across poses, unlike the bounding box."""
+    a = np.asarray(im.convert("RGBA"))
+    alpha = a[..., 3] > 32
+    ys, xs = np.where(alpha)
+    if not len(ys):
+        return max(1, im.width // 3)
+    top, bot = ys.min(), ys.max()
+    band = alpha[int(top + (bot - top) * 0.08):int(top + (bot - top) * 0.28)]
+    widths = band.sum(axis=1)
+    return float(np.percentile(widths, 80)) or 1.0
+
+
+def bbox_height(im):
+    a = np.asarray(im.convert("RGBA"))
+    ys, xs = np.where(a[..., 3] > 32)
+    return float(ys.max() - ys.min() + 1) if len(ys) else float(im.height)
+
+
+def normalise(keys, headroom=0.0, mode="head"):
+    """Scale each pose so the character does not change size between poses.
+
+    head: match head width (keeps the face consistent, lets the body vary)
+    height: match full body height (keeps the silhouette consistent; use this
+            when a raised flipper or a change of pose moves the bbox)
+    """
+    if mode == "height":
+        target_h = float(np.median([bbox_height(k) for k in keys]))
+        scaled = []
+        for k in keys:
+            s = target_h / bbox_height(k)
+            scaled.append(k.resize((max(1, round(k.width * s)), max(1, round(k.height * s))),
+                                   Image.LANCZOS))
+        cw = max(k.width for k in scaled) + 8
+        ch = int((max(k.height for k in scaled) + 8) * (1 + headroom))
+        out = []
+        for k in scaled:
+            canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+            canvas.alpha_composite(k, ((cw - k.width) // 2, ch - k.height - 4))
+            out.append(canvas)
+        return out
+
+    target = float(np.median([head_width(k) for k in keys]))
+    scaled = []
+    for k in keys:
+        s = target / head_width(k)
+        w, h = max(1, round(k.width * s)), max(1, round(k.height * s))
+        scaled.append(k.resize((w, h), Image.LANCZOS))
+    cw = max(k.width for k in scaled) + 8
+    ch = int((max(k.height for k in scaled) + 8) * (1 + headroom))
+    out = []
+    for k in scaled:
+        canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        canvas.alpha_composite(k, ((cw - k.width) // 2, ch - k.height - 4))
+        out.append(canvas)
+    return out
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--key", action="append", default=[])
+    ap.add_argument("--hold", action="append", type=int, default=[])
+    ap.add_argument("--tween", type=int, default=2)
+    ap.add_argument("--ms", type=int, default=110)
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--norm", choices=["head", "height"], default="head")
+    ap.add_argument("--outdir", default=".")
+    ap.add_argument("--dots-file", default="")
+    ap.add_argument("--dots-from", type=int, default=0, help="first frame index (0-based) that shows the dots")
+    ap.add_argument("--dots-x", type=float, default=0.62, help="left edge, share of canvas width")
+    ap.add_argument("--dots-y", type=float, default=0.06, help="top edge, share of canvas height")
+    args = ap.parse_args(argv)
+
+    if len(args.key) < 2:
+        print("need at least two --key", file=sys.stderr)
+        return 2
+    holds = args.hold or [3] * len(args.key)
+    if len(holds) != len(args.key):
+        print("--hold must match --key count", file=sys.stderr)
+        return 2
+
+    keys = normalise([Image.open(k).convert("RGBA") for k in args.key],
+                     headroom=0.16 if args.dots_file else 0.0, mode=args.norm)
+
+    def premul(im):
+        a = np.asarray(im).astype(np.float32) / 255.0
+        rgb = a[..., :3] * a[..., 3:4]
+        return rgb, a[..., 3]
+
+    def blend_pm(a, b, t):
+        """Cross-dissolve on premultiplied alpha.
+
+        Straight RGBA blending mixes the black of transparent pixels into the
+        edges, which shows up as a grey ghost around the character.
+        """
+        ra, aa = premul(a)
+        rb, ab = premul(b)
+        rgb = ra * (1 - t) + rb * t
+        alpha = aa * (1 - t) + ab * t
+        out = np.concatenate([rgb, alpha[..., None]], axis=2)
+        out[..., :3] = np.divide(out[..., :3], out[..., 3:4], out=np.zeros_like(out[..., :3]),
+                                 where=out[..., 3:4] > 1e-4)
+        return Image.fromarray((np.clip(out, 0, 1) * 255).astype(np.uint8), "RGBA")
+    frames = []
+    n = len(keys)
+    for i, key in enumerate(keys):
+        frames.extend([key] * holds[i])
+        nxt = keys[(i + 1) % n]
+        for t in range(1, args.tween + 1):
+            frames.append(blend_pm(key, nxt, t / (args.tween + 1)))
+
+    if args.dots_file:
+        dots = Image.open(args.dots_file).convert("RGBA")
+        bw = int(frames[0].width * 0.24)
+        dots = dots.resize((bw, round(dots.height * bw / dots.width)), Image.LANCZOS)
+        px = int(frames[0].width * args.dots_x)
+        py = max(2, int(frames[0].height * 0.12) - dots.height - 4)
+        frames = [f if i < args.dots_from else Image.alpha_composite(
+            f, Image.new("RGBA", f.size, (0, 0, 0, 0))).copy() for i, f in enumerate(frames)]
+        for i in range(args.dots_from, len(frames)):
+            layer = Image.new("RGBA", frames[i].size, (0, 0, 0, 0))
+            layer.alpha_composite(dots, (px, py))
+            frames[i] = Image.alpha_composite(frames[i], layer)
+
+    out = pathlib.Path(args.outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    for i, f in enumerate(frames, 1):
+        f.save(out / f"{args.name}-{i:02d}.png", optimize=True)
+    loop = out / f"{args.name}-loop.webp"
+    frames[0].save(loop, save_all=True, append_images=frames[1:],
+                   duration=args.ms, loop=0, quality=86, method=6)
+    cream = out / f"{args.name}-loop-cream.webp"
+    flat = [Image.alpha_composite(Image.new("RGBA", f.size, "#FFFDF9"), f).convert("RGB")
+            for f in frames]
+    flat[0].save(cream, save_all=True, append_images=flat[1:],
+                 duration=args.ms, loop=0, quality=86, method=6)
+    frames[0].save(out / f"{args.name}-still.png", optimize=True)
+
+    total = len(frames) * args.ms
+    print(f"{args.name}: {len(frames)} frames, {frames[0].size[0]}x{frames[0].size[1]}, "
+          f"{args.ms} ms each, {total} ms cycle -> {loop.name}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

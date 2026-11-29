@@ -9,14 +9,21 @@
     {
       "id": "wann",
       "name": "Wann",
-      "behaviour": "float",
+      "behaviour": "float + blink",
       "loop": "loops/wann-float-loop.webp",
       "loop_cream": "loops/wann-float-loop-cream.webp",
       "still": "loops/wann-float-still.png",
+      "blink": "loops/wann-blink-friendly.webp",
+      "blink_alpha": true,
       "width": 321,
       "height": 413,
       "frames": 4,
-      "frame_ms": 220,
+      "durations_ms": [
+        220,
+        220,
+        220,
+        220
+      ],
       "alpha": true,
       "bytes": 60628,
       "hero_anchor": {
@@ -26,52 +33,64 @@
       },
       "click": "buka panel chat / demo asisten",
       "alt": "Wann, robot putih dengan antena samping, melayang pelan",
-      "blink": "loops/wann-blink-friendly.webp",
-      "blink_width": 512,
-      "blink_height": 512,
-      "blink_alpha": true
+      "cycle_ms": 880
     },
     {
       "id": "uul",
       "name": "Uul",
-      "behaviour": "wave",
-      "loop": "loops/uul-wave-loop.webp",
-      "loop_cream": "loops/uul-wave-loop-cream.webp",
-      "still": "loops/uul-wave-still.png",
-      "width": 276,
-      "height": 320,
-      "frames": 4,
-      "frame_ms": 260,
+      "behaviour": "wave → eyes closed, toothy smile",
+      "loop": "loops/uul-greet-loop.webp",
+      "loop_cream": "loops/uul-greet-loop-cream.webp",
+      "still": "loops/uul-greet-still.png",
+      "previous": "loops/uul-wave-loop.webp",
+      "width": 287,
+      "height": 331,
+      "frames": 5,
+      "durations_ms": [
+        200,
+        200,
+        200,
+        200,
+        1200
+      ],
       "alpha": true,
-      "bytes": 46524,
+      "bytes": 68392,
       "hero_anchor": {
         "x": 0.47,
         "y": 0.88,
         "w": 0.17
       },
       "click": "buka halaman layanan",
-      "alt": "Uul, pria ber-hoodie navy, melambaikan tangan"
+      "alt": "Uul melambai, lalu menutup mata dengan senyum lebar",
+      "cycle_ms": 2000
     },
     {
       "id": "zaff",
       "name": "Zaff",
-      "behaviour": "think",
-      "loop": "loops/zaff-think-loop.webp",
-      "loop_cream": "loops/zaff-think-loop-cream.webp",
-      "still": "loops/zaff-think-still.png",
-      "width": 292,
-      "height": 491,
-      "frames": 4,
-      "frame_ms": 300,
+      "behaviour": "cheer → thinking dots → hand to chin → eyes closed",
+      "loop": "loops/zaff-cycle-loop.webp",
+      "loop_cream": "loops/zaff-cycle-loop-cream.webp",
+      "still": "loops/zaff-cycle-still.png",
+      "previous": "loops/zaff-think-loop.webp",
+      "layer_dots": "loops/layers/zaff-thinking-dots.png",
+      "width": 441,
+      "height": 713,
+      "frames": 3,
+      "durations_ms": [
+        840,
+        840,
+        980
+      ],
       "alpha": true,
-      "bytes": 87834,
+      "bytes": 68080,
       "hero_anchor": {
         "x": 0.75,
         "y": 0.86,
         "w": 0.14
       },
       "click": "buka demo alur kerja",
-      "alt": "Zaff, anjing laut kuning, berpikir dengan sirip di dagu"
+      "alt": "Zaff mengangkat sirip, berpikir dengan tiga titik, lalu menutup mata",
+      "cycle_ms": 2660
     }
   ],
   "rules": [
@@ -79,5 +98,10 @@
     "Still fallback wajib saat prefers-reduced-motion atau animasi gagal dimuat.",
     "Jangan memutar kedip Wann bersamaan dengan hover di elemen yang sama (kedip berlatar krem).",
     "Klik target minimal 44x44 CSS px, dapat dijangkau keyboard, dan punya label."
-  ]
+  ],
+  "transitions": {
+    "method": "pose-to-pose: tiap pose satu generasi, dinormalkan lebar kepala, disejajarkan kaki, lalu dipotong (bukan dissolve)",
+    "why": "dissolve antar pose menghasilkan ghosting ganda yang terlihat pada 110–140 ms; potongan lebih bersih",
+    "smooth_upgrade": "butuh in-between dari rig/animator, atau lapisan terpisah (mata, sirip) yang dianimasikan CSS"
+  }
 }

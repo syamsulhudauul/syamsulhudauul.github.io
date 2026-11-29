@@ -17,7 +17,8 @@ ada aset yang diunduh. Prompt lengkap ada di [`prompts.json`](prompts.json).
 | **Revisi Ref A**: sheet, ekspresi, hero warung, sprite hover (+2 re-roll) | `gemini-3-pro-image` 2, `gemini-3.1-flash-image` 4 | 6 |
 | **Trio final**: hero 3 karakter (+1 re-roll), portrait Zaff magenta, idle sheet Zaff | `gemini-3-pro-image` 2, `gemini-3.1-flash-image` 2 | 4 |
 | **Loop**: Zaff berpikir (1 generasi) | `gemini-3.1-flash-image` | 1 |
-| **Total** | | **27** |
+| **Animasi baru**: Zaff ceria, Zaff mata terpejam, Uul mata terpejam | `gemini-3.1-flash-image` | 3 |
+| **Total** | | **30** |
 
 Biaya: API mengembalikan jumlah token, bukan angka uang. Jumlah generasi di atas
 persis; angka rupiah hanya ada di halaman usage AI Studio milik pemilik dan
@@ -41,6 +42,9 @@ persis; angka rupiah hanya ada di halaman usage AI Studio milik pemilik dan
   merah/biru) + rebalancing midtone, lalu batang mata diwarnai ulang ke mint
   spesifikasi dengan mempertahankan shading. Satu re-roll dibuang karena model
   beralih ke gaya vektor datar saat prompt meminta mint jenuh.
+- **Transisi pose.** Tiap pose satu generasi; dissolve antar pose menghasilkan
+  double-exposure yang terlihat, jadi loop memakai potongan bersih. Sudah diuji
+  dan dilaporkan, bukan disembunyikan.
 - **Loop.** Hanya pose Zaff berpikir yang butuh generasi baru; loop Wann dan Uul
   memakai frame yang sudah lolos verifikasi. Gerak napas Zaff dibuat dari satu
   frame (pulsa skala 1,8%) supaya tidak ada flicker atau lompatan skala.
