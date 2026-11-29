@@ -29,7 +29,7 @@
       padding: 0 16px 80px;
     }
     .container {
-      max-width: 740px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -70,10 +70,7 @@
     }
     .lang-btn + .lang-btn { border-left: 2px solid var(--border); }
     .lang-btn:hover { background: var(--yellow); }
-    .lang-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
-    [data-i18n] { transition: opacity .14s ease; }
-    .i18n-swap [data-i18n] { opacity: 0; }
-    @media (prefers-reduced-motion: reduce) { [data-i18n] { transition: none; } }
+    .lang-btn[aria-pressed="true"] { background: var(--accent); color: var(--text); }
 
 
     html { scroll-behavior:smooth; }
@@ -121,14 +118,12 @@
       line-height: 1.22;
       letter-spacing: -0.02em;
       margin-bottom: 14px;
+      text-wrap: balance;
     }
     .hero h1 span {
       background: var(--yellow);
-      padding: 0 6px;
-      border: 2px solid var(--border);
-      box-shadow: 3px 3px 0px var(--border);
-      display: inline-block;
-      margin-top: 4px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
     }
     .hero-desc {
       font-size: 15px;
@@ -159,9 +154,10 @@
       padding: 3px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 2px 2px 0px #0f172a;
       z-index: 5; pointer-events: none;
     }
-    .stage-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-size: 56px; gap: 18px; }
-    .no-webgl .stage-fallback { display: flex; }
-    .no-webgl #stage3d { display: none; }
+    .stage-fallback { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); place-items: center; pointer-events: none; }
+    .stage-fallback img { width: 90%; height: auto; max-width: 240px; }
+    .has-webgl .stage-fallback { display: none; }
+    .mascot-stage:not(.has-webgl) #stage3d { visibility: hidden; }
     .trio { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(3, 1fr); pointer-events: none; }
     .char { position: relative; display: flex; justify-content: center; align-items: flex-end; padding-bottom: 12px; }
     .label {
@@ -185,6 +181,7 @@
       border: 6px solid transparent; border-top-color: #0f172a;
     }
     .bubble.on { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    .stage-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
     @media (max-width: 600px) {
       .nav { flex-wrap:wrap; gap:8px; padding:10px 0; }
@@ -201,12 +198,10 @@
       .stage-tag { max-width:calc(100% - 24px); white-space:normal; text-align:center; }
     }
 
-    /* Buttons */
-    .btn-row {
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 32px;
     }
     .btn {
       display: inline-flex;
@@ -224,7 +219,7 @@
     }
     .btn-primary {
       background: var(--accent);
-      color: #ffffff;
+      color: var(--text);
       box-shadow: var(--shadow);
     }
     .btn-primary:hover {
@@ -242,200 +237,112 @@
       transform: translateY(-2px);
     }
 
-    /* Proof Numbers */
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 44px;
-    }
-    .proof-item {
-      background: #ffffff;
+    :where(a, button):focus-visible { outline: 3px solid #147d52; outline-offset: 4px; }
+    .hero-desc, .final-cta p { font-size: 1rem; }
+    .solution-card, .evidence {
+      margin-bottom: 24px;
+      padding: clamp(16px, 3.8vw, 32px);
       border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: 3px 3px 0px var(--border);
-    }
-    .proof-num {
-      font-size: 24px;
-      font-weight: 900;
-      color: #0f172a;
-    }
-    .proof-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Solution Card Layout */
-    .solution-card {
-      background: #ffffff;
-      border: 2px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 20px;
+      border-radius: 22px;
+      background: #fff;
       box-shadow: var(--shadow);
-      margin-bottom: 32px;
     }
-    .card-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+    .solution-intro { max-width: 68ch; margin-bottom: 20px; }
+    .solution-intro p, .workflow-features li, .evidence p { color: var(--muted); }
     .service-tag {
-      font-size: 11px;
+      display: inline-block;
+      background: #e8f4e8;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: .875rem;
       font-weight: 800;
-      background: var(--yellow);
-      border: 1.5px solid var(--border);
-      padding: 2px 10px;
-      border-radius: 999px;
     }
-    .card-title {
-      font-size: 19px;
-      font-weight: 900;
-      margin-bottom: 16px;
-      line-height: 1.3;
-    }
-
-    /* Professional Narrative Sections */
-    .block-pain {
-      background: #fff1f2;
-      border-left: 4px solid #f43f5e;
-      padding: 12px 14px;
-      border-radius: 4px 10px 10px 4px;
-      margin-bottom: 14px;
-      font-size: 13.5px;
-      color: #881337;
-      line-height: 1.55;
-    }
-    .block-pain h5 {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-      color: #be123c;
-    }
-
-    .block-sol {
-      background: #f0fdf4;
-      border-left: 4px solid #22c55e;
-      padding: 12px 14px;
-      border-radius: 4px 10px 10px 4px;
-      margin-bottom: 16px;
-      font-size: 13.5px;
-      color: #14532d;
-      line-height: 1.55;
-    }
-    .block-sol h5 {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-      color: #15803d;
-    }
-
-    .block-results {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 14px;
-    }
-    .block-results h5 {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: #0f172a;
-      margin-bottom: 8px;
-      display: flex;
+    #otomasi .service-tag { background: var(--orange); }
+    #katalog .service-tag { background: var(--blue); }
+    .card-title { font-size: clamp(1.4rem, 4vw, 2rem); line-height: 1.25; margin: 8px 0; }
+    .workflow-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
+    .demo-box, .workflow-features { padding: clamp(12px, 2.2vw, 20px); border-radius: 16px; }
+    .demo-box { background: #f6faf3; border: 1px solid #c9d9ca; }
+    #otomasi .demo-box { background: #fff7ed; border-color: #e5d1bc; }
+    #katalog .demo-box { background: #f1f8fc; border-color: #c6dce8; }
+    .workflow-features { background: #fffaf0; border: 1px solid #e5dbca; }
+    .workflow-features ul { padding-inline-start: 20px; margin-top: 8px; }
+    .workflow-features li + li { margin-top: 12px; }
+    .companion { margin-bottom: 12px; }
+    .companion-button {
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-    }
-    .results-list {
-      list-style: none;
-      font-size: 13px;
-      color: #334155;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .results-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-    .results-list li::before {
-      content: "✔";
-      color: #16a34a;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    /* Interactive WA Demo */
-    .demo-box {
-      background: #f1f5f9;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin: 16px 0;
-    }
-    .demo-bar {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 800;
-      color: #64748b;
-      margin-bottom: 8px;
-    }
-    .wa-chat {
-      background: #efeae2;
-      border-radius: 10px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12.5px;
-    }
-    .chat-bubble {
-      max-width: 85%;
-      padding: 8px 12px;
-      border-radius: 8px;
-      line-height: 1.4;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-    }
-    .chat-user {
-      align-self: flex-end;
-      background: #dcf8c6;
-      border-top-right-radius: 0;
-    }
-    .chat-bot {
-      align-self: flex-start;
-      background: #ffffff;
-      border-top-left-radius: 0;
-    }
-    .chip-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-    .chip-btn {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 10px;
-      font-size: 11px;
-      font-weight: 700;
+      gap: 10px;
+      padding: 0 14px 0 2px;
+      border: 1px solid #a7b8ae;
+      border-radius: 16px;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      text-align: left;
       cursor: pointer;
-      box-shadow: 1px 1px 0px var(--border);
-      transition: background 0.15s ease;
     }
-    .chip-btn:hover {
-      background: var(--yellow);
+    .companion-button:hover, .companion-button[aria-expanded="true"] { border-color: #147d52; background: #f8fff9; }
+    .companion-art { display: grid; place-items: center; width: clamp(84px, 13vw, 120px); aspect-ratio: 1; }
+    .companion-art img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+    .companion-wave { visibility: hidden; }
+    .companion-action { display: block; color: #116b48; font-size: .875rem; text-decoration: underline; }
+    .companion-hint {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 0 12px 12px;
+      background: #18372a;
+      color: #fff;
+      font-size: .9375rem;
+    }
+    .companion.in-view .companion-art { animation: mascot-greeting .85s ease-out; transform-origin: 50% 80%; }
+    [data-character="uul"].in-view .companion-art img:first-child { animation: wave-rest .85s steps(1) both; }
+    [data-character="uul"].in-view .companion-wave { animation: wave-raised .85s steps(1) both; }
+    @keyframes mascot-greeting {
+      0% { opacity: 0; transform: translate(-12px, 8px) rotate(-8deg); }
+      35% { opacity: 1; transform: translateY(-5px) rotate(10deg); }
+      58% { transform: translateY(-2px) rotate(-7deg); }
+      78% { transform: rotate(5deg); }
+      100% { transform: none; }
+    }
+    @keyframes wave-rest {
+      0%, 80% { visibility: visible; }
+      23% { visibility: hidden; }
+    }
+    @keyframes wave-raised {
+      0%, 80% { visibility: hidden; }
+      23% { visibility: visible; }
+    }
+    .demo-label { color: #324c3e; font-size: .875rem; font-weight: 700; margin-bottom: 3px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .chip-btn {
+      min-height: 44px;
+      padding: 6px 10px;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #718477;
+      border-radius: 8px;
+      font: inherit;
+      font-size: .875rem;
+      cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--yellow); }
+    .chip-btn[aria-pressed="true"] { background: #18372a; color: #fff; border-color: #18372a; }
+    .demo-output { background: #fff; padding: 10px 12px; border-radius: 10px; min-height: 106px; }
+    .sample-input { font-weight: 700; margin-bottom: 4px; }
+    .evidence ul { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0 20px; }
+    .evidence li { background: #f7faf6; border-radius: 12px; padding: 14px; }
+    .evidence li a { color: #116b48; font-weight: 800; }
+    .consultation-steps { max-width: 55ch; margin: 0 auto 20px; padding-inline-start: 24px; text-align: start; }
+    .consultation-steps li + li { margin-top: 8px; }
+    @media (max-width: 635px) {
+      .workflow-layout, .evidence ul { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .companion.in-view .companion-art, [data-character="uul"].in-view .companion-art img { animation: none; }
+      .audience-card, .bubble, .btn { transition: none; }
+      .audience-card:hover, .audience-card:focus-visible, .btn:hover { transform: none; }
     }
 
     /* Final CTA Section */
@@ -454,25 +361,10 @@
       margin-bottom: 10px;
     }
     .final-cta p {
-      font-size: 14.5px;
+      font-size: 1rem;
       color: #334155;
       max-width: 520px;
       margin: 0 auto 22px;
-    }
-    .trust-badges {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-    .trust-pill {
-      background: #ffffff;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 11px;
-      font-weight: 800;
     }
   </style>
 </head>
@@ -493,44 +385,55 @@
     </header>
 
     <!-- Hero Section -->
+    <main>
     <section class="hero">
       <div class="hero-badge">
         <span class="badge-dot"></span> <span data-i18n="heroBadge"></span>
       </div>
       <h1 data-i18n="h1" data-html></h1>
       <p class="hero-desc" data-i18n="sub"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact" data-i18n="heroContact"></a>
+        <a class="btn btn-secondary" href="#bukti" data-i18n="heroWork"></a>
+      </div>
 
 
 
   <!-- 3D mascot stage: Three.js (cdnjs), procedural geometry, no model files -->
       <section class="mascot-stage" id="stage" aria-label="Trio karakter 3D interaktif">
         <canvas id="stage3d" aria-hidden="true"></canvas>
-        <div class="stage-fallback" aria-hidden="true"><span>🤖</span><span>🧑‍💻</span><span>⚙️</span></div>
+        <div class="stage-fallback" aria-hidden="true">
+          <img src="/bisnis/bot.webp" alt="" width="240" height="240">
+          <img src="/bisnis/uul.webp" alt="" width="240" height="240">
+          <img src="/bisnis/gear.webp" alt="" width="240" height="240">
+        </div>
         <div class="stage-tag" data-i18n="stageTag">Gerakkan kursor · sentuh · klik karakter</div>
+        <div class="stage-status" id="stageStatus" role="status"></div>
         <div class="trio">
           <div class="char bot">
-            <div class="bubble" id="bubbleBot" data-i18n="bubBot"></div>
+            <div class="bubble" id="bubbleBot" aria-hidden="true"></div>
             <button type="button" class="label" id="btnBot" aria-label="Chat-Bot, maskot layanan pelanggan">Chat-Bot <small data-i18n="lblBot"></small></button>
           </div>
           <div class="char uul">
-            <div class="bubble" id="bubbleUul" data-i18n="bubUul"></div>
+            <div class="bubble" id="bubbleUul" aria-hidden="true"></div>
             <button type="button" class="label" id="btnUul" aria-label="Uul, AI builder">Uul <small data-i18n="lblUul"></small></button>
           </div>
           <div class="char gear">
-            <div class="bubble" id="bubbleGear" data-i18n="bubGear"></div>
+            <div class="bubble" id="bubbleGear" aria-hidden="true"></div>
             <button type="button" class="label" id="btnGear" aria-label="Workflow-Gear, maskot otomasi">Workflow-Gear <small data-i18n="lblGear"></small></button>
           </div>
         </div>
       </section>
+    </section>
 
     <nav class="audience-paths" aria-label="Choose your business type">
-      <a class="audience-card" href="#layanan">
+      <a class="audience-card" href="#chat">
         <img class="audience-image" src="/static/umkm-workflow-hero.jpg" alt="Pemilik kedai meninjau alur pesanan di tablet" loading="lazy"><span class="path-kicker" data-i18n="pathSmall"></span>
         <h2 data-i18n="pathSmallTitle"></h2>
         <p data-i18n="pathSmallBody"></p>
         <span class="path-link" data-i18n="pathSmallLink"></span>
       </a>
-      <a class="audience-card enterprise" href="#layanan">
+      <a class="audience-card enterprise" href="#bukti">
         <span class="path-kicker" data-i18n="pathEnterprise"></span>
         <h2 data-i18n="pathEnterpriseTitle"></h2>
         <p data-i18n="pathEnterpriseBody"></p>
@@ -538,147 +441,491 @@
       </a>
     </nav>
 
-    <!-- 3 Core Solutions -->
     <div id="layanan">
-
-      <!-- Solution 1 -->
-      <div class="solution-card">
-        <div class="card-head-row">
+      <section class="solution-card" id="chat" aria-labelledby="chat-title">
+        <div class="solution-intro">
           <span class="service-tag" data-i18n="s1tag"></span>
+          <h2 class="card-title" id="chat-title" data-i18n="s1title"></h2>
+          <p data-i18n="s1sol"></p>
         </div>
-        <h3 class="card-title" data-i18n="s1title"></h3>
-
-        <div class="block-pain">
-          <h5 data-i18n="painH"></h5>
-          <span data-i18n="s1pain" data-html></span>
-        </div>
-
-        <div class="block-sol">
-          <h5 data-i18n="solH"></h5>
-          <span data-i18n="s1sol" data-html></span>
-        </div>
-
-        <!-- Interactive Demo -->
-        <div class="demo-box">
-          <div class="demo-bar">
-            <span data-i18n="demoBar"></span>
-            <span data-i18n="demoLive"></span>
+        <div class="workflow-layout">
+          <div class="demo-box" data-demo="0">
+            <div class="companion" data-character="bot">
+              <button class="companion-button" type="button" aria-controls="chat-hint" aria-expanded="false">
+                <span class="companion-art" aria-hidden="true"><img src="/bisnis/bot.webp" alt="" width="240" height="240" loading="lazy"></span>
+                <span><strong>Chat-Bot</strong><span class="companion-action" data-i18n="tipButton"></span></span>
+              </button>
+              <p id="chat-hint" class="companion-hint" data-i18n="s1tip" hidden></p>
+            </div>
+            <p class="demo-label" data-i18n="simLabel"></p>
+            <h3 data-i18n="tryChat"></h3>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" aria-pressed="true"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
+            </div>
+            <div class="demo-output" role="status" aria-atomic="true">
+              <p class="sample-input"></p>
+              <p class="sample-output"></p>
+            </div>
           </div>
-          <div class="wa-chat">
-            <div class="chat-bubble chat-user" id="cUser"></div>
-            <div class="chat-bubble chat-bot" id="cBot"></div>
+          <div class="workflow-features">
+            <h3 data-i18n="features"></h3>
+            <ul>
+              <li data-i18n="s1r1" data-html></li>
+              <li data-i18n="s1r2" data-html></li>
+              <li data-i18n="s1r3" data-html></li>
+            </ul>
           </div>
-          <div class="chip-row">
-            <button class="chip-btn" onclick="setChat('promo')" data-i18n="chipPromo"></button>
-            <button class="chip-btn" onclick="setChat('stok')" data-i18n="chipStok"></button>
-            <button class="chip-btn" onclick="setChat('ongkir')" data-i18n="chipOngkir"></button>
+        </div>
+      </section>
+
+      <section class="solution-card" id="otomasi" aria-labelledby="otomasi-title">
+        <div class="solution-intro">
+          <span class="service-tag" data-i18n="s2tag"></span>
+          <h2 class="card-title" id="otomasi-title" data-i18n="s2title"></h2>
+          <p data-i18n="s2sol"></p>
+        </div>
+        <div class="workflow-layout">
+          <div class="demo-box" data-demo="1">
+            <div class="companion" data-character="gear">
+              <button class="companion-button" type="button" aria-controls="otomasi-hint" aria-expanded="false">
+                <span class="companion-art" aria-hidden="true"><img src="/bisnis/gear.webp" alt="" width="240" height="240" loading="lazy"></span>
+                <span><strong>Workflow-Gear</strong><span class="companion-action" data-i18n="tipButton"></span></span>
+              </button>
+              <p id="otomasi-hint" class="companion-hint" data-i18n="s2tip" hidden></p>
+            </div>
+            <p class="demo-label" data-i18n="simLabel"></p>
+            <h3 data-i18n="tryFlow"></h3>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" aria-pressed="true"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
+            </div>
+            <div class="demo-output" role="status" aria-atomic="true">
+              <p class="sample-input"></p>
+              <p class="sample-output"></p>
+            </div>
+          </div>
+          <div class="workflow-features">
+            <h3 data-i18n="features"></h3>
+            <ul>
+              <li data-i18n="s2r1" data-html></li>
+              <li data-i18n="s2r2" data-html></li>
+              <li data-i18n="s2r3" data-html></li>
+            </ul>
           </div>
         </div>
+      </section>
 
-        <div class="block-results">
-          <h5 data-i18n="resH"></h5>
-          <ul class="results-list">
-            <li data-i18n="s1r1" data-html></li>
-            <li data-i18n="s1r2" data-html></li>
-            <li data-i18n="s1r3" data-html></li>
-          </ul>
+      <section class="solution-card" id="katalog" aria-labelledby="katalog-title">
+        <div class="solution-intro">
+          <span class="service-tag" data-i18n="s3tag"></span>
+          <h2 class="card-title" id="katalog-title" data-i18n="s3title"></h2>
+          <p data-i18n="s3sol"></p>
         </div>
-      </div>
-
-      <!-- Solution 2 -->
-      <div class="solution-card">
-        <div class="card-head-row">
-          <span class="service-tag" style="background: #ffedd5; color: #9a3412;" data-i18n="s2tag"></span>
+        <div class="workflow-layout">
+          <div class="demo-box" data-demo="2">
+            <div class="companion" data-character="uul">
+              <button class="companion-button" type="button" aria-controls="katalog-hint" aria-expanded="false">
+                <span class="companion-art" aria-hidden="true">
+                  <img src="/bisnis/uul.webp" alt="" width="240" height="240" loading="lazy">
+                  <img class="companion-wave" src="/bisnis/uul-wave.webp" alt="" width="240" height="240" loading="lazy">
+                </span>
+                <span><strong>Uul</strong><span class="companion-action" data-i18n="tipButton"></span></span>
+              </button>
+              <p id="katalog-hint" class="companion-hint" data-i18n="s3tip" hidden></p>
+            </div>
+            <p class="demo-label" data-i18n="simLabel"></p>
+            <h3 data-i18n="trySearch"></h3>
+            <div class="chip-row">
+              <button type="button" class="chip-btn" aria-pressed="true"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
+              <button type="button" class="chip-btn" aria-pressed="false"></button>
+            </div>
+            <div class="demo-output" role="status" aria-atomic="true">
+              <p class="sample-input"></p>
+              <p class="sample-output"></p>
+            </div>
+          </div>
+          <div class="workflow-features">
+            <h3 data-i18n="features"></h3>
+            <ul>
+              <li data-i18n="s3r1" data-html></li>
+              <li data-i18n="s3r2" data-html></li>
+              <li data-i18n="s3r3" data-html></li>
+            </ul>
+          </div>
         </div>
-        <h3 class="card-title" data-i18n="s2title"></h3>
-
-        <div class="block-pain">
-          <h5 data-i18n="painH"></h5>
-          <span data-i18n="s2pain" data-html></span>
-        </div>
-
-        <div class="block-sol">
-          <h5 data-i18n="solH"></h5>
-          <span data-i18n="s2sol" data-html></span>
-        </div>
-
-        <div class="block-results">
-          <h5 data-i18n="resH"></h5>
-          <ul class="results-list">
-            <li data-i18n="s2r1" data-html></li>
-            <li data-i18n="s2r2" data-html></li>
-            <li data-i18n="s2r3" data-html></li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Solution 3 -->
-      <div class="solution-card">
-        <div class="card-head-row">
-          <span class="service-tag" style="background: #e0f2fe; color: #0369a1;" data-i18n="s3tag"></span>
-        </div>
-        <h3 class="card-title" data-i18n="s3title"></h3>
-
-        <div class="block-pain">
-          <h5 data-i18n="painH"></h5>
-          <span data-i18n="s3pain" data-html></span>
-        </div>
-
-        <div class="block-sol">
-          <h5 data-i18n="solH"></h5>
-          <span data-i18n="s3sol" data-html></span>
-        </div>
-
-        <div class="block-results">
-          <h5 data-i18n="resH"></h5>
-          <ul class="results-list">
-            <li data-i18n="s3r1" data-html></li>
-            <li data-i18n="s3r2" data-html></li>
-            <li data-i18n="s3r3" data-html></li>
-          </ul>
-        </div>
-      </div>
-
+      </section>
     </div>
 
-    <!-- Final Call to Action -->
-    <div class="final-cta" id="contact">
-      <div class="trust-badges">
-        <span class="trust-pill" data-i18n="t1"></span>
-        <span class="trust-pill" data-i18n="t2"></span>
-        <span class="trust-pill" data-i18n="t3"></span>
-      </div>
-      <h2 data-i18n="ctaH"></h2>
+    <section class="evidence" id="bukti" aria-labelledby="evidence-heading">
+      <h2 id="evidence-heading" data-i18n="evidence"></h2>
+      <ul>
+        <li>
+          <a href="/work/conversational-commerce-agent/" data-i18n="commerce"></a>
+          <p data-i18n="commerceDesc"></p>
+        </li>
+        <li>
+          <a href="/work/mcp-grpc-bridge/" data-i18n="bridge"></a>
+          <p data-i18n="bridgeDesc"></p>
+        </li>
+      </ul>
+      <a class="btn btn-secondary" href="/#work" data-i18n="allWork"></a>
+    </section>
+
+    <section class="final-cta" id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" data-i18n="ctaH"></h2>
       <p data-i18n="ctaP"></p>
-      <a class="btn btn-primary" style="font-size: 15px; padding: 14px 28px;" id="ctaBtn" href="https://wa.me/6281212888355?text=Halo%20Syamsul,%20saya%20mau%20konsultasi%20kebutuhan%20otomasi%20AI%20di%20bisnis%20saya" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
-    </div>
-
+      <ol class="consultation-steps">
+        <li data-i18n="step1"></li>
+        <li data-i18n="step2"></li>
+        <li data-i18n="step3"></li>
+      </ol>
+      <a class="btn btn-primary" id="ctaBtn" href="https://wa.me/6281212888355" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
+    </section>
+    </main>
   </div>
 
   <!-- ID/EN language switcher -->
   <script>
-  window.I18N = {"id":{"title":"Syamsul Huda — Solusi AI & Otomasi Alur Bisnis","auth":"AI & otomasi alur kerja bisnis","heroBadge":"Solusi AI dan software untuk alur kerja bisnis","h1":"Bangun alur kerja bisnis yang lebih <span>ringkas dan terhubung.</span>","sub":"Dari layanan pelanggan hingga proses operasional, rancang solusi AI dan software yang sesuai dengan kebutuhan usaha Anda.","stageTag":"Gerakkan kursor · sentuh · scroll · klik karakter","bubBot":"Asisten untuk info pelanggan","bubUul":"Halo! Saya Uul 👋","bubGear":"Otomasi mengikuti alur kerja Anda.","lblBot":"· Layanan pelanggan","lblUul":"· AI Builder","lblGear":"· Otomasi","s1tag":"Layanan 01 · Sales &amp; Customer Support","s1title":"Asisten AI untuk layanan pelanggan","s2tag":"Layanan 02 · Alur Kerja &amp; Pembukuan","s2title":"Otomasi proses dan pencatatan","s3tag":"Layanan 03 · Katalog &amp; E-Commerce","s3title":"Pencarian produk yang memahami konteks","painH":"Tantangan yang bisa ditangani","solH":"Pendekatan solusi","resH":"Area yang dapat ditingkatkan","s1pain":"Pertanyaan pelanggan berulang dapat menyita waktu tim dan membuat informasi sulit dijaga tetap konsisten.","s1sol":"Asisten percakapan dapat dirancang berdasarkan katalog, kebijakan, dan sumber data bisnis yang disepakati.","s1r1":"<strong>Respons pelanggan</strong> dengan informasi dari sumber yang ditentukan.","s1r2":"<strong>Alur eskalasi</strong> untuk pertanyaan yang perlu ditangani manusia.","s1r3":"<strong>Integrasi bertahap</strong> dengan kanal dan sistem yang digunakan.","s2pain":"Menyalin data antarsistem dan memeriksa dokumen secara manual dapat menyulitkan proses operasional.","s2sol":"Otomasi dapat menghubungkan input, validasi, pencatatan, dan notifikasi sesuai proses bisnis.","s2r1":"<strong>Pencatatan terstruktur</strong> ke spreadsheet atau sistem bisnis.","s2r2":"<strong>Pemeriksaan dokumen</strong> dengan aturan yang ditinjau bersama.","s2r3":"<strong>Jejak proses</strong> untuk membantu tim meninjau hasil.","s3pain":"Istilah yang beragam dapat menyulitkan pelanggan menemukan produk di katalog.","s3sol":"Pencarian dapat dirancang untuk memahami variasi istilah dan sinonim dalam bahasa Indonesia.","s3r1":"<strong>Pencarian katalog</strong> yang dapat dirancang untuk variasi istilah.","s3r2":"<strong>Hasil relevan</strong> berdasarkan data dan kebutuhan pengguna.","s3r3":"<strong>Integrasi pencarian</strong> dengan katalog produk.","demoBar":"🎮 Coba Interaktif: Simulasi Chat Pelanggan","demoLive":"Live Response","chipPromo":"Coba: Tanya Promo","chipStok":"Coba: Cek Ketersediaan Stok","chipOngkir":"Coba: Cek Ongkir ke Bandung","t1":"Privasi dan akses dibahas sejak awal","t2":"Solusi disesuaikan dengan alur kerja","t3":"Ruang lingkup disepakati bersama","ctaH":"Ceritakan proses yang ingin Anda perbaiki","ctaP":"Mulai dengan percakapan untuk memahami proses, data, dan batasan yang relevan sebelum menentukan solusi.","ctaBtn":"Hubungi Syamsul melalui WhatsApp","waText":"Halo Syamsul, saya mau konsultasi kebutuhan otomasi AI di bisnis saya","chat":{"promo":["Apakah produk ini tersedia?","Contoh ini bersifat ilustratif. Respons nyata mengikuti katalog dan integrasi yang disepakati."],"stok":["Bagaimana cara memeriksa pesanan?","Alur pemeriksaan dapat dirancang mengikuti data dan aturan bisnis Anda."],"ongkir":["Bisakah saya mengecek status pesanan?","Status dapat ditampilkan bila terhubung dengan sumber data yang sesuai."]},"lines":{"uul":["Halo, saya Syamsul (Uul).","Ceritakan alur kerja Anda.","Mari bahas solusi yang sesuai."],"bot":["Tanyakan tentang produk atau layanan.","Saya dapat membantu menemukan informasi."],"gear":["Mari petakan langkah yang berulang.","Otomasi dimulai dari proses Anda."]},"pathSmall":"Untuk UMKM","pathSmallTitle":"Mulai dari alur kerja harian","pathSmallBody":"Layanan pelanggan, katalog, pencatatan, dan otomasi proses sesuai kebutuhan usaha.","pathSmallLink":"Jelajahi solusi →","pathEnterprise":"Untuk enterprise","pathEnterpriseTitle":"Hubungkan AI dengan sistem yang ada","pathEnterpriseBody":"Telusuri contoh pekerjaan backend, pencarian, integrasi, dan sistem berbasis AI.","pathEnterpriseLink":"Jelajahi solusi →","navServices":"Solusi","stageAria":"Trio karakter 3D interaktif","pathAria":"Pilih jalur bisnis","langAria":"Bahasa","botAria":"Chat-Bot, karakter layanan pelanggan","uulAria":"Uul, AI Builder","gearAria":"Workflow-Gear, karakter otomasi","navContact":"Kontak","navPortfolio":"Portofolio"},"en":{"title":"Syamsul Huda — AI & Business Workflow Automation","auth":"AI and business workflow software","heroBadge":"AI and software for business workflows","h1":"Build business workflows that are <span>clearer and connected.</span>","sub":"From customer support to operations, shape AI and software around the needs of your business.","stageTag":"Move cursor · touch · scroll · tap a character","bubBot":"Customer information assistant","bubUul":"Hi! I'm Uul 👋","bubGear":"Automation shaped around your workflow.","lblBot":"· Customer support","lblUul":"· AI Builder","lblGear":"· Automation","s1tag":"Service 01 · Sales &amp; Customer Support","s1title":"AI assistants for customer support","s2tag":"Service 02 · Workflow &amp; Bookkeeping","s2title":"Workflow and record automation","s3tag":"Service 03 · Catalog &amp; E-Commerce","s3title":"Product search that understands context","painH":"Challenges we can address","solH":"How a solution can work","resH":"Areas to improve","s1pain":"Repeated customer questions can take team time and make it harder to keep information consistent.","s1sol":"A conversational assistant can be designed around agreed catalogues, policies, and business data.","s1r1":"<strong>Customer responses</strong> grounded in agreed sources.","s1r2":"<strong>Escalation paths</strong> for questions that need a person.","s1r3":"<strong>Phased integration</strong> with your channels and systems.","s2pain":"Copying data between systems and reviewing documents manually can complicate operations.","s2sol":"Automation can connect intake, validation, record keeping, and notifications to fit your process.","s2r1":"<strong>Structured records</strong> in spreadsheets or business systems.","s2r2":"<strong>Document checks</strong> with rules reviewed together.","s2r3":"<strong>Process trails</strong> that help teams review outcomes.","s3pain":"Different search terms can make products harder to find in a catalogue.","s3sol":"Search can be designed to understand variations and synonyms in Indonesian.","s3r1":"<strong>Catalogue search</strong> designed for varied wording.","s3r2":"<strong>Relevant results</strong> shaped by your data and user needs.","s3r3":"<strong>Search integration</strong> with product catalogues.","demoBar":"🎮 Try It: Customer Chat Simulation","demoLive":"Live Response","chipPromo":"Try: Ask About Promos","chipStok":"Try: Check Stock","chipOngkir":"Try: Shipping to Bandung","t1":"Privacy and access discussed early","t2":"Solutions shaped around workflows","t3":"Scope agreed together","ctaH":"Tell me about a process you want to improve","ctaP":"Start with a conversation about the process, data, and constraints before choosing an approach.","ctaBtn":"Contact Syamsul on WhatsApp","waText":"Hi Syamsul, I'd like to discuss AI automation for my business","chat":{"promo":["Is this product available?","This is an illustrative example. Live responses depend on agreed catalogue data and integrations."],"stok":["How can I check an order?","A review flow can be designed around your data and business rules."],"ongkir":["Can I check order status?","Status can be shown when connected to an appropriate data source."]},"lines":{"uul":["Hi, I’m Syamsul (Uul).","Tell me about your workflow.","Let’s explore an approach."],"bot":["Ask about products or services.","I can help find information."],"gear":["Let’s map the repeated steps.","Automation starts with your process."]},"pathSmall":"For small businesses","pathSmallTitle":"Start with everyday workflows","pathSmallBody":"Customer support, catalogues, records, and process automation shaped around your needs.","pathSmallLink":"Explore solutions →","pathEnterprise":"For enterprise","pathEnterpriseTitle":"Connect AI with existing systems","pathEnterpriseBody":"Explore backend, search, integration, and AI system work.","pathEnterpriseLink":"Explore solutions →","navServices":"Solutions","stageAria":"Interactive trio of 3D characters","pathAria":"Choose a business path","langAria":"Language","botAria":"Chat-Bot, customer support character","uulAria":"Uul, AI Builder","gearAria":"Workflow-Gear, automation character","navContact":"Contact","navPortfolio":"Portfolio"}};
+  window.I18N = {
+  "id": {
+    "title": "Syamsul Huda — Solusi AI & Otomasi Alur Bisnis",
+    "auth": "AI & otomasi alur kerja bisnis",
+    "heroBadge": "Solusi AI dan software untuk alur kerja bisnis",
+    "h1": "Jawab chat pelanggan, catat pesanan, dan <span>permudah pencarian produk.</span>",
+    "sub": "Saya Syamsul Huda, pengembang AI dan software. Saya membantu UMKM merapikan proses harian dan tim enterprise merancang integrasi dengan sistem yang sudah dipakai.",
+    "stageTag": "Pilih karakter untuk berkenalan",
+    "lblBot": "· Layanan pelanggan",
+    "lblUul": "· AI Builder",
+    "lblGear": "· Otomasi",
+    "s1tag": "Penjualan & layanan pelanggan",
+    "s1title": "Asisten AI untuk chat pelanggan",
+    "s2tag": "Alur kerja & pencatatan",
+    "s2title": "Otomasi pesanan dan pencatatan",
+    "s3tag": "Katalog & e-commerce",
+    "s3title": "Pencarian katalog dengan sinonim",
+    "s1sol": "Asisten percakapan dapat dirancang berdasarkan katalog, kebijakan, dan sumber data bisnis yang disepakati.",
+    "s1r1": "<strong>Respons pelanggan</strong> dengan informasi dari sumber yang ditentukan.",
+    "s1r2": "<strong>Alur eskalasi</strong> untuk pertanyaan yang perlu ditangani manusia.",
+    "s1r3": "<strong>Integrasi bertahap</strong> dengan kanal dan sistem yang digunakan.",
+    "s2sol": "Otomasi dapat menghubungkan input, validasi, pencatatan, dan notifikasi sesuai proses bisnis.",
+    "s2r1": "<strong>Pencatatan terstruktur</strong> ke spreadsheet atau sistem bisnis.",
+    "s2r2": "<strong>Pemeriksaan dokumen</strong> dengan aturan yang ditinjau bersama.",
+    "s2r3": "<strong>Jejak proses</strong> untuk membantu tim meninjau hasil.",
+    "s3sol": "Pencarian dapat dirancang untuk memahami variasi istilah dan sinonim dalam bahasa Indonesia.",
+    "s3r1": "<strong>Pencarian katalog</strong> yang dapat dirancang untuk variasi istilah.",
+    "s3r2": "<strong>Hasil relevan</strong> berdasarkan data dan kebutuhan pengguna.",
+    "s3r3": "<strong>Integrasi pencarian</strong> dengan katalog produk.",
+    "ctaH": "Mulai dari satu alur kerja",
+    "ctaP": "Kirim gambaran singkat tentang proses yang ingin Anda perbaiki dan alat yang dipakai tim saat ini.",
+    "ctaBtn": "Hubungi Syamsul melalui WhatsApp",
+    "waText": "Halo Syamsul, saya mau konsultasi kebutuhan otomasi AI di bisnis saya",
+    "lines": {
+      "uul": [
+        "Halo, saya Syamsul (Uul).",
+        "Ceritakan alur kerja Anda.",
+        "Mari bahas solusi yang sesuai."
+      ],
+      "bot": [
+        "Tanyakan tentang produk atau layanan.",
+        "Saya dapat membantu menemukan informasi."
+      ],
+      "gear": [
+        "Mari petakan langkah yang berulang.",
+        "Otomasi dimulai dari proses Anda."
+      ]
+    },
+    "pathSmall": "Untuk UMKM",
+    "pathSmallTitle": "Mulai dari tugas yang sering diulang",
+    "pathSmallBody": "Bahas satu kebutuhan konkret, seperti menjawab pertanyaan stok di WhatsApp atau menyalin pesanan ke spreadsheet.",
+    "pathSmallLink": "Coba simulasi chat",
+    "pathEnterprise": "Untuk enterprise",
+    "pathEnterpriseTitle": "Rancang integrasi dengan sistem Anda",
+    "pathEnterpriseBody": "Petakan API, hak akses, dan cara mengevaluasi hasil sebelum menghubungkan AI ke katalog atau layanan internal.",
+    "pathEnterpriseLink": "Baca studi kasus teknis",
+    "navServices": "Solusi",
+    "stageAria": "Trio karakter 3D interaktif",
+    "pathAria": "Pilih jalur bisnis",
+    "langAria": "Bahasa",
+    "botAria": "Chat-Bot, karakter layanan pelanggan",
+    "uulAria": "Uul, AI Builder",
+    "gearAria": "Workflow-Gear, karakter otomasi",
+    "gearDizzy": "Pelan-pelan, saya mulai pusing! 🌀",
+    "navContact": "Kontak",
+    "navPortfolio": "Portofolio",
+    "heroContact": "Mulai konsultasi",
+    "heroWork": "Lihat studi kasus",
+    "evidence": "Studi kasus terkait",
+    "commerce": "Asisten belanja untuk marketplace bahan makanan",
+    "commerceDesc": "Pencarian katalog, pengelolaan keranjang, dan streaming jawaban melalui layanan Go dan MCP.",
+    "bridge": "Menghubungkan layanan gRPC ke alat MCP",
+    "bridgeDesc": "Definisi protobuf dipakai untuk mengekspos metode gRPC dengan pengaturan akses.",
+    "allWork": "Lihat semua proyek",
+    "step1": "Ceritakan siapa yang menjalankan proses, kendalanya, dan hasil yang diinginkan.",
+    "step2": "Kita petakan data, integrasi, serta langkah yang perlu ditinjau manusia.",
+    "step3": "Jika cocok, kita sepakati ruang lingkup awal dan cara menilai hasilnya sebelum pengerjaan.",
+    "simLabel": "Simulasi dengan data contoh",
+    "tryChat": "Pilih pertanyaan pelanggan",
+    "tryFlow": "Pilih contoh pesanan",
+    "trySearch": "Pilih kueri katalog",
+    "features": "Fitur yang bisa dibahas",
+    "tipButton": "Lihat petunjuk",
+    "s1tip": "Bandingkan jawaban stok dengan alur penerusan retur ke staf.",
+    "s2tip": "Bandingkan pesanan lengkap dengan pesanan yang belum memiliki alamat.",
+    "s3tip": "Coba dua istilah untuk produk yang sama, lalu lihat contoh saat katalog tidak punya hasil.",
+    "mainNav": "Navigasi utama",
+    "imageAlt": "Ilustrasi pemilik kedai melihat tablet",
+    "demos": [
+      [
+        [
+          "Cek stok",
+          "Ada kopi botol?",
+          "Katalog contoh mencatat 8 botol kopi."
+        ],
+        [
+          "Pengiriman",
+          "Bisa dikirim ke Bandung?",
+          "Bandung masuk area pengiriman contoh."
+        ],
+        [
+          "Retur",
+          "Bagaimana cara retur pesanan?",
+          "Permintaan retur diteruskan ke staf untuk diperiksa."
+        ]
+      ],
+      [
+        [
+          "Pesanan lengkap",
+          "A-104 · 2 botol · alamat tersedia",
+          "Validasi lolos. Pesanan siap dicatat ke spreadsheet contoh."
+        ],
+        [
+          "Alamat kosong",
+          "A-105 · 1 botol · alamat kosong",
+          "Pencatatan ditunda sampai alamat dilengkapi."
+        ],
+        [
+          "Nomor duplikat",
+          "A-104 · nomor sudah ada",
+          "Duplikat ditemukan dan diteruskan untuk diperiksa."
+        ]
+      ],
+      [
+        [
+          "Susu oat",
+          "1 hasil di katalog contoh",
+          "Susu gandum oat 1 L"
+        ],
+        [
+          "Oat milk",
+          "1 hasil via padanan istilah contoh",
+          "Susu gandum oat 1 L"
+        ],
+        [
+          "Susu kedelai",
+          "0 hasil di katalog contoh",
+          "Coba istilah lain atau tanyakan ke staf."
+        ]
+      ]
+    ]
+  },
+  "en": {
+    "title": "Syamsul Huda — AI & Business Workflow Automation",
+    "auth": "AI and business workflow software",
+    "heroBadge": "AI and software for business workflows",
+    "h1": "Answer customer chats, record orders, and <span>make products easier to find.</span>",
+    "sub": "I’m Syamsul Huda, an AI and software developer. I help small businesses improve everyday workflows and enterprise teams design integrations around existing systems.",
+    "stageTag": "Select a character to meet them",
+    "lblBot": "· Customer support",
+    "lblUul": "· AI Builder",
+    "lblGear": "· Automation",
+    "s1tag": "Sales & customer support",
+    "s1title": "AI assistant for customer chat",
+    "s2tag": "Workflow & record keeping",
+    "s2title": "Order and record automation",
+    "s3tag": "Catalogue & e-commerce",
+    "s3title": "Catalogue search with synonyms",
+    "s1sol": "A conversational assistant can be designed around agreed catalogues, policies, and business data.",
+    "s1r1": "<strong>Customer responses</strong> grounded in agreed sources.",
+    "s1r2": "<strong>Escalation paths</strong> for questions that need a person.",
+    "s1r3": "<strong>Phased integration</strong> with your channels and systems.",
+    "s2sol": "Automation can connect intake, validation, record keeping, and notifications to fit your process.",
+    "s2r1": "<strong>Structured records</strong> in spreadsheets or business systems.",
+    "s2r2": "<strong>Document checks</strong> with rules reviewed together.",
+    "s2r3": "<strong>Process trails</strong> that help teams review outcomes.",
+    "s3sol": "Search can be designed to understand variations and synonyms in Indonesian.",
+    "s3r1": "<strong>Catalogue search</strong> designed for varied wording.",
+    "s3r2": "<strong>Relevant results</strong> shaped by your data and user needs.",
+    "s3r3": "<strong>Search integration</strong> with product catalogues.",
+    "ctaH": "Start with one workflow",
+    "ctaP": "Send a short description of the process you want to improve and the tools your team uses today.",
+    "ctaBtn": "Contact Syamsul on WhatsApp",
+    "waText": "Hi Syamsul, I'd like to discuss AI automation for my business",
+    "lines": {
+      "uul": [
+        "Hi, I’m Syamsul (Uul).",
+        "Tell me about your workflow.",
+        "Let’s explore an approach."
+      ],
+      "bot": [
+        "Ask about products or services.",
+        "I can help find information."
+      ],
+      "gear": [
+        "Let’s map the repeated steps.",
+        "Automation starts with your process."
+      ]
+    },
+    "pathSmall": "For small businesses",
+    "pathSmallTitle": "Start with a task you repeat often",
+    "pathSmallBody": "Pick a concrete need, such as answering stock questions in WhatsApp or moving orders into a spreadsheet.",
+    "pathSmallLink": "Try the chat simulation",
+    "pathEnterprise": "For enterprise",
+    "pathEnterpriseTitle": "Design integrations around your systems",
+    "pathEnterpriseBody": "Map APIs, access rules, and evaluation criteria before connecting AI to your catalogue or internal services.",
+    "pathEnterpriseLink": "Read technical case studies",
+    "navServices": "Solutions",
+    "stageAria": "Interactive trio of 3D characters",
+    "pathAria": "Choose a business path",
+    "langAria": "Language",
+    "botAria": "Chat-Bot, customer support character",
+    "uulAria": "Uul, AI Builder",
+    "gearAria": "Workflow-Gear, automation character",
+    "gearDizzy": "Slow down, I’m getting dizzy! 🌀",
+    "navContact": "Contact",
+    "navPortfolio": "Portfolio",
+    "heroContact": "Start a consultation",
+    "heroWork": "View case studies",
+    "evidence": "Related case studies",
+    "commerce": "Shopping assistant for a grocery marketplace",
+    "commerceDesc": "Catalogue search, cart management, and streamed answers using Go services and MCP.",
+    "bridge": "Connecting gRPC services to MCP tools",
+    "bridgeDesc": "Protobuf definitions expose gRPC methods with access controls.",
+    "allWork": "View all projects",
+    "step1": "Describe who runs the process, where it gets stuck, and what you want to achieve.",
+    "step2": "We’ll map the data, integrations, and steps that need human review.",
+    "step3": "If it’s a fit, we’ll agree on an initial scope and how to evaluate it before work begins.",
+    "simLabel": "Simulation with sample data",
+    "tryChat": "Choose a customer question",
+    "tryFlow": "Choose a sample order",
+    "trySearch": "Choose a catalogue query",
+    "features": "Features we can discuss",
+    "tipButton": "Show a hint",
+    "s1tip": "Compare the stock answer with the handoff to a staff member for a return request.",
+    "s2tip": "Compare a complete order with one that has no delivery address.",
+    "s3tip": "Try two terms for the same product, then see what happens when the catalogue has no match.",
+    "mainNav": "Main navigation",
+    "imageAlt": "Illustration of a shop owner looking at a tablet",
+    "demos": [
+      [
+        [
+          "Stock check",
+          "Do you have bottled coffee?",
+          "The sample catalogue shows 8 bottles of coffee."
+        ],
+        [
+          "Shipping",
+          "Can you ship to Bandung?",
+          "Bandung is in the sample delivery area."
+        ],
+        [
+          "Return request",
+          "How can I return my order?",
+          "The return request is handed off to a staff member for review."
+        ]
+      ],
+      [
+        [
+          "Complete order",
+          "A-104 · 2 bottles · address provided",
+          "Validation passed. The order is ready to record in the sample spreadsheet."
+        ],
+        [
+          "Missing address",
+          "A-105 · 1 bottle · no address",
+          "Recording waits until the address is provided."
+        ],
+        [
+          "Duplicate number",
+          "A-104 · number already exists",
+          "A duplicate was detected and routed for review."
+        ]
+      ],
+      [
+        [
+          "Susu oat",
+          "1 result in the sample catalogue",
+          "Oat milk, 1 L"
+        ],
+        [
+          "Oat milk",
+          "1 result via a sample synonym",
+          "Oat milk, 1 L"
+        ],
+        [
+          "Soy milk",
+          "0 results in the sample catalogue",
+          "Try another term or ask a staff member."
+        ]
+      ]
+    ]
+  }
+};
   (() => {
     'use strict';
     const KEY = 'preferred_lang';
-    let lang = 'id', chatType = 'promo';
+    let lang = 'id';
     try { const v = localStorage.getItem(KEY); if (v === 'id' || v === 'en') lang = v; } catch (e) {}
     window.getLang = () => lang;
 
     const html = document.documentElement;
-    function renderChat() {
-      const c = window.I18N[lang].chat[chatType];
-      document.getElementById('cUser').textContent = '"' + c[0] + '"';
-      document.getElementById('cBot').textContent = '"' + c[1] + '"';
+    const demos = [...document.querySelectorAll('[data-demo]')].map(demo => {
+      const buttons = [...demo.querySelectorAll('.chip-btn')];
+      const input = demo.querySelector('.sample-input');
+      const output = demo.querySelector('.sample-output');
+      const companion = demo.querySelector('.companion-button');
+      const hint = document.getElementById(companion.getAttribute('aria-controls'));
+      let selected = 0;
+      function renderSelection() {
+        const [, example, result] = window.I18N[lang].demos[demo.dataset.demo][selected];
+        buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === selected)));
+        input.textContent = example;
+        output.textContent = result;
+      }
+      buttons.forEach((button, index) => button.addEventListener('click', () => {
+        if (selected === index) return;
+        selected = index;
+        renderSelection();
+      }));
+      companion.addEventListener('click', () => {
+        hint.hidden = !hint.hidden;
+        companion.setAttribute('aria-expanded', String(!hint.hidden));
+      });
+      return () => {
+        buttons.forEach((button, index) => {
+          button.textContent = window.I18N[lang].demos[demo.dataset.demo][index][0];
+        });
+        renderSelection();
+      };
+    });
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => entry.target.classList.toggle('in-view', entry.intersectionRatio >= 0.4));
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.companion').forEach(companion => observer.observe(companion));
     }
-    window.setChat = type => { chatType = type; renderChat(); };
 
     function apply() {
       const t = window.I18N[lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const v = t[el.dataset.i18n];
         if (v == null) return;
-        el.innerHTML = v;
+        if (el.hasAttribute('data-html')) el.innerHTML = v;
+        else el.textContent = v;
       });
       html.lang = lang;
       document.title = t.title;
@@ -688,7 +935,11 @@
       document.getElementById('btnBot').setAttribute('aria-label', t.botAria);
       document.getElementById('btnUul').setAttribute('aria-label', t.uulAria);
       document.getElementById('btnGear').setAttribute('aria-label', t.gearAria);
-      renderChat();
+      document.querySelector('.site-links').setAttribute('aria-label', t.mainNav);
+      document.querySelector('.audience-image').alt = t.imageAlt;
+      document.querySelectorAll('.bubble.on').forEach(bubble => bubble.classList.remove('on'));
+      document.getElementById('stageStatus').textContent = '';
+      demos.forEach(render => render());
       const cta = document.getElementById('ctaBtn');
       if (cta) cta.href = 'https://wa.me/6281212888355?text=' + encodeURIComponent(t.waText);
       document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
@@ -697,8 +948,7 @@
       if (next === lang) return;
       lang = next;
       try { localStorage.setItem(KEY, lang); } catch (e) {}
-      html.classList.add('i18n-swap');
-      setTimeout(() => { apply(); html.classList.remove('i18n-swap'); }, 140);
+      apply();
     }
     document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
     apply();
@@ -712,17 +962,18 @@
     'use strict';
     const $ = id => document.getElementById(id);
     const stage = $('stage'), cv = $('stage3d');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
     /* ---------- Speech bubbles (HTML overlay) ---------- */
     const lines = new Proxy({}, { get: (_, k) => (window.I18N && window.getLang && window.I18N[window.getLang()] ? (window.I18N[window.getLang()].lines[k] || window.I18N[window.getLang()].lines["charMascot" + k.charAt(0).toUpperCase() + k.slice(1)] || []) : []) });
     const bubbles = { uul: $('bubbleUul'), bot: $('bubbleBot'), gear: $('bubbleGear') };
-    const bubbleTimer = {}, lineIdx = { uul: 0, bot: 0, gear: 0 };
+    const bubbleTimer = {}, lineIdx = { uul: -1, bot: -1, gear: -1 };
     function say(key, text) {
       const b = bubbles[key];
       if (!b) return;
-      if (text) b.textContent = text;
+      b.textContent = text;
+      $('stageStatus').textContent = text;
       b.classList.add('on');
       clearTimeout(bubbleTimer[key]);
       bubbleTimer[key] = setTimeout(() => b.classList.remove('on'), 2400);
@@ -731,16 +982,22 @@
     const buttons = { uul: $('btnUul'), bot: $('btnBot'), gear: $('btnGear') };
     let onPoke = key => say(key, nextLine(key));
     Object.keys(buttons).forEach(k => buttons[k].addEventListener('click', () => onPoke(k)));
-    setTimeout(() => say('uul'), 800);
-    setTimeout(() => say('bot'), 1500);
-    setTimeout(() => say('gear'), 2200);
 
     /* ---------- WebGL bootstrap ---------- */
     let renderer;
     try {
       if (!window.THREE) throw new Error('three');
       renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'low-power' });
-    } catch (e) { stage.classList.add('no-webgl'); return; }
+    } catch (e) { return; }
+    cv.addEventListener('webglcontextlost', event => {
+      event.preventDefault();
+      stage.classList.remove('has-webgl');
+    });
+    cv.addEventListener('webglcontextrestored', () => {
+      stage.classList.add('has-webgl');
+      layout();
+      start();
+    });
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -989,16 +1246,28 @@
       ray.ray.at(clamp(t, 0, 30), tgt); tgt.x = clamp(tgt.x, -9, 9); tgt.y = clamp(tgt.y, -2, 8);
       lastInput = performance.now();
     }
-    addEventListener('pointermove', e => { aim(e.clientX, e.clientY); if (e.pointerType === 'mouse') { hoverDirty = true; hx = e.clientX; hy = e.clientY; } }, { passive: true });
+    cv.addEventListener('pointermove', e => {
+      if (motionPreference.matches) return;
+      aim(e.clientX, e.clientY);
+      start();
+      if (e.pointerType === 'mouse') { hoverDirty = true; hx = e.clientX; hy = e.clientY; }
+    }, { passive: true });
     addEventListener('touchmove', e => { const t = e.touches[0]; if (t) aim(t.clientX, t.clientY); }, { passive: true });
     function pick(cx, cy) {
       toNdc(cx, cy); ray.setFromCamera(ndc, cam);
       const hs = ray.intersectObjects(hits.map(c => c.hit), false)[0];
       return hs ? hits.find(c => c.hit === hs.object) : null;
     }
-    cv.addEventListener('pointerdown', e => { aim(e.clientX, e.clientY); const c = pick(e.clientX, e.clientY); if (c) onPoke(c.key); }, { passive: true });
+    cv.addEventListener('click', e => { aim(e.clientX, e.clientY); const c = pick(e.clientX, e.clientY); if (c) onPoke(c.key); });
     let scrollVel = 0, lastY = scrollY;
-    addEventListener('scroll', () => { const y = scrollY; scrollVel += clamp(y - lastY, -80, 80); lastY = y; }, { passive: true });
+    addEventListener('scroll', () => {
+      const y = scrollY;
+      if (vis && !motionPreference.matches) {
+        scrollVel += clamp(y - lastY, -80, 80);
+        start();
+      }
+      lastY = y;
+    }, { passive: true });
 
     /* ---------- Click reactions ---------- */
     const cOf = { uul, bot, gear };
@@ -1015,7 +1284,7 @@
       }
       g.clicks = g.clicks.filter(t => now - t < 1700); g.clicks.push(now);
       if (g.clicks.length >= 5 && g.dizzy <= 0) {
-        g.dizzy = 2.4; g.clicks.length = 0; say('gear', 'Pusing… 🌀 ampun!');
+        g.dizzy = 2.4; g.clicks.length = 0; say('gear', window.I18N[window.getLang()].gearDizzy);
         if (navigator.vibrate) { try { navigator.vibrate([12, 40, 12]); } catch (e) {} }
         return true;
       }
@@ -1023,6 +1292,11 @@
       return false;
     }
     onPoke = key => {
+      if (motionPreference.matches || !stage.classList.contains('has-webgl')) {
+        say(key, nextLine(key));
+        return;
+      }
+      start();
       const c = cOf[key];
       if (key === 'gear') {
         bump(c, 5.5, .34);
@@ -1067,7 +1341,7 @@
     function update(dt) {
       t += dt;
       const idleT = performance.now() - lastInput > 3500 ? t : 0;
-      const sv = reduce ? 0 : clamp(scrollVel, -80, 80); scrollVel *= Math.exp(-dt * 8);
+      const sv = clamp(scrollVel, -80, 80); scrollVel *= Math.exp(-dt * 8);
       [uul, bot, gear].forEach(c => phys(c, dt));
       if (sv) {
         // Scrolling spins the gear; keep the center character grounded so
@@ -1115,7 +1389,7 @@
       // ---- Gear: inertia, meshing mini gear, glow/ring/sparks, dizzy ----
       const g = gear;
       gaze(g, 1.8, dt, idleT);
-      const idleW = reduce ? .2 : .7 + clamp(sv * .02, -2, 2);
+      const idleW = .7 + clamp(sv * .02, -2, 2);
       g.omega += (idleW - g.omega) * (1 - Math.exp(-dt * (Math.abs(g.omega) > 6 ? .9 : 1.5)));
       g.ang += g.omega * dt;
       g.big.rotation.z = g.ang;
@@ -1154,18 +1428,34 @@
     function draw() { renderer.render(scene, cam); }
 
     /* ---------- Loop: only runs while stage is on screen ---------- */
-    let vis = true, running = false;
+    let vis = true, running = false, animateUntil = 0;
     function frame(now) {
-      if (!vis) { running = false; return; }
+      if (!vis || now >= animateUntil || motionPreference.matches || !stage.classList.contains('has-webgl')) { running = false; return; }
       const dt = Math.min(.05, (now - prev) / 1000) || .016; prev = now;
       update(dt);
       if (hoverDirty) { hoverDirty = false; cv.style.cursor = pick(hx, hy) ? 'pointer' : 'default'; }
       draw();
       requestAnimationFrame(frame);
     }
-    function start() { if (running) return; running = true; prev = performance.now(); requestAnimationFrame(frame); }
-    if (window.IntersectionObserver) new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) start(); }).observe(stage);
+    function start() {
+      if (!vis || motionPreference.matches || !stage.classList.contains('has-webgl')) return;
+      animateUntil = performance.now() + 3800;
+      if (running) return;
+      running = true;
+      prev = performance.now();
+      requestAnimationFrame(frame);
+    }
+    motionPreference.addEventListener('change', () => {
+      if (motionPreference.matches) scrollVel = 0;
+      else start();
+    });
+    if (window.IntersectionObserver) new IntersectionObserver(es => {
+      vis = es[0].isIntersecting;
+      if (vis) start();
+      else scrollVel = 0;
+    }).observe(stage);
     layout();
+    stage.classList.add('has-webgl');
     start();
   })();
   </script>
