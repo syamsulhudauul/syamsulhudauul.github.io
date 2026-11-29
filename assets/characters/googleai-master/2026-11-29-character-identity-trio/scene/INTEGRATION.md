@@ -17,3 +17,11 @@ Anchors: measured from `scene-idle.png` minus the plate (scene.json heights = im
 - Tried synthesizing an in-between arm sweep by cutting the raised arm and rotating it: the 2px body drift makes the diff mask pick up head rim, so it was dropped. A real fix needs an arm-only RGBA layer or a mid pose from the artist.
 - Reduced motion verified with Playwright (`reducedMotion: reduce`): no layers created, no animations, idle poses only. With no-preference: layers created, Wann float runs, no page errors.
 - Checks: 375px no horizontal overflow, ~120fps, longest frame 12ms, layers removed when hero is off screen, click reactions and hotspots OK.
+
+## v3 Zaff four-pose greet (hero/zaff-hero-{idle,mid1,mid2,greet}.webp)
+- Raw poses are NOT registered to each other: measured against idle, mid1/mid2/greet sit about 11-12px right (body left-region diff 29-30 raw, 5 after shifting). Swapping the raw files would visibly jump.
+- Fix applied in the site copies (`static/art/hero/zaff-*.webp`, archived in `hero/zaff-v3-registered/`): shift mid1 -11px, mid2 -12px, greet -11px (dy 0), then per-channel gain 1.013-1.026 to match idle body color (mean error 5.3/5.0/5.5 to 4.1/3.8/4.0, head diff ~3.3 after). Heads and eyes now coincide.
+- Runtime: poses are stacked (higher pose fades 90ms in over an opaque lower pose, so the base never shows through): idle, mid1, mid2, greet, then mid2/greet x3 wave swings, mid1, idle. About 1.8s per greeting, every 6.8s, first at ~1s.
+- Still a stepped sequence of separate renders with short fades: stop-motion-like, not interpolated flipper motion. Faster than the v2 single cross-fade and without pop.
+- `zaff-hero-greet-loop.webp` (6 frames, no per-frame durations in file) is archived but unused: it is the same sequence idle,mid1,mid2,greet,mid2,mid1 with the same 11px offset.
+- Playwright: reduced motion creates no layers/animation; 375/768/1100/1440 no overflow, hitboxes cover actors; ID/EN OK; 120fps, max frame 10ms; layers removed offscreen; no console errors.

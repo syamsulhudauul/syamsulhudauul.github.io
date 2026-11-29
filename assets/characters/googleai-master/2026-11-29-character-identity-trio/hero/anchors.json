@@ -93,28 +93,53 @@
         {
           "state": "idle",
           "file": "zaff-hero-idle.webp",
-          "x": 1000,
+          "x": 992,
           "y": 397,
-          "w": 252,
+          "w": 269,
           "h": 296,
           "shoulder_pivot": [
-            1171,
+            1174,
+            521
+          ]
+        },
+        {
+          "state": "mid1",
+          "file": "zaff-hero-mid1.webp",
+          "x": 992,
+          "y": 397,
+          "w": 269,
+          "h": 296,
+          "shoulder_pivot": [
+            1174,
+            521
+          ]
+        },
+        {
+          "state": "mid2",
+          "file": "zaff-hero-mid2.webp",
+          "x": 992,
+          "y": 397,
+          "w": 269,
+          "h": 296,
+          "shoulder_pivot": [
+            1174,
             521
           ]
         },
         {
           "state": "greet",
           "file": "zaff-hero-greet.webp",
-          "x": 1000,
+          "x": 992,
           "y": 397,
-          "w": 252,
+          "w": 269,
           "h": 296,
           "shoulder_pivot": [
-            1171,
+            1174,
             521
           ]
         }
-      ]
+      ],
+      "loop": "zaff-hero-greet-loop.webp"
     }
   ]
 }
