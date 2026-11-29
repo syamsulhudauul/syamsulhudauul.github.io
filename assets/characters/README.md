@@ -2,6 +2,8 @@
 
 Folder ini menyimpan master, panduan, dan sumber yang dapat ditinjau dari checkout. Generator situs menyalin `static/` ke hasil build. Simpan master dan prototipe di sini, lalu salin hanya aset yang dipakai halaman ke `static/`.
 
+Nama karakter: lihat [NAMES.md](NAMES.md) (Uul, Wann, Zaff).
+
 | Paket | Isi |
 | --- | --- |
 | [GOOGLEAI_MASTER · 29 November 2026](googleai-master/2026-11-29/README.md) | Uul, Chat-Bot, Workflow-Gear, warung, mark, frame, dan catatan asal-usul. Frame robot hover di sini berasal dari kandidat lama, jangan dipakai sebagai canon |

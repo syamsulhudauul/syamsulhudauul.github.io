@@ -184,30 +184,6 @@
     .workflow-features { background: #fffaf0; border: 1px solid #e5dbca; }
     .workflow-features ul { padding-inline-start: 20px; margin-top: 8px; }
     .workflow-features li + li { margin-top: 12px; }
-    .companion { margin-bottom: 12px; }
-    .companion-button {
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-      padding: 6px 14px;
-      border: 1px solid #a7b8ae;
-      border-radius: 16px;
-      background: #fff;
-      color: var(--text);
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-    .companion-button:hover, .companion-button[aria-expanded="true"] { border-color: #147d52; background: #f8fff9; }
-    .companion-action { display: block; color: #116b48; font-size: .875rem; text-decoration: underline; }
-    .companion-hint {
-      margin-top: 8px;
-      padding: 10px 12px;
-      border-radius: 0 12px 12px;
-      background: #18372a;
-      color: #fff;
-      font-size: .9375rem;
-    }
     .demo-label { color: #324c3e; font-size: .875rem; font-weight: 700; margin-bottom: 3px; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
     .chip-btn {
@@ -282,7 +258,7 @@
     }
   </style>
   <link rel="icon" href="/static/art/uul-mark.png" type="image/png">
-  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-alure-preview">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-trio-names">
 </head>
 <body>
 
@@ -333,7 +309,7 @@
         <div class="workflow-layout">
           <div class="demo-box">
             <div class="storyboard-guide">
-              <strong>Chat-Bot</strong>
+              <strong>Wann</strong>
               <p data-i18n="storyboardGuide"></p>
             </div>
             <figure class="storyboard">
@@ -349,8 +325,8 @@
           <div class="workflow-features">
             <div class="workflow-illustration robot-art" data-art-reveal>
               <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/chatbot-blink-still.webp?v=a" data-animation="/static/art/chatbot-blink-once.webp?v=a">
-                <img src="/static/art/chatbot-blink-still.webp?v=a" alt="" width="704" height="384" loading="lazy" decoding="async">
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/wann-blink-still.webp" data-animation="/static/art/wann-blink-once.webp">
+                <img src="/static/art/wann-blink-still.webp" alt="" data-i18n-alt="wannAlt" width="704" height="384" loading="lazy" decoding="async">
               </picture>
             </div>
             <h3 data-i18n="features"></h3>
@@ -373,12 +349,6 @@
         </div>
         <div class="workflow-layout">
           <div class="demo-box" id="workflow-feed">
-            <div class="companion">
-              <button class="companion-button" type="button" aria-controls="otomasi-hint" aria-expanded="false">
-                <span><strong>Alure</strong><span class="companion-action" data-i18n="tipButton"></span></span>
-              </button>
-              <p id="otomasi-hint" class="companion-hint" data-i18n="s2tip" hidden></p>
-            </div>
             <p class="demo-label" data-i18n="feedLabel"></p>
             <h3 data-i18n="tryFlow"></h3>
             <div class="chip-row">
@@ -399,8 +369,8 @@
           <div class="workflow-features">
             <div class="workflow-illustration" data-art-reveal>
               <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/alure-blink-still.webp" data-animation="/static/art/alure-blink-once.webp">
-                <img src="/static/art/alure-blink-still.webp" alt="" width="704" height="384" loading="lazy" decoding="async">
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/zaff-blink-still.webp" data-animation="/static/art/zaff-blink-once.webp">
+                <img src="/static/art/zaff-blink-still.webp" alt="" data-i18n-alt="zaffAlt" width="704" height="384" loading="lazy" decoding="async">
               </picture>
             </div>
             <h3 data-i18n="features"></h3>
@@ -429,7 +399,7 @@
       <div class="workflow-illustration consultation-art" data-art-reveal>
         <picture>
           <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/uul-wave-still.webp" data-animation="/static/art/uul-wave-once.webp">
-          <img src="/static/art/uul-wave-still.webp" alt="" width="276" height="320" loading="lazy" decoding="async">
+          <img src="/static/art/uul-wave-still.webp" alt="" data-i18n-alt="uulAlt" width="276" height="320" loading="lazy" decoding="async">
         </picture>
       </div>
     </section>
@@ -472,15 +442,16 @@
     "step3": "Jika cocok, kita sepakati ruang lingkup awal dan cara menilai hasilnya sebelum pengerjaan.",
     "tryFlow": "Pilih alur untuk melihat jejak proses",
     "features": "Fitur yang bisa dibahas",
-    "tipButton": "Lihat petunjuk",
-    "storyboardGuide": "Perhatikan kapan Chat-Bot mengecek katalog dan kapan staf mengambil alih.",
-    "s2tip": "Lihat langkah masuk, pemeriksaan, dan tindak lanjut. Coba alur dengan pengecekan manual.",
+    "wannAlt": "Wann, robot putih dengan antena di kedua sisi kepala dan visor gelap.",
+    "zaffAlt": "Zaff, seal kuning dengan liontin roda gigi hijau mint.",
+    "uulAlt": "Uul, tokoh ber-hoodie biru tua yang melambaikan tangan.",
+    "storyboardGuide": "Perhatikan kapan Wann mengecek katalog dan kapan staf mengambil alih.",
     "mainNav": "Navigasi utama",
     "videoLabel": "Rancangan video demo · ilustrasi",
     "videoPending": "Video demo sedang disiapkan",
     "filmTitle": "Dari pertanyaan stok ke bantuan staf",
     "frame1": "Pelanggan menanyakan stok kopi botol.",
-    "frame2": "Chat-Bot membaca stok dari katalog contoh.",
+    "frame2": "Wann membaca stok dari katalog contoh.",
     "frame3": "Permintaan retur diteruskan untuk ditinjau staf.",
     "waDemo": "Coba di WhatsApp Business",
     "waPending": "Akun WhatsApp Business khusus demo belum tersedia.",
@@ -553,15 +524,16 @@
     "step3": "If it’s a fit, we’ll agree on an initial scope and how to evaluate it before work begins.",
     "tryFlow": "Choose a workflow to see its activity",
     "features": "Features we can discuss",
-    "tipButton": "Show a hint",
-    "storyboardGuide": "Watch for when Chat-Bot checks the catalogue and when a staff member takes over.",
-    "s2tip": "Look at intake, the check, and the next step. Try a workflow that calls for human review.",
+    "wannAlt": "Wann, a white robot with antennae on both sides of its head and a dark visor.",
+    "zaffAlt": "Zaff, a yellow seal wearing a mint-green gear pendant.",
+    "uulAlt": "Uul, a character in a navy hoodie waving.",
+    "storyboardGuide": "Watch for when Wann checks the catalogue and when a staff member takes over.",
     "mainNav": "Main navigation",
     "videoLabel": "Demo video storyboard · illustration",
     "videoPending": "Demo video pending",
     "filmTitle": "From stock questions to staff handoff",
     "frame1": "A customer asks about bottled coffee stock.",
-    "frame2": "Chat-Bot checks stock in the sample catalogue.",
+    "frame2": "Wann checks stock in the sample catalogue.",
     "frame3": "A return request goes to a staff member for review.",
     "waDemo": "Try on WhatsApp Business",
     "waPending": "A dedicated WhatsApp Business demo account is pending.",
@@ -610,14 +582,6 @@
     try { const v = localStorage.getItem(KEY); if (v === 'id' || v === 'en') lang = v; } catch (e) {}
 
     const html = document.documentElement;
-    document.querySelectorAll('.companion-button').forEach(button => {
-      const hint = document.getElementById(button.getAttribute('aria-controls'));
-      button.addEventListener('click', () => {
-        hint.hidden = !hint.hidden;
-        button.setAttribute('aria-expanded', String(!hint.hidden));
-      });
-    });
-
     const feed = document.getElementById('workflow-feed');
     const flowButtons = [...feed.querySelectorAll('.chip-btn')];
     const feedEvents = [...feed.querySelectorAll('.activity-feed span')];
@@ -655,6 +619,10 @@
         if (v == null) return;
         if (el.hasAttribute('data-html')) el.innerHTML = v;
         else el.textContent = v;
+      });
+      document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+        const v = t[el.dataset.i18nAlt];
+        if (v != null) el.alt = v;
       });
       html.lang = lang;
       document.title = t.title;

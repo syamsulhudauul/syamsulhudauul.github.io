@@ -20,3 +20,7 @@ Dihapus dari `static/art/`: `chatbot-hero.webp` (robot B, tidak lagi dipakai; su
 ## Bukti
 
 Folder [`review/`](review/): bandingan A vs B, hover cacat, screenshot desktop dan mobile (ID dan EN) dengan reduced motion.
+
+## Penamaan dan bagian alur kerja (29 November 2026)
+
+Owner menetapkan nama Uul, Wann (robot A), dan Zaff (seal kuning, sebelumnya Alure). Lihat [`../../NAMES.md`](../../NAMES.md). Folder dan berkas di paket ini tetap memakai nama lama (`chatbot-a/`, `alure/`) agar cocok dengan manifest. Widget Alure dan tautan "Lihat petunjuk" dihapus dari bagian alur kerja. Demo alur (pilihan Pesanan, Stok, dan seterusnya) tetap ada. Screenshot terbaru: `review/workflow-*.jpg`.
