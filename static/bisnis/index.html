@@ -348,7 +348,8 @@
       margin: 0 auto 22px;
     }
   </style>
-  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-clay">
+  <link rel="icon" href="/static/art/uul-mark.png" type="image/png">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-mark">
 </head>
 <body>
 
@@ -357,7 +358,8 @@
     <header class="nav">
       <div class="nav-brand">
         <a href="#top" id="umkm-brand" aria-label="Syamsul Huda (Uul) — beranda">
-          <img src="/static/art/umkm-hero.webp" width="1408" height="768" alt="">
+          <img src="/static/art/uul-mark.png" width="64" height="64" alt="">
+          <span>Syamsul Huda <span class="brand-nickname">(Uul)</span></span>
         </a>
       </div>
       <nav class="site-links" aria-label="Main navigation"><a href="#layanan" data-i18n="navServices"></a><a href="#contact" data-i18n="navContact"></a></nav>
@@ -412,7 +414,7 @@
             </figure>
           </div>
           <div class="workflow-features">
-            <div class="workflow-illustration" data-art-reveal>
+            <div class="workflow-illustration robot-art" data-art-reveal>
               <img src="/static/art/chatbot-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
             </div>
             <h3 data-i18n="features"></h3>
@@ -484,7 +486,10 @@
         <a class="btn btn-primary" id="ctaBtn" href="https://wa.me/6281212888355" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
       </div>
       <div class="workflow-illustration consultation-art" data-art-reveal>
-        <img src="/static/art/uul-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
+        <picture>
+          <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/uul-wave-still.webp" data-animation="/static/art/uul-wave-once.webp">
+          <img src="/static/art/uul-wave-still.webp" alt="" width="276" height="320" loading="lazy" decoding="async">
+        </picture>
       </div>
     </section>
     <details class="mascot-archive" id="mascot-archive">
@@ -775,6 +780,8 @@
       const artworkObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.intersectionRatio < 0.25) return;
+          const source = entry.target.querySelector('[data-animation]');
+          if (source) source.srcset = source.dataset.animation;
           entry.target.classList.add('art-entered');
           artworkObserver.unobserve(entry.target);
         });

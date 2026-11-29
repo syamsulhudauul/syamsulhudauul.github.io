@@ -12,14 +12,14 @@
 body .container { max-width: 1140px; }
 .nav { border-bottom: 1px solid #cdd3c2; margin-bottom: 16px; }
 .nav-brand a {
-  display: block;
-  width: clamp(92px, 13vw, 120px);
-  overflow: hidden;
-  border: 1px solid #ddccab;
-  border-radius: 12px 12px 20px 12px;
-  background: #f3e8cc;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: clamp(.9rem, 2.3vw, 1rem);
 }
-.nav-brand img { display: block; width: 100%; height: auto; }
+.nav-brand img { display: block; width: 40px; height: 40px; }
+.brand-nickname { color: var(--muted); font-weight: 650; }
 .site-links a { font-size: .875rem; }
 .site-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .lang-toggle { border-width: 1px; box-shadow: none; }
@@ -57,6 +57,8 @@ body .container { max-width: 1140px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .workflow-illustration.art-entered img { animation: artwork-entrance 520ms cubic-bezier(.2,.65,.25,1); }
+  .robot-art.art-entered img { animation: robot-arrival 760ms ease-out; }
+  .consultation-art.art-entered img { animation: none; }
   .shop-hero-art { animation: storefront-arrival 720ms cubic-bezier(.2,.65,.25,1); }
 }
 @keyframes storefront-arrival {
@@ -67,6 +69,11 @@ body .container { max-width: 1140px; }
 @keyframes artwork-entrance {
   from { opacity: .78; transform: translateY(8px) scale(.98); }
   to { opacity: 1; transform: none; }
+}
+@keyframes robot-arrival {
+  0% { transform: translateY(4px); }
+  48% { transform: translateY(-3px); }
+  100% { transform: none; }
 }
 .hero .hero-badge {
   display: block;
@@ -119,7 +126,13 @@ body .container { max-width: 1140px; }
 }
 .final-cta h2 { font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.2; }
 .final-cta p, .consultation-steps { margin-inline: 0; }
-.consultation-art { margin-bottom: 0; border-radius: 16px 16px 36px 16px; }
+.consultation-art {
+  margin-bottom: 0;
+  padding: clamp(8px, 2vw, 20px);
+  border-radius: 16px 16px 36px 16px;
+  background: #fffdf9;
+}
+.consultation-art img { width: min(64%, 226px); aspect-ratio: 276 / 320; margin-inline: auto; }
 .mascot-archive {
   margin-top: 24px;
   border: 1px solid #d9ddca;
