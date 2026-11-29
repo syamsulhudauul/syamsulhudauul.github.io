@@ -296,17 +296,15 @@
         </div>
         <div class="shop-hero-media mascot-stage" data-live>
           <div class="mascot-frame">
-          <img class="shop-hero-art" src="/static/art/umkm-hero.webp?v=trio" alt="" data-i18n-alt="heroAlt" width="1408" height="768" fetchpriority="high">
-          <div class="mascot-fx" aria-hidden="true">
-            <span class="fx fx-wann-ring"></span>
-            <span class="fx fx-wann-eye l"></span><span class="fx fx-wann-eye r"></span>
-            <span class="fx fx-uul-arcs"></span>
-            <span class="fx fx-zaff-eye l"></span><span class="fx fx-zaff-eye r"></span>
-            <span class="fx fx-zaff-dots"><i></i><i></i><i></i></span>
+          <img class="shop-hero-art" src="/static/art/hero/plate.webp?v=scene" alt="" data-i18n-alt="heroAlt" width="1312" height="816" fetchpriority="high">
+          <div class="hero-cast" aria-hidden="true">
+            <span class="hero-actor hero-wann" data-actor="wann" style="left:6.94%;top:46.3%;width:20.3%"><img src="/static/art/hero/wann.webp" alt="" width="321" height="413" decoding="async"></span>
+            <span class="hero-actor" data-actor="uul" data-seq="heroUul" style="left:34.6%;top:44%;width:24.8%"><span class="sprite"><img src="/static/art/seq/uul-idle.webp" alt="" width="276" height="320" decoding="async"></span></span>
+            <span class="hero-actor" data-actor="zaff" data-seq="heroZaff" style="left:71.4%;top:50%;width:17.1%"><span class="sprite"><img src="/static/art/hero/zaff-idle.webp" alt="" width="444" height="614" decoding="async"></span></span>
           </div>
-          <button type="button" class="mascot-hit" data-mascot="wann" data-i18n-aria="wannBtn" style="left:12.5%;top:24.5%;width:23.4%;height:56.4%"></button>
-          <button type="button" class="mascot-hit" data-mascot="uul" data-i18n-aria="uulBtn" style="left:36%;top:31.3%;width:27%;height:59.4%"></button>
-          <button type="button" class="mascot-hit" data-mascot="zaff" data-i18n-aria="zaffBtn" style="left:63.6%;top:47.2%;width:19.4%;height:44.7%"></button>
+          <button type="button" class="mascot-hit" data-mascot="wann" data-i18n-aria="wannBtn" style="left:7.5%;top:47.5%;width:19.5%;height:38%"></button>
+          <button type="button" class="mascot-hit" data-mascot="uul" data-i18n-aria="uulBtn" style="left:34.8%;top:44.4%;width:24.5%;height:45%"></button>
+          <button type="button" class="mascot-hit" data-mascot="zaff" data-i18n-aria="zaffBtn" style="left:71.2%;top:50%;width:17.5%;height:40%"></button>
           </div>
           <p class="mascot-bubble" role="status" hidden></p>
         </div>
@@ -656,6 +654,17 @@
           [4080, null, 0], [5600, 'blink', 0], [5710, null, 0]
         ]
       },
+      // hero cast: Uul waves with one body (hands down by default). Zaff's greet render differs in
+      // proportion from his idle render, so a swap pops; keep it off until the art is matched.
+      heroUul: {
+        cycle: 6200, phase: 900, hideBase: true,
+        poses: { blink: '/static/art/seq/uul-closed.webp', waveMid: '/static/art/seq/uul-wave-mid.webp', waveUp: '/static/art/seq/uul-wave-up.webp' },
+        steps: [
+          [500, 'waveMid', 0, 'tilt'], [650, 'waveUp', 0], [800, 'waveMid', 0], [950, 'waveUp', 0], [1100, 'waveMid', 0], [1250, 'waveUp', 0], [1400, 'waveMid', 0],
+          [1650, null, 0, '-tilt'], [3900, 'blink', 0], [4010, null, 0]
+        ]
+      },
+      heroZaff: { cycle: 7500, phase: 2400, poses: {}, steps: [] },
       zaff: {
         cycle: 7500, phase: 2400,
         poses: { greet: '/static/art/seq/zaff-greet.webp', chin: '/static/art/seq/zaff-chin.webp', chinClosed: '/static/art/seq/zaff-chin-closed.webp', closed: '/static/art/seq/zaff-closed.webp' },
@@ -729,7 +738,7 @@
     const frames = [...document.querySelectorAll('[data-art-reveal], [data-live]')];
     function setLive(frame, on) {
       frame.classList.toggle('is-live', on);
-      if (frame.dataset.seq) { if (on) seqStart(frame); else seqStop(frame); }
+      [frame, ...frame.querySelectorAll('[data-seq]')].forEach(host => { if (host.dataset.seq) { if (on) seqStart(host); else seqStop(host); } });
       const source = frame.querySelector('[data-loop]');
       if (source) source.srcset = on ? source.dataset.loop : source.dataset.still;
     }

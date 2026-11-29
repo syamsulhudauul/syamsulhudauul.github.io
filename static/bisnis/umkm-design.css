@@ -265,3 +265,21 @@ body .container { max-width: 1140px; }
 @media (prefers-reduced-motion: reduce) { .zdots { display: none; } }
 @keyframes dot-in { from { opacity: 0; transform: translateY(8px) scale(.6); } to { opacity: 1; transform: none; } }
 @keyframes dot-beat { 0%, 100% { transform: scale(.9); } 50% { transform: scale(1.12); } }
+
+/* Hero cast: plate plus three transparent layers placed from scene.json anchors (percent of 1312x816).
+   Uul changes pose in the sequencer; Wann floats; Zaff breathes. Only opacity/transform animate. */
+.mascot-stage .shop-hero-art { aspect-ratio: 1312 / 816; }
+.hero-cast { position: absolute; inset: 0; pointer-events: none; }
+.hero-actor { position: absolute; display: block; }
+.hero-actor > img, .hero-actor .sprite > img:first-child { display: block; width: 100%; height: auto; }
+.hero-actor .sprite { scale: 1; }
+.hero-actor .layer { object-fit: fill; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wann img { animation: wann-float 5.6s ease-in-out infinite; animation-play-state: paused; }
+  .is-live .hero-wann img { animation-play-state: running; will-change: transform; }
+  .react-wann .hero-wann img { animation-duration: 1.6s; }
+  .react-uul [data-actor="uul"] { animation: hero-hop 520ms cubic-bezier(.22, 1, .36, 1); }
+  .react-zaff [data-actor="zaff"] { animation: hero-tilt 700ms cubic-bezier(.45, 0, .55, 1); transform-origin: 50% 100%; }
+}
+@keyframes hero-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-2.2%); } }
+@keyframes hero-tilt { 0%, 100% { rotate: 0deg; } 35% { rotate: 3deg; } 70% { rotate: -2deg; } }
