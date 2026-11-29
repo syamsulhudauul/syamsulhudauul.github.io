@@ -40,9 +40,10 @@ varian krem, still, jumlah frame, ukuran, dan perilaku klik:
 | id | Perilaku | Loop | Frame | Ukuran |
 | --- | --- | --- | --- | --- |
 | `wann` | melayang + kedip | `wann-float-loop.webp` | 4 · 220 ms | transparan · 59 KB |
-| `uul` | melambai → mata terpejam | `uul-greet-loop.webp` | 5 · 200 ms | transparan · 66 KB |
-| `zaff` | ceria → titik berpikir → mata terpejam | `zaff-cycle-loop.webp` | 3 · 140 ms | transparan · 66 KB |
+| `uul` | senyum → terpejam → bergigi → 3 ayunan → idle | `uul-greet-loop.webp` | 12 · 170 ms | transparan · 136 KB |
+| `zaff` | idle → ceria → titik → dagu → terpejam → idle | `zaff-cycle-loop.webp` | 5 · 200 ms | transparan · 130 KB |
 
+Beat dan key pose: `loops/TIMING.md`, `loops/timing.json`, `loops/poses/`. Percobaan rig komponen beserta gambar penolakannya ada di `loops/RIG.md` + `loops/rig-attempt/`.
 Semua loop punya still fallback (`*-still.png`) untuk `prefers-reduced-motion`
 atau kegagalan animasi — jangan menampilkan elemen kosong. Kedip Wann
 (`wann-blink-friendly.webp`) berlatar krem dan dipakai terpisah, bukan ditumpuk

@@ -42,6 +42,12 @@ persis; angka rupiah hanya ada di halaman usage AI Studio milik pemilik dan
   merah/biru) + rebalancing midtone, lalu batang mata diwarnai ulang ke mint
   spesifikasi dengan mempertahankan shading. Satu re-roll dibuang karena model
   beralih ke gaya vektor datar saat prompt meminta mint jenuh.
+- **Timing & key pose.** Loop Uul dan Zaff disusun ulang mengikuti arahan ELEVEN
+  BOT MASTER: beat, durasi, dan urutan tertulis di `loops/TIMING.md`; tidak ada
+  generasi baru untuk revisi ini, hanya pengurutan ulang pose yang sudah ada.
+- **Percobaan rig komponen.** Dicoba dua jalur (segmentasi morfologis dan swap
+  bermasker) dan keduanya gagal pada render clay ini; bukti dan alasannya di
+  `loops/RIG.md`. Tidak ada generasi baru untuk percobaan ini.
 - **Transisi pose.** Tiap pose satu generasi; dissolve antar pose menghasilkan
   double-exposure yang terlihat, jadi loop memakai potongan bersih. Sudah diuji
   dan dilaporkan, bukan disembunyikan.

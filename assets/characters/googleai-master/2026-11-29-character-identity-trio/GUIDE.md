@@ -142,8 +142,10 @@ Aturan gerak:
 | Karakter | Loop | Isi | Catatan |
 | --- | --- | --- | --- |
 | Wann | `loops/wann-float-loop.webp` | 4 frame hover, transparan, 880 ms | disetujui owner; kedip terpisah `wann-blink-friendly.webp` (latar krem) |
-| Uul | `loops/uul-greet-loop.webp` | 5 frame, 2.000 ms, transparan | lambaian 4 pose lalu mata terpejam dengan senyum bergigi |
-| Zaff | `loops/zaff-cycle-loop.webp` | 3 frame, 2.660 ms, transparan | ceria (sirip naik) → berpikir + tiga titik → tangan ke dagu, mata terpejam |
+| Uul | `loops/uul-greet-loop.webp` | 12 frame, 2.720 ms, transparan | senyum diam → mata terpejam → senyum bergigi → tiga ayunan → idle; satu tubuh saja, hanya mata yang berubah |
+| Zaff | `loops/zaff-cycle-loop.webp` | 5 frame, 1.800 ms, transparan | idle → ceria (sirip naik) → tiga titik + berpikir → tangan ke dagu, mata menutup → idle |
+
+**Rig komponen tidak dipakai.** Lihat `loops/RIG.md`: segmentasi otomatis dan swap bermasker keduanya gagal pada render clay ini. Untuk gerak kontinu, rig harus dibuat manual dari `loops/poses/`.
 
 **Cara transisi dibuat.** Tiap pose adalah satu generasi terpisah, dipotong ke
 alpha, dinormalkan ukurannya, lalu **dipotong** (cut) — bukan dissolve. Saya uji
@@ -151,7 +153,8 @@ dissolve 1–2 frame di 110–140 ms dan hasilnya double-exposure yang terlihat
 (hantu dua wajah). Potongan bersih lebih baik daripada tween palsu. Untuk
 gerak benar-benar halus, dibutuhkan in-between dari rig/animator atau lapisan
 terpisah (mata, sirip) yang dianimasikan CSS; lapisan titik berpikir sudah
-disediakan di `loops/layers/zaff-thinking-dots.png`.
+disediakan di `loops/layers/zaff-thinking-dots.png`, key pose di `loops/poses/`, dan
+tabel beat di `loops/TIMING.md` + `loops/timing.json`.
 
 Aturan: satu loop per elemen, jangan menumpuk kedip di atas hover, sediakan still
 untuk reduced motion, dan jangan mengubah ukuran per frame.

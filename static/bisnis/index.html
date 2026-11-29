@@ -388,7 +388,6 @@
               <button type="button" class="mascot-portrait" data-mascot="zaff" data-i18n-aria="zaffBtn">
                 <span class="sprite">
                   <img src="/static/art/seq/zaff-0.webp" alt="" data-i18n-alt="zaffAlt" width="704" height="384" loading="lazy" decoding="async">
-                  <span class="fx fx-lid l" aria-hidden="true"></span><span class="fx fx-lid r" aria-hidden="true"></span>
                 </span>
               </button>
               <span class="fx fx-portrait-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -420,7 +419,7 @@
       <div class="workflow-illustration consultation-art" data-art-reveal data-seq="uul">
         <button type="button" class="mascot-portrait" data-mascot="uul" data-i18n-aria="uulBtn">
           <span class="sprite">
-            <img src="/static/art/seq/uul-0.webp" alt="" data-i18n-alt="uulAlt" width="480" height="384" loading="lazy" decoding="async">
+            <img src="/static/art/seq/uul-idle.webp" alt="" data-i18n-alt="uulAlt" width="276" height="320" loading="lazy" decoding="async">
           </span>
         </button>
         <p class="mascot-bubble" role="status" hidden></p>
@@ -647,20 +646,20 @@
     const motionOK = window.matchMedia('(prefers-reduced-motion: no-preference)');
     const SEQ = {
       uul: {
-        cycle: 6800, phase: 900,
-        poses: { closed: '/static/art/seq/uul-closed.webp', waveA: '/static/art/seq/uul-wave-a.webp', waveB: '/static/art/seq/uul-wave-b.webp' },
+        cycle: 6800, phase: 900, hideBase: true,
+        poses: { closed: '/static/art/seq/uul-closed.webp', waveMid: '/static/art/seq/uul-wave-mid.webp', waveUp: '/static/art/seq/uul-wave-up.webp' },
         steps: [
-          [900, 'closed', 120, 'tilt'], [1760, null, 120, '-tilt'], [2120, null, 0, 'nod'],
-          [2940, 'waveA', 240], [3180, 'waveB', 130], [3330, 'waveA', 130], [3480, 'waveB', 130], [3630, 'waveA', 130], [3780, 'waveB', 130], [3930, 'waveA', 130],
-          [4080, null, 420], [5600, 'closed', 100], [5710, null, 120]
+          [900, 'closed', 80, 'tilt'], [1640, null, 80, '-tilt'], [2120, null, 0, 'nod'],
+          [2940, 'waveMid', 80], [3090, 'waveUp', 80], [3240, 'waveMid', 80], [3390, 'waveUp', 80], [3540, 'waveMid', 80], [3690, 'waveUp', 80], [3840, 'waveMid', 80],
+          [4080, null, 80], [5600, 'closed', 60], [5710, null, 60]
         ]
       },
       zaff: {
         cycle: 7500, phase: 2400,
-        poses: { greet: '/static/art/seq/zaff-greet.webp', chin: '/static/art/seq/zaff-chin.webp', closed: '/static/art/seq/zaff-closed.webp' },
+        poses: { greet: '/static/art/seq/zaff-greet.webp', chin: '/static/art/seq/zaff-chin.webp', chinClosed: '/static/art/seq/zaff-chin-closed.webp', closed: '/static/art/seq/zaff-closed.webp' },
         steps: [
-          [0, 'greet', 240], [1120, null, 300], [1520, null, 0, 'dots'], [3920, 'chin', 300, 'tilt'], [4240, null, 0, 'lids'],
-          [5580, null, 0, '-lids'], [5700, null, 300, '-tilt -dots'], [6800, 'closed', 100], [6910, null, 120]
+          [0, 'greet', 240], [1120, null, 300], [1520, null, 0, 'dots'], [3920, 'chin', 300, 'tilt'], [4240, 'chinClosed', 80],
+          [5580, 'chin', 80], [5700, null, 300, '-tilt -dots'], [6800, 'closed', 100], [6910, null, 120]
         ]
       }
     };
@@ -677,10 +676,14 @@
       });
       const state = { timers: [], layers };
       seqState.set(host, state);
-      const show = (name, fade) => Object.entries(layers).forEach(([n, img]) => {
-        img.style.transitionDuration = fade + 'ms';
-        img.style.opacity = n === name ? '1' : '0';
-      });
+      const baseImg = sprite.querySelector('img:not(.layer)');
+      const show = (name, fade) => {
+        Object.entries(layers).forEach(([n, img]) => {
+          img.style.transitionDuration = fade + 'ms';
+          img.style.opacity = n === name ? '1' : '0';
+        });
+        if (cfg.hideBase) { baseImg.style.transitionDuration = fade + 'ms'; baseImg.style.opacity = name ? '0' : '1'; }
+      };
       const flag = (spec) => spec.split(' ').forEach(f => {
         if (f[0] === '-') host.classList.remove('seq-' + f.slice(1)); else host.classList.add('seq-' + f);
       });
@@ -695,7 +698,9 @@
       if (!state) return;
       state.timers.forEach(clearTimeout);
       Object.values(state.layers).forEach(img => img.remove());
-      ['tilt', 'nod', 'dots', 'lids'].forEach(f => host.classList.remove('seq-' + f));
+      const baseImg = host.querySelector('.sprite img:not(.layer)');
+      if (baseImg) { baseImg.style.opacity = ''; baseImg.style.transitionDuration = ''; }
+      ['tilt', 'nod', 'dots'].forEach(f => host.classList.remove('seq-' + f));
       seqState.delete(host);
     }
     const liveFrames = new Set();

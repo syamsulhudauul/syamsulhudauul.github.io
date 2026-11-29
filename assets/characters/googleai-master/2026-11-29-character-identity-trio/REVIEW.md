@@ -89,3 +89,26 @@ Diperiksa di browser dan secara numerik. Keduanya potongan pose (hard cut), buka
 - Unduhan: 118 KB (reduced motion) melawan 170 KB (gerak, setelah menggulir semua). Delapan frame pose (total 56 KB) diunduh hanya saat potret terlihat.
 - 9 detik (satu siklus penuh) per karakter: sekitar 120 fps, frame terburuk 9,4 ms, nol frame di atas 33 ms. Angka headless tanpa GPU, hanya indikasi.
 - Animasi CSS aktif: 1 sampai 2 per potret saat terlihat, nol di luar layar atau saat tab tersembunyi. Layer 0 setelah menggulir menjauh atau tab tersembunyi.
+
+## Tinjauan paket 12 frame Uul dan rig Zaff (29 November 2026, malam)
+
+### Uul: diintegrasikan
+
+`loops/uul-greet-loop.webp` (12 frame, satu tubuh) diperiksa frame per frame (`review/uul-greet-loop-12-frames.jpg`). Satu tubuh, warna hoodie konsisten, tidak ada ghosting: ini jauh lebih baik daripada crossfade sebelumnya. Dua temuan:
+
+- Frame 2 (mata tertutup) pada loop cacat bila diperbesar: lingkaran putih mata masih terlihat dan bulu mata bergerigi (`review/uul-greet-frame2-eye-defect-zoom.jpg`). `poses/uul-eyes-closed.png` bersih tetapi kulit seluruh wajah bergeser kuning (`review/uul-eyes-closed-pose-yellow-drift.jpg`).
+- Jadi mata tertutup di situs saya buat sendiri dari `poses/uul-idle.png`: area mata diisi dengan difusi warna kulit sekitarnya dan diberi garis bulu mata antialias (`site-motion/close-eyes.py`, hasil di `review/uul-eyes-closed-site-retouch.jpg`). Ini retouch raster datar, bukan gambar tangan, dan lengkung kelopaknya sama untuk kedua mata.
+
+Di situs: empat pose transparan satu kanvas (idle, mata tertutup, lengan tengah, lengan naik), pergantian dengan potong keras (80 ms, sesuai saran TIMING.md untuk tidak melebur raster), tiga ayunan lambaian, kedip singkat. Tidak ada transisi senyum ke senyum bergigi karena pose dasar sudah bergigi. Lambaian terdiri dari dua pose lengan yang bergantian, bukan lengkungan mulus.
+
+### Zaff: rig manual dicoba, ditolak; urutan pose tetap
+
+Saya mencoba rig manual dari pose kanon (`site-motion/zaff-rig-attempt.py`): poligon lengan digambar tangan, lengan dipotong sebagai layer, badan diisi ulang, lengan diputar dengan pivot bahu. Hasilnya tidak layak (`review/zaff-manual-rig-attempt-rejected.jpg`): sisa ujung sirip di badan, takik di bahu, halo abu-abu di tepi lengan, dan lengan tampak tipis. Mask poligon tidak bisa memisahkan sirip yang menyatu dengan badan tanpa editor gambar. Tidak dipakai.
+
+Yang dipakai: urutan pose dari sheet kanon (tetap, dengan ghosting tipis pada crossfade), dengan perubahan satu: mata tertutup pada pose tangan ke dagu kini frame raster hasil retouch (`review/zaff-chin-closed-eyes-retouch.jpg`, `static/art/seq/zaff-chin-closed.webp`), menggantikan tambalan CSS. Mata kanan masih menampakkan bercak bayangan tipis. Kedipan di idle memakai pose mata tertutup asli dari sheet, bukan tambalan.
+
+Tetap menunggu aset: tangan naik ceria sungguhan pada warna kanon (pose `zaff-cheer` dari paket memakai warna oranye dan merah muda), pose dagu menghadap depan, dan layer lengan yang dimask manual di editor gambar.
+
+### Performa (Chromium headless, CPU 4x, mobile)
+
+Frame pose situs: Uul 4 frame sekitar 47 KB, Zaff 5 frame sekitar 28 KB. Unduhan halaman 122 KB dengan reduced motion dan 190 KB dengan gerak (setelah menggulir semua). Satu siklus penuh: sekitar 120 fps, frame terburuk 9,4 ms, nol frame di atas 33 ms. Angka headless tanpa GPU, hanya indikasi.

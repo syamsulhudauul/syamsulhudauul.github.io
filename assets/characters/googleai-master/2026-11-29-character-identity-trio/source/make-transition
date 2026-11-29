@@ -33,6 +33,17 @@ def head_width(im):
     return float(np.percentile(widths, 80)) or 1.0
 
 
+def belly_width(im):
+    """Silhouette width through the lower torso — stable across arm poses."""
+    a = np.asarray(im.convert("RGBA"))
+    ys, xs = np.where(a[..., 3] > 32)
+    if not len(ys):
+        return float(im.width)
+    y = int(ys.min() + (ys.max() - ys.min()) * 0.62)
+    row = a[y, :, 3] > 32
+    return float(row.sum()) or 1.0
+
+
 def bbox_height(im):
     a = np.asarray(im.convert("RGBA"))
     ys, xs = np.where(a[..., 3] > 32)
@@ -46,6 +57,32 @@ def normalise(keys, headroom=0.0, mode="head"):
     height: match full body height (keeps the silhouette consistent; use this
             when a raised flipper or a change of pose moves the bbox)
     """
+    if mode == "belly":
+        target_w = float(np.median([belly_width(k) for k in keys]))
+        scaled = []
+        for k in keys:
+            s2 = target_w / belly_width(k)
+            scaled.append(k.resize((max(1, round(k.width * s2)), max(1, round(k.height * s2))),
+                                   Image.LANCZOS))
+        cw = max(k.width for k in scaled) + 8
+        ch = int((max(k.height for k in scaled) + 8) * (1 + headroom))
+        out = []
+        for k in scaled:
+            canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+            canvas.alpha_composite(k, ((cw - k.width) // 2, ch - k.height - 4))
+            out.append(canvas)
+        return out
+
+    if mode == "none":
+        cw = max(k.width for k in keys) + 4
+        ch = max(k.height for k in keys) + 4
+        out = []
+        for k in keys:
+            canvas = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+            canvas.alpha_composite(k, ((cw - k.width) // 2, ch - k.height - 2))
+            out.append(canvas)
+        return out
+
     if mode == "height":
         target_h = float(np.median([bbox_height(k) for k in keys]))
         scaled = []
@@ -85,10 +122,11 @@ def main(argv):
     ap.add_argument("--tween", type=int, default=2)
     ap.add_argument("--ms", type=int, default=110)
     ap.add_argument("--name", required=True)
-    ap.add_argument("--norm", choices=["head", "height"], default="head")
+    ap.add_argument("--norm", choices=["head", "height", "belly", "none"], default="head")
     ap.add_argument("--outdir", default=".")
     ap.add_argument("--dots-file", default="")
     ap.add_argument("--dots-from", type=int, default=0, help="first frame index (0-based) that shows the dots")
+    ap.add_argument("--dots-to", type=int, default=-1, help="last frame index (exclusive) that shows the dots")
     ap.add_argument("--dots-x", type=float, default=0.62, help="left edge, share of canvas width")
     ap.add_argument("--dots-y", type=float, default=0.06, help="top edge, share of canvas height")
     args = ap.parse_args(argv)
@@ -139,7 +177,8 @@ def main(argv):
         py = max(2, int(frames[0].height * 0.12) - dots.height - 4)
         frames = [f if i < args.dots_from else Image.alpha_composite(
             f, Image.new("RGBA", f.size, (0, 0, 0, 0))).copy() for i, f in enumerate(frames)]
-        for i in range(args.dots_from, len(frames)):
+        upto = len(frames) if args.dots_to < 0 else args.dots_to
+        for i in range(args.dots_from, min(upto, len(frames))):
             layer = Image.new("RGBA", frames[i].size, (0, 0, 0, 0))
             layer.alpha_composite(dots, (px, py))
             frames[i] = Image.alpha_composite(frames[i], layer)

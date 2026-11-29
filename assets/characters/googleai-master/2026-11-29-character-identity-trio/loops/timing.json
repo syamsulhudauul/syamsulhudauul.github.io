@@ -1,0 +1,187 @@
+{
+  "reference": "Timing sheet for the trio, per ELEVEN BOT MASTER direction. Times are cumulative from loop start; 1 frame = one WebP frame.",
+  "generated": "2026-11-29",
+  "rules": [
+    "Transitions are pose cuts. Do not add a raster dissolve: it double-exposes (tested, rejected).",
+    "For overlap, cross-fade in CSS for <=80 ms at a beat boundary, or pre-composite the two key poses yourself.",
+    "Keep one canvas per character per loop; never rescale a single frame."
+  ],
+  "zaff": {
+    "loop": "loops/zaff-v2-loop.webp",
+    "still": "loops/zaff-cycle-still.png",
+    "layer_dots": "loops/layers/zaff-thinking-dots.png",
+    "size": [
+      495,
+      800
+    ],
+    "frame_ms": 200,
+    "cycle_ms": 1800,
+    "beats": [
+      {
+        "name": "idle",
+        "start": 0,
+        "end": 200,
+        "frames": [
+          0
+        ],
+        "pose": "loops/poses/zaff-idle.png"
+      },
+      {
+        "name": "cheer",
+        "start": 200,
+        "end": 600,
+        "frames": [
+          1,
+          2
+        ],
+        "pose": "loops/poses/zaff-cheer.png"
+      },
+      {
+        "name": "thinking",
+        "start": 600,
+        "end": 1000,
+        "frames": [
+          3,
+          4
+        ],
+        "pose": "loops/poses/zaff-think.png",
+        "overlay": "dots fade in at 600 ms"
+      },
+      {
+        "name": "settle",
+        "start": 1000,
+        "end": 1600,
+        "frames": [
+          5,
+          6,
+          7
+        ],
+        "pose": "loops/poses/zaff-think-closed.png",
+        "overlay": "dots fade out at 1600 ms"
+      },
+      {
+        "name": "idle",
+        "start": 1600,
+        "end": 1800,
+        "frames": [
+          8
+        ],
+        "pose": "loops/poses/zaff-idle.png"
+      }
+    ],
+    "frames": 5,
+    "durations_ms": [
+      200,
+      400,
+      400,
+      600,
+      200
+    ]
+  },
+  "uul": {
+    "loop": "loops/uul-v2-loop.webp",
+    "still": "loops/uul-greet-still.png",
+    "size": [
+      287,
+      331
+    ],
+    "frame_ms": 170,
+    "cycle_ms": 2720,
+    "beats": [
+      {
+        "name": "idle smile",
+        "start": 0,
+        "end": 340,
+        "frames": [
+          0
+        ],
+        "pose": "loops/poses/uul-idle.png",
+        "note": "frame ditahan 340 ms"
+      },
+      {
+        "name": "eyes closed",
+        "start": 340,
+        "end": 850,
+        "frames": [
+          1
+        ],
+        "pose": "loops/poses/uul-eyes-closed.png",
+        "note": "retouch mata pada tubuh yang sama, bukan generasi kedua"
+      },
+      {
+        "name": "toothy smile",
+        "start": 850,
+        "end": 1020,
+        "frames": [
+          2
+        ],
+        "pose": "loops/poses/uul-wave-mid.png"
+      },
+      {
+        "name": "swing 1",
+        "start": 1020,
+        "end": 1530,
+        "frames": [
+          3,
+          4,
+          5
+        ],
+        "pose": "loops/poses/uul-wave-up.png"
+      },
+      {
+        "name": "swing 2",
+        "start": 1530,
+        "end": 2040,
+        "frames": [
+          6,
+          7,
+          8
+        ]
+      },
+      {
+        "name": "swing 3",
+        "start": 2040,
+        "end": 2380,
+        "frames": [
+          9,
+          10
+        ]
+      },
+      {
+        "name": "idle",
+        "start": 2380,
+        "end": 2720,
+        "frames": [
+          11
+        ],
+        "pose": "loops/poses/uul-idle.png"
+      }
+    ],
+    "frames": 12,
+    "durations_ms": [
+      340,
+      510,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      170,
+      340
+    ]
+  },
+  "wann": {
+    "loop": "loops/wann-float-loop.webp",
+    "status": "approved by owner — unchanged",
+    "frame_ms": 220,
+    "cycle_ms": 880
+  },
+  "overlap_notes": [
+    "Zaff: hold 'thinking' and 'settle' longer than the cut feels; the dots carry the beat so the body can stay still.",
+    "Uul: three swings are the same three poses repeated; keep 170 ms or faster, slower reads as one long wave.",
+    "If a voice beat lands mid-cut, shift the whole beat, not the frame order."
+  ]
+}

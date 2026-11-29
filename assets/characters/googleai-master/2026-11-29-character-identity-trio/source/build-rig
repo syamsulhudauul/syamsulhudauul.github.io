@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""build-rig — split one character pose into body + limb layers with a pivot.
+
+  build-rig zaff-cheer.png --name zaff --pivot 0.78,0.42 --erode 18 --outdir rig
+
+Method: the raised limb touches the body only through a narrow shoulder bridge.
+Eroding the silhouette breaks that bridge, so the limb becomes its own connected
+component and can be lifted out. The hole left in the body is filled from the
+surrounding colour, then both layers are written with the pivot in JSON so an
+animator (or CSS transform-origin) can rotate the limb about the shoulder.
+
+This is a segmentation, not a redraw: colours, shading and texture stay those of
+the single reference render, which is exactly what a cross-fade between two
+generated bodies cannot promise.
+"""
+import argparse
+import json
+import pathlib
+import sys
+
+import numpy as np
+from PIL import Image, ImageFilter
+from scipy import ndimage
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("frame")
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--erode", type=int, default=18)
+    ap.add_argument("--pivot", default="", help="x,y in share of the image; default = limb base")
+    ap.add_argument("--outdir", default=".")
+    args = ap.parse_args(argv)
+
+    img = Image.open(args.frame).convert("RGBA")
+    a = np.asarray(img).astype(np.float32)
+    sil = a[..., 3] > 40
+
+    # break the shoulder bridge
+    core = ndimage.binary_erosion(sil, ndimage.generate_binary_structure(2, 2), iterations=args.erode)
+    lab, n = ndimage.label(core)
+    if n < 2:
+        print(f"  ! erosion {args.erode}px did not separate a limb (components={n})", flush=True)
+        return 2
+    sizes = ndimage.sum(core, lab, range(1, n + 1))
+    main_i = int(np.argmax(sizes)) + 1
+    ys, xs = np.where(lab == main_i)
+    body_cx, body_cy = xs.mean(), ys.mean()
+
+    # the limb is the remaining component furthest from the body centroid
+    best, best_d = None, -1
+    for i in range(1, n + 1):
+        if i == main_i or sizes[i - 1] < 400:
+            continue
+        ys2, xs2 = np.where(lab == i)
+        d = np.hypot(xs2.mean() - body_cx, ys2.mean() - body_cy)
+        if d > best_d:
+            best, best_d = i, d
+    if best is None:
+        print("  ! no limb candidate found")
+        return 2
+
+    limb_core = lab == best
+    # grow the limb back to the silhouette, but never past the shoulder line
+    limb = limb_core.copy()
+    for _ in range(args.erode + 2):
+        grown = ndimage.binary_dilation(limb, ndimage.generate_binary_structure(2, 2)) & sil
+        if (grown & ~limb).sum() == 0:
+            break
+        limb = grown
+    # keep only the part connected to the limb core
+    ll, _ = ndimage.label(limb)
+    keep = ll[limb_core][0]
+    limb = ll == keep
+
+    # fill the hole in the body with the surrounding colour (no redraw, just blend)
+    body_alpha = sil & ~limb
+    hole = limb & sil
+    fill = ndimage.binary_dilation(hole, iterations=6) & sil & ~hole
+    rgb = a[..., :3].copy()
+    if fill.any():
+        med = np.median(rgb[fill], axis=0)
+        rgb[hole] = med
+    rgb[hole] = ndimage.uniform_filter(rgb, size=(7, 7, 1))[hole]
+
+    body = np.dstack([rgb, np.where(body_alpha, 255, 0)]).astype(np.uint8)
+    limb_rgba = np.dstack([a[..., :3], np.where(limb & sil, 255, 0)]).astype(np.uint8)
+
+    out = pathlib.Path(args.outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(body, "RGBA").save(out / f"{args.name}-body.png", optimize=True)
+    Image.fromarray(limb_rgba, "RGBA").save(out / f"{args.name}-arm.png", optimize=True)
+
+    ys, xs = np.where(limb)
+    if args.pivot:
+        px, py = (float(v) for v in args.pivot.split(","))
+        pivot = [px * img.width, py * img.height]
+    else:
+        # shoulder = the end of the limb nearest the body centroid
+        idx = np.argmin(np.hypot(xs - body_cx, ys - body_cy))
+        pivot = [float(xs[idx]), float(ys[idx])]
+
+    meta = {
+        "name": args.name,
+        "source": pathlib.Path(args.frame).name,
+        "canvas": list(img.size),
+        "pivot": pivot,
+        "limb_bbox": [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())],
+        "body": f"{args.name}-body.png",
+        "arm": f"{args.name}-arm.png",
+        "erode": args.erode,
+    }
+    (out / f"{args.name}-rig.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print(f"{args.name}: limb {len(xs)} px, pivot ({pivot[0]:.0f},{pivot[1]:.0f}), "
+          f"body+arm written to {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

@@ -116,11 +116,13 @@ body .container { max-width: 1140px; }
 .final-cta p, .consultation-steps { margin-inline: 0; }
 .consultation-art {
   margin-bottom: 0;
-  padding: 0;
+  padding: clamp(8px, 2vw, 20px);
   border-radius: 16px 16px 36px 16px;
-  background: #f6ecd2;
+  background: #fffdf9;
 }
-.consultation-art img { width: 100%; aspect-ratio: 480 / 384; }
+.consultation-art .sprite { width: min(100%, 260px); margin-inline: auto; }
+.consultation-art img { width: 100%; aspect-ratio: 276 / 320; }
+.consultation-art .sprite > img:first-child { transition-property: opacity; }
 @media (max-width: 635px) {
   .final-cta { grid-template-columns: minmax(0, 1fr); }
 }
@@ -236,11 +238,6 @@ body .container { max-width: 1140px; }
 .sprite { position: relative; display: block; scale: 1.05; }
 .sprite > img:first-child { display: block; }
 .sprite .layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition-property: opacity; transition-timing-function: cubic-bezier(.22, 1, .36, 1); object-fit: contain; }
-.fx-lid { background: #ecc96f; border-radius: 50%; opacity: 0; transition: opacity 120ms ease-out; }
-.fx-lid::after { content: ''; position: absolute; inset: 52% 14% auto; height: 2px; background: #6b3f1c; border-radius: 2px; }
-.fx-lid.l { left: 41.9%; top: 24.7%; width: 4.1%; height: 8.3%; }
-.fx-lid.r { left: 52.9%; top: 25.4%; width: 4.4%; height: 8.6%; background: #dba449; }
-.seq-lids .fx-lid { opacity: 1; }
 .zaff-art .fx-portrait-dots { left: 61%; top: 8%; opacity: 0; transition: opacity 120ms ease-out; }
 .zaff-art.seq-dots .fx-portrait-dots { opacity: 1; }
 .zaff-art .fx-portrait-dots i { animation: none; }
@@ -248,7 +245,6 @@ body .container { max-width: 1140px; }
   .zaff-art.seq-dots .fx-portrait-dots i { animation: dot-pulse 1.2s ease-in-out infinite; }
   .zaff-art.seq-dots .fx-portrait-dots i:nth-child(2) { animation-delay: 240ms; }
   .zaff-art.seq-dots .fx-portrait-dots i:nth-child(3) { animation-delay: 480ms; }
-  .zaff-art.seq-lids .fx-portrait-dots i { animation-duration: 1.6s; }
   [data-seq].is-live .sprite { animation: sprite-breathe 3s cubic-bezier(.45, 0, .55, 1) infinite; will-change: transform; }
   [data-seq] .sprite { rotate: 0deg; transition: rotate 220ms cubic-bezier(.22, 1, .36, 1); }
   [data-seq].seq-tilt .sprite { rotate: 2deg; }
@@ -258,5 +254,5 @@ body .container { max-width: 1140px; }
 @keyframes sprite-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
 @keyframes sprite-nod { 0%, 100% { rotate: 0deg; } 50% { rotate: 1.5deg; } }
 @media (prefers-reduced-motion: reduce) {
-  .fx-lid, .zaff-art .fx-portrait-dots { display: none; }
+  .zaff-art .fx-portrait-dots { display: none; }
 }

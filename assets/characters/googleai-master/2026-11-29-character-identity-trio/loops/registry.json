@@ -43,18 +43,25 @@
       "loop_cream": "loops/uul-greet-loop-cream.webp",
       "still": "loops/uul-greet-still.png",
       "previous": "loops/uul-wave-loop.webp",
-      "width": 287,
-      "height": 331,
-      "frames": 5,
+      "width": 280,
+      "height": 324,
+      "frames": 12,
       "durations_ms": [
-        200,
-        200,
-        200,
-        200,
-        1200
+        340,
+        510,
+        170,
+        170,
+        170,
+        170,
+        170,
+        170,
+        170,
+        170,
+        170,
+        340
       ],
       "alpha": true,
-      "bytes": 68392,
+      "bytes": 139540,
       "hero_anchor": {
         "x": 0.47,
         "y": 0.88,
@@ -62,7 +69,13 @@
       },
       "click": "buka halaman layanan",
       "alt": "Uul melambai, lalu menutup mata dengan senyum lebar",
-      "cycle_ms": 2000
+      "cycle_ms": 2720,
+      "poses": {
+        "idle": "loops/poses/uul-idle.png",
+        "eyes_closed": "loops/poses/uul-eyes-closed.png",
+        "wave_mid": "loops/poses/uul-wave-mid.png",
+        "wave_up": "loops/poses/uul-wave-up.png"
+      }
     },
     {
       "id": "zaff",
@@ -73,16 +86,18 @@
       "still": "loops/zaff-cycle-still.png",
       "previous": "loops/zaff-think-loop.webp",
       "layer_dots": "loops/layers/zaff-thinking-dots.png",
-      "width": 441,
-      "height": 713,
-      "frames": 3,
+      "width": 495,
+      "height": 800,
+      "frames": 5,
       "durations_ms": [
-        840,
-        840,
-        980
+        200,
+        400,
+        400,
+        600,
+        200
       ],
       "alpha": true,
-      "bytes": 68080,
+      "bytes": 134108,
       "hero_anchor": {
         "x": 0.75,
         "y": 0.86,
@@ -90,7 +105,13 @@
       },
       "click": "buka demo alur kerja",
       "alt": "Zaff mengangkat sirip, berpikir dengan tiga titik, lalu menutup mata",
-      "cycle_ms": 2660
+      "cycle_ms": 1800,
+      "poses": {
+        "idle": "loops/poses/zaff-idle.png",
+        "cheer": "loops/poses/zaff-cheer.png",
+        "think": "loops/poses/zaff-think.png",
+        "think_closed": "loops/poses/zaff-think-closed.png"
+      }
     }
   ],
   "rules": [
@@ -103,5 +124,6 @@
     "method": "pose-to-pose: tiap pose satu generasi, dinormalkan lebar kepala, disejajarkan kaki, lalu dipotong (bukan dissolve)",
     "why": "dissolve antar pose menghasilkan ghosting ganda yang terlihat pada 110–140 ms; potongan lebih bersih",
     "smooth_upgrade": "butuh in-between dari rig/animator, atau lapisan terpisah (mata, sirip) yang dianimasikan CSS"
-  }
+  },
+  "timing": "loops/timing.json"
 }

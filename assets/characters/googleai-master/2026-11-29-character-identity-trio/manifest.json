@@ -7,26 +7,26 @@
     "Zaff"
   ],
   "generator": "Gemini API (google-genai 3.6.1), models recorded in PROVENANCE.md",
-  "file_count": 83,
-  "total_bytes": 12847101,
+  "file_count": 96,
+  "total_bytes": 15277459,
   "files": [
     {
       "path": "GUIDE.md",
-      "bytes": 7944,
+      "bytes": 8305,
       "dimensions": null,
-      "sha256": "91877dec315fc25a44aa210e816e869361e512df878f50f53f4a23892ef5ea6d"
+      "sha256": "bb80f815f32a0c5b6fa1fc56de5baf7630be1b4a391dc75cb0633406c0cf6c6c"
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 4443,
+      "bytes": 4901,
       "dimensions": null,
-      "sha256": "4f909ab9d3dc0c7f04eae4248366b7ba4bf2fa74801fc3779b34c6179b3f9140"
+      "sha256": "6023bdd83e3ec23ff0a473226d7d346034d75308d2558095f0ce7b1d2e73447a"
     },
     {
       "path": "README.md",
-      "bytes": 4479,
+      "bytes": 4694,
       "dimensions": null,
-      "sha256": "48a5dcb01c113b14e934d2687643ca46f27c4f8e5e972e9ddb2b1a789121730f"
+      "sha256": "4e6b81619fb42819cad26fb1c9c1822e6d552c296999a6275b51fca07643b8da"
     },
     {
       "path": "frames/uul-wave-1.png",
@@ -107,28 +107,55 @@
       "sha256": "555306621e5d5dc8ff00efbfa7ae1bc641a47bc206047130af20e49260495fbd"
     },
     {
-      "path": "loops/registry.json",
-      "bytes": 3303,
+      "path": "loops/RIG.md",
+      "bytes": 2601,
       "dimensions": null,
-      "sha256": "0a7b8fbc19b9e47fd326220d6c2e01f9b1f58a341f3167e9913c7d18496a0945"
+      "sha256": "9b83ea2e35c7d2ad4504b2e3b182c95515efe2573eec4ac3aaa6794be76d34d1"
+    },
+    {
+      "path": "loops/TIMING.md",
+      "bytes": 2659,
+      "dimensions": null,
+      "sha256": "e415b13a333774bda09bbdbff721430199ed1ba261860624a08c84a48c72acc3"
+    },
+    {
+      "path": "loops/registry.json",
+      "bytes": 3909,
+      "dimensions": null,
+      "sha256": "1da576f6e0882df1c012d911ff27146d2d870e555e4355c4f1c7f2d6d6b341d8"
+    },
+    {
+      "path": "loops/timing.json",
+      "bytes": 4057,
+      "dimensions": null,
+      "sha256": "e484e426af00e577b33e7848fe3dabb147037ec2adeb2a05d63cf332d9a18757"
+    },
+    {
+      "path": "loops/uul-eyes-closed.png",
+      "bytes": 97936,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "5e4e423bdf3e18647f8f4dfdff5f5384ba76230f5378a3ad3f7d4726dd366c6e"
     },
     {
       "path": "loops/uul-greet-loop-cream.webp",
-      "bytes": 46100,
+      "bytes": 110344,
       "dimensions": [
-        287,
-        331
+        280,
+        324
       ],
-      "sha256": "6760c1f882f6508b8dbd07cee8693bed73fff9a2c5088567002159301d382cb8"
+      "sha256": "90afe3b8cbf0976e33aa7aa7944141cbbb311aae08251bad22721c417b03f4c6"
     },
     {
       "path": "loops/uul-greet-loop.webp",
-      "bytes": 68392,
+      "bytes": 139540,
       "dimensions": [
-        287,
-        331
+        280,
+        324
       ],
-      "sha256": "def242bf0186a369b9fbb76b038b81bbeb5dd862e1bdc2826a728018f6e777da"
+      "sha256": "bbc9aedf812b4eb3b19fad305ab30f76e1c072233980ffc5b15c7ff3b0defb0d"
     },
     {
       "path": "loops/uul-greet-still.png",
@@ -138,6 +165,15 @@
         331
       ],
       "sha256": "03a96133e221a62d0df986a3902316d235b2d14fd7f12e61bd19f8558178a0ed"
+    },
+    {
+      "path": "loops/uul-idle.png",
+      "bytes": 117676,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "e3e68dabe83f05dfa52977386c0738e609c557573c52ac70067b2b5f44dcf64a"
     },
     {
       "path": "loops/uul-wave-loop-cream.webp",
@@ -158,6 +194,15 @@
       "sha256": "691b21fee4cfbb32f121b1b65995924a06a72c6aa8a8cd3051d778d78d7f9aa0"
     },
     {
+      "path": "loops/uul-wave-mid.png",
+      "bytes": 119008,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "c1d2ae9d3fbab5b4fa6f3e3bcacab2c4ea3fb039af28281702f6014f32e80658"
+    },
+    {
       "path": "loops/uul-wave-still.png",
       "bytes": 117676,
       "dimensions": [
@@ -165,6 +210,15 @@
         320
       ],
       "sha256": "e3e68dabe83f05dfa52977386c0738e609c557573c52ac70067b2b5f44dcf64a"
+    },
+    {
+      "path": "loops/uul-wave-up.png",
+      "bytes": 120130,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "58727d8389627c84faae85e64b270752fc9b74bc8f84f5d581a33cbe3aed92f4"
     },
     {
       "path": "loops/wann-blink-friendly.webp",
@@ -203,22 +257,31 @@
       "sha256": "0a19f3497087f0818e97559263668bbc0730ab74182d65a233ff3fc23e4d76a9"
     },
     {
-      "path": "loops/zaff-cycle-loop-cream.webp",
-      "bytes": 44734,
+      "path": "loops/zaff-cheer.png",
+      "bytes": 308172,
       "dimensions": [
-        441,
-        713
+        433,
+        606
       ],
-      "sha256": "7a00991afebdc9a9a3fcfdb07c2daf2d4be247e648191872b4cafda6843d9b4d"
+      "sha256": "2787a98b849309ded76d344ed4f0058a3c03974ae4880962395932b2065504e0"
+    },
+    {
+      "path": "loops/zaff-cycle-loop-cream.webp",
+      "bytes": 80592,
+      "dimensions": [
+        495,
+        800
+      ],
+      "sha256": "b15a2ad3ce82751cc1d313095ccfc25962048bf62d4ec5c55ce52865960fd076"
     },
     {
       "path": "loops/zaff-cycle-loop.webp",
-      "bytes": 68080,
+      "bytes": 134108,
       "dimensions": [
-        441,
-        713
+        495,
+        800
       ],
-      "sha256": "75e8dbc27999df99b16b6fdf6c4f163d230945dcc194fbc53afbf546c4f7140c"
+      "sha256": "8c99a7617bce6769e86efc24b296d9753662ab230f5c5bd0d088cc40fb1e6892"
     },
     {
       "path": "loops/zaff-cycle-still.png",
@@ -228,6 +291,33 @@
         713
       ],
       "sha256": "5790f9569e574ecaefd8441c320fafb5cef6083188a64851a101e5ecc54b5a64"
+    },
+    {
+      "path": "loops/zaff-idle.png",
+      "bytes": 294036,
+      "dimensions": [
+        444,
+        614
+      ],
+      "sha256": "92ed361d512b9fb9d95bbdda81289d7b0175a3456892d8c908e2cf05a7891b47"
+    },
+    {
+      "path": "loops/zaff-masked-swap-rejected.png",
+      "bytes": 351214,
+      "dimensions": [
+        433,
+        606
+      ],
+      "sha256": "4b70f47233613a8331bf07f6a74f2a980ae8039a39a1281142b594c5e06305ea"
+    },
+    {
+      "path": "loops/zaff-think-closed.png",
+      "bytes": 278800,
+      "dimensions": [
+        354,
+        607
+      ],
+      "sha256": "f3ed0e7287e3ddf753cb943b251fe0613257cbe19cbfa5675f25dc1f0c5bad7f"
     },
     {
       "path": "loops/zaff-think-loop-cream.webp",
@@ -255,6 +345,15 @@
         480
       ],
       "sha256": "fbcd1bee8fbc8208c3b53175bfa3d0d84889c611a4efdd44b5d68a8d47ebf2dd"
+    },
+    {
+      "path": "loops/zaff-think.png",
+      "bytes": 489028,
+      "dimensions": [
+        505,
+        852
+      ],
+      "sha256": "7390b04b8715de845fbef7ef74e34e356cfa5eb3b8bfda71ca618c9da7ce1e77"
     },
     {
       "path": "loops/zaff-thinking-dots.png",
@@ -350,6 +449,12 @@
       "sha256": "eb326b64590d94c443d21fec174d5bdee07ef0afa9c36108b973f49480d919ed"
     },
     {
+      "path": "source/build-rig",
+      "bytes": 4549,
+      "dimensions": null,
+      "sha256": "2075b53eaaaf762a1a1579efe4c483f9476f9179284cc080553be5c306fec7c9"
+    },
+    {
       "path": "source/gen-assets",
       "bytes": 3484,
       "dimensions": null,
@@ -393,9 +498,9 @@
     },
     {
       "path": "source/make-transition",
-      "bytes": 7054,
+      "bytes": 8628,
       "dimensions": null,
-      "sha256": "8a024789ed391d1aa49f3da244fba1fde2faf2d18f538b0ab09f5b9b8cd56bf9"
+      "sha256": "9bb084d6ce30bb85a73a30a3ed3398f381aaecc44aae16509c197e576d23117e"
     },
     {
       "path": "source/portrait-source-magenta.png",
