@@ -529,6 +529,15 @@ section:first-child { border-top: 0; }
 }
 .portfolio-home .badge { color: #305844; background: #edf1e3; }
 .portfolio-home .btn-primary { background: #254e3b; }
+.portfolio-hero-visuals { display: grid; align-self: center; gap: 12px; min-width: 0; }
+.portfolio-hero-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 11 / 6;
+  border: 1px solid #cad5c6;
+  border-radius: 24px 24px 44px 24px;
+}
 .portfolio-home .signal-visual {
   position: relative;
   isolation: isolate;
@@ -542,6 +551,7 @@ section:first-child { border-top: 0; }
   box-shadow: 0 20px 50px -36px #203527;
 }
 .portfolio-home .signal-art {
+  height: clamp(114px, 12vw, 175px);
   border-radius: 16px;
   background-image: linear-gradient(#395c3a13 1px, transparent 1px), linear-gradient(90deg, #395c3a13 1px, transparent 1px);
   background-size: 20px 20px;
@@ -559,6 +569,7 @@ section:first-child { border-top: 0; }
 .portfolio-home #work .card:first-child h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.55rem, 3.6vw, 2.5rem); }
 @media (max-width: 760px) {
   .portfolio-home .hero h1 { max-width: 18ch; }
+  .portfolio-hero-visuals { width: min(100%, 560px); }
   .portfolio-home .signal-visual { justify-self: start; }
 }
 @media (max-width: 560px) {

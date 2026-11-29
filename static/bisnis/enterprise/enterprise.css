@@ -68,50 +68,18 @@
   padding: 13px clamp(13px, 2.1vw, 24px) 26px;
 }
 .architecture-art {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  place-items: center;
-  gap: 12px 30px;
-  min-height: clamp(143px, 17vw, 220px);
-  padding: 16px 32px;
-  margin-bottom: 15px;
-  border-radius: 15px;
   overflow: hidden;
-  background:
-    linear-gradient(#c6e3c633 1px, transparent 1px) center / 23px 23px,
-    linear-gradient(90deg, #c6e3c633 1px, transparent 1px) center / 23px 23px,
-    radial-gradient(ellipse at 60% 20%, #346f59, #1c453d 70%);
+  margin-bottom: 15px;
+  border: 1px solid #b1c7b2;
+  border-radius: 15px;
+  background: #e4ebd9;
 }
-.architecture-art::before, .architecture-art::after {
-  content: "";
-  position: absolute;
-  inset: 25% 22%;
-  border: 1px solid #d5da9f;
-  border-radius: 19%;
-}
-.architecture-art::after { border-style: dashed; transform: rotate(17deg); }
-.architecture-art span {
+.architecture-art img {
   display: block;
-  z-index: 1;
-  width: clamp(25px, 4.5vw, 60px);
-  aspect-ratio: 1;
-  border: 1px solid #f6efd2;
-  border-radius: 19%;
-  background: #dce7c0;
-  box-shadow: 5px 7px #122f2990;
-  transform: rotate(-8deg);
-}
-.architecture-art span:nth-child(2n) { transform: rotate(8deg); background: #f4d18a; }
-.architecture-art i {
-  position: absolute;
-  z-index: 1;
-  width: 19px;
-  height: 19px;
-  border-radius: 50%;
-  background: #f8e5a8;
-  box-shadow: 0 0 0 8px #d9e9b52e, 0 0 0 18px #d9e9b515;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 11 / 6;
+  filter: brightness(1.12) saturate(.88);
 }
 .enterprise-hero .architecture figcaption { color: #275342; }
 .enterprise-hero .architecture ol { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 15px; margin-top: 5px; padding: 0; }

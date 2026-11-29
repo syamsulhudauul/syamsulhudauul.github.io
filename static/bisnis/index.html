@@ -303,13 +303,6 @@
     }
     .chip-btn:hover { background: var(--yellow); }
     .chip-btn[aria-pressed="true"] { background: #18372a; color: #fff; border-color: #18372a; }
-    .storyboard-guide {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: 8px;
-      padding-inline-end: 8px;
-    }
     .storyboard-guide p { color: var(--muted); font-size: .9375rem; }
     .storyboard { margin-top: 14px; }
     .storyboard figcaption, .quest-round { font-size: .875rem; font-weight: 800; }
@@ -390,7 +383,7 @@
       margin: 0 auto 22px;
     }
   </style>
-  <link rel="stylesheet" href="/bisnis/umkm-design.css">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-artwork">
 </head>
 <body>
 
@@ -421,7 +414,7 @@
           </div>
         </div>
         <div class="shop-hero-media">
-          <img class="shop-hero-art" src="/static/umkm-workflow-hero.jpg" alt="" width="1264" height="848" fetchpriority="high">
+          <img class="shop-hero-art" src="/static/art/umkm-hero.webp" alt="" width="1408" height="768" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -460,12 +453,9 @@
         </div>
         <div class="workflow-layout">
           <div class="demo-box">
-            <div class="companion storyboard-guide" data-character="bot">
-              <span class="companion-art" aria-hidden="true"><img src="/bisnis/bot.webp" alt="" width="240" height="240" loading="lazy"></span>
-              <div>
-                <strong>Chat-Bot</strong>
-                <p data-i18n="storyboardGuide"></p>
-              </div>
+            <div class="storyboard-guide">
+              <strong>Chat-Bot</strong>
+              <p data-i18n="storyboardGuide"></p>
             </div>
             <figure class="storyboard">
               <figcaption data-i18n="videoLabel"></figcaption>
@@ -478,6 +468,9 @@
             </figure>
           </div>
           <div class="workflow-features">
+            <div class="workflow-illustration" data-art-reveal>
+              <img src="/static/art/chatbot-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
+            </div>
             <h3 data-i18n="features"></h3>
             <ul>
               <li data-i18n="s1r1" data-html></li>
@@ -566,6 +559,9 @@
             <button type="button" class="btn btn-secondary quest-next" data-i18n="questNext"></button>
           </div>
           <div class="workflow-features">
+            <div class="workflow-illustration" data-art-reveal>
+              <img src="/static/art/uul-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
+            </div>
             <h3 data-i18n="features"></h3>
             <ul>
               <li data-i18n="s3r1" data-html></li>
@@ -993,6 +989,15 @@
         entries.forEach(entry => entry.target.classList.toggle('in-view', entry.intersectionRatio >= 0.4));
       }, { threshold: 0.4 });
       document.querySelectorAll('.companion').forEach(companion => observer.observe(companion));
+
+      const artworkObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.intersectionRatio < 0.25) return;
+          entry.target.classList.add('art-entered');
+          artworkObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.25 });
+      document.querySelectorAll('[data-art-reveal]').forEach(frame => artworkObserver.observe(frame));
     }
 
     function apply() {
