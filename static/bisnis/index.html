@@ -49,16 +49,6 @@
       align-items: center;
       gap: 8px;
     }
-    .nav-badge {
-      font-size: 11px;
-      font-weight: 700;
-      background: #ecfdf5;
-      color: #059669;
-      border: 1.5px solid #059669;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
     .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
     .lang-toggle {
       display: inline-flex; border: 2px solid var(--border); border-radius: 999px; overflow: hidden;
@@ -97,11 +87,6 @@
       font-weight: 800;
       box-shadow: 2px 2px 0px var(--border);
       margin-bottom: 16px;
-    }
-    .badge-dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: #10b981;
-      display: inline-block;
     }
     .hero h1 {
       font-size: clamp(26px, 5.2vw, 40px);
@@ -177,7 +162,6 @@
     @media (max-width: 600px) {
       .nav { flex-wrap:wrap; gap:8px; padding:10px 0; }
       .nav-brand { flex:1 1 auto; white-space:nowrap; }
-      .nav-badge { display:none; }
       .nav-right { margin-left:auto; }
       .site-links { order:3; margin:0; font-size:12px; flex-wrap:wrap; gap: .25rem .7rem; }
       .lang-btn { padding:4px 8px; }
@@ -406,6 +390,7 @@
       margin: 0 auto 22px;
     }
   </style>
+  <link rel="stylesheet" href="/bisnis/umkm-design.css">
 </head>
 <body>
 
@@ -415,7 +400,6 @@
       <div class="nav-brand"><a href="#top">⚡ Syamsul Huda (Uul)</a></div>
       <nav class="site-links" aria-label="Main navigation"><a href="#layanan" data-i18n="navServices"></a><a href="#contact" data-i18n="navContact"></a></nav>
       <div class="nav-right">
-        <div class="nav-badge" data-i18n="auth"></div>
         <div class="lang-toggle" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="id" aria-pressed="true">🇮🇩 ID</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
@@ -425,19 +409,22 @@
 
     <!-- Hero Section -->
     <main>
-    <section class="hero">
-      <div class="hero-badge">
-        <span class="badge-dot"></span> <span data-i18n="heroBadge"></span>
+    <section class="hero" aria-labelledby="umkm-title">
+      <div class="shop-hero">
+        <div class="shop-hero-copy">
+          <p class="hero-badge" data-i18n="heroBadge"></p>
+          <h1 id="umkm-title" data-i18n="h1" data-html></h1>
+          <p class="hero-desc" data-i18n="sub"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" data-i18n="heroContact"></a>
+            <a class="btn btn-secondary" href="#layanan" data-i18n="heroWork"></a>
+          </div>
+        </div>
+        <div class="shop-hero-media">
+          <img class="shop-hero-art" src="/static/umkm-workflow-hero.jpg" alt="" width="1264" height="848" fetchpriority="high">
+        </div>
       </div>
-      <h1 data-i18n="h1" data-html></h1>
-      <p class="hero-desc" data-i18n="sub"></p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact" data-i18n="heroContact"></a>
-        <a class="btn btn-secondary" href="#layanan" data-i18n="heroWork"></a>
-      </div>
-
-
-
+    </section>
   <!-- 3D mascot stage: Three.js (cdnjs), procedural geometry, no model files -->
       <section class="mascot-stage" id="stage" aria-label="Trio karakter 3D interaktif">
         <canvas id="stage3d" aria-hidden="true"></canvas>
@@ -463,7 +450,6 @@
           </div>
         </div>
       </section>
-    </section>
 
     <div id="layanan">
       <section class="solution-card" id="chat" aria-labelledby="chat-title">
@@ -623,7 +609,6 @@
   window.I18N = {
   "id": {
     "title": "Syamsul Huda | AI dan otomasi untuk UMKM",
-    "auth": "Untuk UMKM",
     "heroBadge": "AI dan otomasi untuk UMKM",
     "h1": "Layani pelanggan, catat pesanan, dan <span>temukan produk lebih mudah.</span>",
     "sub": "Saya Syamsul Huda. Mulai dari satu tugas yang menyita waktu di toko atau bisnis Anda, seperti menjawab pertanyaan stok, merapikan pesanan, atau membantu pelanggan menemukan produk.",
@@ -782,7 +767,6 @@
   },
   "en": {
     "title": "Syamsul Huda | AI and automation for small businesses",
-    "auth": "For small businesses",
     "heroBadge": "AI and automation for small businesses",
     "h1": "Answer customers, log orders, and <span>make products easier to find.</span>",
     "sub": "I’m Syamsul Huda. Start with one task that takes up time in your shop or business, such as answering stock questions, organising orders, or helping customers find products.",

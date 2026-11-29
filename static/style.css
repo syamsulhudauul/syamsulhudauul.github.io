@@ -510,3 +510,58 @@ section:first-child { border-top: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto; }
   #work .card:hover, #work .card:hover .card-more { transform: none; }
 }
+
+/* Personal portfolio. The signal map is a functional technical illustration. */
+.portfolio-home .hero { padding-block: clamp(2.1rem, 6.4vw, 5.4rem) 3.4rem; }
+.portfolio-home .hero-grid { align-items: stretch; gap: clamp(24px, 5.2vw, 62px); }
+.portfolio-home .hero-copy { align-self: center; }
+.portfolio-home .hero h1 {
+  max-width: 18ch;
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 600;
+  font-size: clamp(2.8rem, 5.3vw, 4.35rem);
+  background: none;
+  color: #223a31;
+  -webkit-text-fill-color: currentColor;
+  line-height: .99;
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+.portfolio-home .badge { color: #305844; background: #edf1e3; }
+.portfolio-home .btn-primary { background: #254e3b; }
+.portfolio-home .signal-visual {
+  position: relative;
+  isolation: isolate;
+  align-self: center;
+  padding: 1.1rem;
+  border-color: #cad5c6;
+  border-radius: 26px 26px 58px 26px;
+  background:
+    radial-gradient(ellipse at 70% 32%, #e8eccf 0%, transparent 67%),
+    linear-gradient(145deg, #fffaf0, #e4edde);
+  box-shadow: 0 20px 50px -36px #203527;
+}
+.portfolio-home .signal-art {
+  border-radius: 16px;
+  background-image: linear-gradient(#395c3a13 1px, transparent 1px), linear-gradient(90deg, #395c3a13 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+  margin-block: 11px;
+}
+.portfolio-home .signal-route { stroke-width: 2.5px; }
+.portfolio-home .signal-legend { text-align: left; margin: 0; }
+.portfolio-home .proof { border-color: #d4dbcb; background: #d4dbcb; }
+.portfolio-home .proof > div { background: #f5f5e9; }
+.portfolio-home #work .card:first-child {
+  border-color: #b9cdb7;
+  background: radial-gradient(ellipse at 100% 0%, #e0eacf, transparent 60%), linear-gradient(125deg, #ebf3e8, #fff6df);
+}
+.portfolio-home #work .card:first-child h3 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.55rem, 3.6vw, 2.5rem); }
+@media (max-width: 760px) {
+  .portfolio-home .hero h1 { max-width: 18ch; }
+  .portfolio-home .signal-visual { justify-self: start; }
+}
+@media (max-width: 560px) {
+  .portfolio-home .hero-grid { gap: 20px; }
+  .portfolio-home .hero h1 { font-size: clamp(2.45rem, 11vw, 3.65rem); }
+}
