@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# gen-assets — one command to (re)generate the site asset pack with the Gemini API.
+#
+#   ./bin/gen-assets --plan     # show what it would do
+#   ./bin/gen-assets all        # everything
+#   ./bin/gen-assets umkm enterprise cv
+#
+# Requires GEMINI_API_KEY. Every prompt here matches assets/visuals/ASSETS.md —
+# change them in one place or the other, keep them in sync.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+OUT=assets/visuals
+mkdir -p "$OUT"
+
+plan=0
+want=()
+for a in "$@"; do
+  case "$a" in
+    --plan) plan=1 ;;
+    *) want+=("$a") ;;
+  esac
+done
+
+if [ "$plan" = 0 ] && [ -z "${GEMINI_API_KEY:-}${GOOGLE_API_KEY:-}" ]; then
+  echo "blocked: no GEMINI_API_KEY (get one: https://aistudio.google.com/apikey)" >&2
+  echo "run with --plan to see the pack" >&2
+  exit 2
+fi
+
+[ ${#want[@]} -eq 0 ] && want=(all)
+has() { for w in "${want[@]}"; do [ "$w" = all ] || [ "$w" = "$1" ] && return 0; done; return 1; }
+
+gen() { # name site model aspect prompt...
+  local name=$1 site=$2 model=$3 aspect=$4 prompt=$5
+  has "$site" || return 0
+  local out="$OUT/$name.png"
+  if [ "$plan" = 1 ]; then
+    printf '%-22s %-10s %-26s %s\n   -> %s\n' "$name" "$site" "$model" "$aspect" "$out"
+    return 0
+  fi
+  echo "==> $name ($model)"
+  ./bin/gemini img "$prompt" -m "$model" -o "$out"
+}
+
+CLAY="Soft studio lighting, matte clay texture, gentle contact shadow, polished and smooth."
+NOTEXT="No text, no letters, no numbers, no writing, no logos."
+
+gen uul-hero umkm gemini-3.1-flash-image 1:1 \
+"A chubby 3D clay mascot boy with a large spherical ball body, short dark brown hair, big friendly eyes, rosy cheeks, wide happy smile, navy blue hoodie with white drawstrings, tiny rounded arms, one hand waving hello, centered on warm cream #FFFDF9. $CLAY Brand mascot style. $NOTEXT"
+
+gen chatbot-hero umkm gemini-3.1-flash-image 1:1 \
+"A cute rounded white 3D clay robot mascot, mint-green inner ears, glossy black visor face with two big mint eyes and a small smile, glowing antenna tip, chubby body with a dark oval speaker grille, hovering and waving, centered on warm cream #FFFDF9. $CLAY Playful modern. $NOTEXT"
+
+gen umkm-hero umkm gemini-3.1-flash-image 16:10 \
+"A cozy Indonesian warung built from rounded clay forms, striped yellow and orange awning, wooden counter, blank chalkboard, the clay boy mascot waving beside it, a small mint-accented robot hovering nearby. Warm cream #FFFDF9 background, three-quarter view. $CLAY $NOTEXT"
+
+gen enterprise-hero enterprise gemini-3-pro-image 16:9 \
+"Abstract enterprise AI architecture: isometric translucent glass nodes linked by thin warm-gold #F5D38B light paths, floating in deep forest-green gradient #17382B to #31584A, soft depth of field, calm premium editorial tech aesthetic, matte and glass materials. $NOTEXT No UI screenshots."
+
+gen gear-enterprise enterprise gemini-3-pro-image 1:1 \
+"A friendly golden gear mascot with a rounded smiling face, brushed gold body #F5D38B, thick soft teeth, a small silver gear floating beside it, on deep forest-green #17382B. Rim lighting, warm highlights, sophisticated but approachable. $NOTEXT"
+
+gen cv-hero cv gemini-3.1-flash-image 16:10 \
+"A minimal software engineer's desk seen isometrically: open laptop with a blank soft screen, books, coffee cup, small plant, mechanical keyboard, and a small floating layer of rounded diagram nodes linked by thin gold lines. Cream #FFFDF9, warm wood, deep green #17382B, gold #F5D38B. $CLAY $NOTEXT No people."
+
+echo "done -> $OUT"

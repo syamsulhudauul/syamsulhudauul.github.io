@@ -8,7 +8,8 @@ Nama karakter: lihat [NAMES.md](NAMES.md) (Uul, Wann, Zaff).
 | --- | --- |
 | [GOOGLEAI_MASTER · 29 November 2026](googleai-master/2026-11-29/README.md) | Uul, Chat-Bot, Workflow-Gear, warung, mark, frame, dan catatan asal-usul. Frame robot hover di sini berasal dari kandidat lama, jangan dipakai sebagai canon |
 | [Identitas karakter, robot B (dipensiunkan)](googleai-master/2026-11-29-character-identity/SUPERSEDED.md) | Kandidat Chat-Bot telinga kucing. Hanya arsip keputusan, bukan canon |
-| [**Identitas karakter, robot A (canon)**](googleai-master/2026-11-29-character-identity-a/README.md) | Pilihan owner. Sheet empat tampak, ekspresi, loop kedip, hero warung A, frame hover, referensi A dan B, panduan, source, manifest, provenance. [Catatan tinjauan](googleai-master/2026-11-29-character-identity-a/REVIEW.md) |
+| [Identitas karakter, robot A (digantikan trio)](googleai-master/2026-11-29-character-identity-a/SUPERSEDED.md) | Pilihan owner untuk robot A. Arsip riwayat dan bukti tinjauan |
+| [**Identitas Uul, Wann, Zaff (trio, canon)**](googleai-master/2026-11-29-character-identity-trio/README.md) | Paket terbaru dengan hero warung ketiganya, sheet, ekspresi, kedip, panduan, source, manifest, provenance. [Catatan tinjauan](googleai-master/2026-11-29-character-identity-trio/REVIEW.md) |
 | [WebGL lama](legacy-webgl/index.html) | Adegan asli, kontrol, CSS, dialog ID/EN, dan gambar fallback dari versi UMKM sebelum panel arsip dihapus |
 
 ## Adegan WebGL lama

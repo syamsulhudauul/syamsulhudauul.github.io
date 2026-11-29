@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character sheet — Uul, Wann, Zaff</title>
+<style>
+  :root { --bg:#fffdf9; --ink:#0f172a; --muted:#475569; --line:#0f172a;
+          --mint:#a2d5b3; --yellow:#f3c95f; --green:#17382b; --gold:#f5d38b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); padding:clamp(20px,4vw,56px);
+         font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { font-size:clamp(1.5rem,3vw,2.1rem); margin:0 0 .2em; letter-spacing:-.02em; }
+  h2 { font-size:1.02rem; margin:2.6em 0 .9em; text-transform:uppercase;
+       letter-spacing:.08em; color:var(--muted); }
+  p.lead { color:var(--muted); max-width:64ch; margin:0 0 2em; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .card { background:#fff; border:2px solid var(--line); border-radius:18px; padding:14px;
+          box-shadow:4px 4px 0 var(--line); }
+  .card h3 { margin:0 0 10px; font-size:.92rem; }
+  .card img { width:100%; display:block; border-radius:10px; }
+  .stage { border-radius:12px; padding:10px; }
+  .stage.dark { background:var(--green); }
+  .stage.checker {
+    background-image:linear-gradient(45deg,#eee 25%,transparent 25%),
+      linear-gradient(-45deg,#eee 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#eee 75%),
+      linear-gradient(-45deg,transparent 75%,#eee 75%);
+    background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
+  .swatches { display:flex; flex-wrap:wrap; gap:8px; }
+  .sw { width:60px; text-align:center; font-size:.66rem; color:var(--muted); }
+  .sw i { display:block; height:42px; border-radius:9px; border:2px solid var(--line); margin-bottom:4px; }
+  .note { color:var(--muted); font-size:.85rem; }
+  .tag { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.06em;
+         text-transform:uppercase; padding:.25em .55em; border-radius:999px;
+         border:2px solid var(--line); background:#fef08a; }
+</style>
+</head>
+<body>
+
+<h1>Uul, Wann, Zaff</h1>
+<p class="lead">Pratinjau lokal, bukan bagian situs. Robot memakai <strong>Ref A</strong> sesuai
+keputusan owner: antena samping, kerah mint tebal, plat dada bertombol, mata batang, tanpa mulut.
+Ref B pensiun.</p>
+
+<h2>1. Dua referensi, satu keputusan</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Ref A — dipakai <span class="tag">kanonik</span></h3>
+    <img src="reference/robot-ref-A-side-antennae.png" alt="Referensi A">
+    <p class="note">Antena samping, cakram telinga mint, kerah tebal, plat dada bertombol,
+    mata batang, tanpa mulut.</p>
+  </div>
+  <div class="card">
+    <h3>Ref B — pensiun</h3>
+    <img src="reference/robot-ref-B-cat-ears.png" alt="Referensi B">
+    <p class="note">Telinga kucing, satu antena, senyum di visor. Tidak dipakai lagi;
+    jangan dicampur dengan set A.</p>
+  </div>
+</div>
+
+<h2>2. Uul</h2>
+<div class="card"><img src="uul/sheet-uul.png" alt="Sheet Uul"></div>
+<p class="note">Hoodie navy, cowlick, sepatu biru, postur terbuka. Profesional mengikuti CV publik, tanpa klaim baru.</p>
+
+<h2>3. Wann</h2>
+<div class="card"><img src="wann/sheet-wann.png" alt="Sheet Wann"></div>
+<p class="note">Empat tampak. Tanpa mulut: ekspresi dibawa matanya.</p>
+
+<h2>4. Alure</h2>
+<div class="card"><img src="zaff/sheet-zaff.png" alt="Sheet Alure"></div>
+<p class="note">Anjing laut kuning, liontin gear mint, perut krem.</p>
+
+<h2>5. Ekspresi</h2>
+<div class="grid">
+  <div class="card"><h3>Wann</h3><img src="wann/expressions-wann.png" alt="Ekspresi Wann"></div>
+  <div class="card"><h3>Uul</h3><img src="uul/expressions-uul.png" alt="Ekspresi Uul"></div>
+  <div class="card"><h3>Alure</h3><img src="zaff/expressions-zaff.png" alt="Ekspresi Alure"></div>
+</div>
+
+<h2>6. Kedipan</h2>
+<div class="grid">
+  <div class="card"><h3>Wann</h3>
+    <div class="stage checker"><img src="wann/wann-blink-loop.webp" alt="Kedipan Wann" width="220"></div></div>
+  <div class="card"><h3>Uul</h3>
+    <div class="stage checker"><img src="uul/uul-blink-loop.webp" alt="Kedipan Uul" width="200"></div></div>
+  <div class="card"><h3>Alure</h3>
+    <div class="stage checker"><img src="zaff/zaff-blink-loop.webp" alt="Kedipan Alure" width="200"></div></div>
+</div>
+<p class="note">Dibangun dari satu frame per karakter; badan identik menurut konstruksi.
+Lihat <code>diff-*.png</code>: merah = satu-satunya piksel yang berubah.</p>
+
+<h2>7. Hover Wann</h2>
+<div class="card">
+  <div class="stage checker"><img src="wann/wann-hover-loop.webp" alt="Hover Wann" width="200"></div>
+  <p class="note">4 frame, 220 ms. Skala antar frame berbeda 1,3% — batas model, bukan animasi.</p>
+</div>
+
+<h2>8. Hero warung dengan karakter A</h2>
+<p class="note">Uul dan robot A dalam satu adegan, latar krem yang sama dengan sheet.</p>
+
+<h2>9. Palet terukur</h2>
+<div class="swatches">
+  <div class="sw"><i style="background:#3f4863"></i>hoodie<br>Uul</div>
+  <div class="sw"><i style="background:#604034"></i>rambut</div>
+  <div class="sw"><i style="background:#e5c4a4"></i>kulit</div>
+  <div class="sw"><i style="background:#a2d5b3"></i>mint<br>robot</div>
+  <div class="sw"><i style="background:#222720"></i>visor</div>
+  <div class="sw"><i style="background:#f3c95f"></i>kuning<br>Alure</div>
+  <div class="sw"><i style="background:#fcf9ea"></i>perut</div>
+  <div class="sw"><i style="background:#98d2ab"></i>gear</div>
+</div>
+
+</body>
+</html>

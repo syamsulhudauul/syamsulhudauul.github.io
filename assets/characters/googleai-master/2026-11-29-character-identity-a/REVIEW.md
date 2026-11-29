@@ -1,3 +1,5 @@
+> **Digantikan** oleh paket trio, lihat [SUPERSEDED.md](SUPERSEDED.md). Catatan di bawah adalah riwayat.
+
 # Catatan tinjauan repo (robot A)
 
 Paket disalin apa adanya dari keluaran GOOGLEAI_MASTER. 53 berkas cocok dengan `manifest.json`. Tidak ada credential (hanya nama env `GEMINI_API_KEY` di `source/gen-assets`). Keputusan owner: **robot A canon**, B pensiun. Paket B lama: [SUPERSEDED.md](../2026-11-29-character-identity/SUPERSEDED.md).

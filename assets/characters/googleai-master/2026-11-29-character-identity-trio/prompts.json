@@ -1,0 +1,166 @@
+{
+  "note": "Prompt persis seperti yang dikirim ke Gemini API. Isi 'inputs' disalin dari environment saat generasi; tidak ada kredensial di berkas ini.",
+  "api": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "sdk": "google-genai 3.6.1 (python)",
+  "date": "2026-11-29",
+  "generations": [
+    {
+      "id": "hero-warung-trio",
+      "model": "gemini-3-pro-image",
+      "output": "hero/hero-warung-trio.png",
+      "inputs": [
+        "raster:uul-hero.png",
+        "raster:wann/sheet-wann.png",
+        "raster:zaff/sheet-zaff.png"
+      ],
+      "why": "dua percobaan; versi pertama menempelkan liontin gear Zaff seperti badge, bukan kalung, lalu diulang dengan instruksi tali",
+      "prompt": "Warm clay illustration, wide 16:10 scene, three characters clearly separated and fully visible. Left: the white clay robot ... two mint side antennae with mint ear discs, black rounded visor with two mint vertical bar eyes, no mouth, thick mint collar, mint oval chest plate with round button, mint mitten hands, mint hover ring, hovering. Centre: the chubby clay boy in the navy hoodie with white drawstrings, standing and waving. Right: the fresh yellow clay seal, standing on its tail, cream belly patch, dark navy nose, coral cheeks, one flipper raised, and the small mint gear pendant hanging from a SHORT THIN CORD around its neck (not a badge on the belly). Behind them a cozy Indonesian warung with striped yellow and orange awning, wooden counter with bowls, blank chalkboard, bamboo poles. No mouth on the robot, no cat ears, no top antenna, no props for the seal. Warm cream #FFFDF9 background, soft studio light, matte clay. No text, no letters, no numbers, no logos."
+    },
+    {
+      "id": "zaff-portrait-magenta",
+      "model": "gemini-3.1-flash-image",
+      "output": "zaff/portrait-source-magenta.png",
+      "inputs": [
+        "raster:zaff/sheet-zaff.png"
+      ],
+      "why": "sumber alpha bersih untuk Zaff; latar magenta datar memberi matte tanpa halo krem",
+      "prompt": "Single portrait, one panel only, centered. The EXACT fresh yellow clay seal ... Background is FLAT SOLID magenta #FF00FF, perfectly even, no gradient, no vignette, no floor, no shadow, no props, no other panels. Crisp clean edges, no text, no numbers."
+    },
+    {
+      "id": "zaff-idle-sample",
+      "model": "gemini-3.1-flash-image",
+      "output": "zaff/idle-source-magenta.png",
+      "why": "dipakai sebagai bukti percobaan idle 4 panel; TIDAK dipakai untuk loop karena skala antar panel berbeda, loop akhirnya dibangun dari satu frame",
+      "prompt": "Animation sprite sheet, 2 by 2, four equal panels ... only the idle motion changes slightly (body lift, head tilt) ... flat magenta background."
+    },
+    {
+      "id": "wann-sheet",
+      "model": "gemini-3-pro-image",
+      "output": "wann/sheet-wann.png",
+      "inputs": [
+        "raster:reference/robot-ref-A-side-antennae.png"
+      ],
+      "prompt": "Character model sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. Subject: the EXACT same white clay robot as the reference image, design locked: smooth white helmet-like rounded head, large glossy black rounded-rectangle visor inset in the face, TWO mint-green vertical bar eyes on the visor and NO mouth, two mint-green side antennae angled up and outward from the sides of the head with small rounded tips, small mint ear discs behind the antennae, a thick mint-green collar ring at the neck, white egg-shaped torso, mint-green oval chest plate with a single mint round button, white arms with mint shoulder caps and mint mitten hands, and a mint-green rounded hover ring as the base instead of legs. Panels: top-left front view, top-right three-quarter view, bottom-left side profile, bottom-right back view. Identical scale, colours and proportions in every panel. Flat warm cream #FFFDF9 background, soft studio lighting, matte clay texture, gentle shadow. No text, no labels, no numbers, no mouth, no cat ears, no single top antenna."
+    },
+    {
+      "id": "wann-expressions",
+      "model": "gemini-3.1-flash-image",
+      "output": "wann/expressions-wann.png",
+      "inputs": [
+        "raster:wann/sheet-wann.png"
+      ],
+      "prompt": "Expression sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. The EXACT same white clay robot ... only the visor eye bars and the antenna angle change. Top-left neutral equal bars; top-right curious with uneven bars and antennae wider; bottom-left focused with shorter thicker bars; bottom-right resting with the bars squashed into short horizontal dashes. Everything else identical: no mouth appears, no cat ears, no top antenna."
+    },
+    {
+      "id": "hero-warung-a",
+      "model": "gemini-3-pro-image",
+      "output": "wann/hero-warung-a.png",
+      "inputs": [
+        "raster:wann/sheet-wann.png",
+        "raster:uul-hero.png"
+      ],
+      "prompt": "Warm clay illustration, wide 16:10 scene. Reuse the EXACT two characters from the two reference images: the chubby clay boy in the navy hoodie with white drawstrings (waving, standing on the right) and the white clay robot with two mint side antennae, mint ear discs, black visor with two mint vertical bar eyes, mint collar, mint oval chest plate with button and mint hover ring (hovering on the left), in front of a cozy Indonesian warung with striped yellow and orange awning, wooden counter, blank chalkboard and bamboo poles. Same proportions, faces and colours as the references; the robot must have NO mouth, no cat ears, no single top antenna. Warm cream #FFFDF9 background, soft studio light, matte clay, gentle shadows, three-quarter view. No text, letters, numbers or logos."
+    },
+    {
+      "id": "wann-hover-sheet",
+      "model": "gemini-3.1-flash-image",
+      "output": "wann/hover-sheet-magenta.png",
+      "inputs": [
+        "raster:wann/sheet-wann.png"
+      ],
+      "why": "tiga percobaan: (1) clay, dipakai; (2) prompt meminta mint jenuh dengan hex -> model beralih ke gaya vektor datar, dibuang; (3) clay lagi, dipakai",
+      "prompt": "Animation sprite sheet, 2 by 2 grid, four equal panels, thin magenta gutters. The EXACT same white clay robot from the reference image: two mint side antennae with mint ear discs, black rounded visor with two mint vertical bar eyes (no mouth), mint collar ring, white egg torso with mint oval chest plate and button, white arms with mint mitten hands, mint hover ring base, soft matte 3D clay render style. Identical scale and front-facing pose in all four panels; only the vertical hover offset changes. Flat solid magenta #FF00FF background, nothing else. No text, no numbers."
+    },
+    {
+      "id": "chatbot-sheet",
+      "model": "gemini-3-pro-image",
+      "output": "chatbot/sheet-chatbot.png",
+      "inputs": [
+        "raster:chatbot-hero.png"
+      ],
+      "prompt": "Character model sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. Subject: the EXACT same white clay robot from the reference image, canonical design - white matte clay body, two rounded cat-like ears with mint-green inner pads, single antenna with a mint ball on top, glossy black rounded visor face, and ON THE VISOR two upright mint-green almond-shaped eyes (eyes OPEN, not closed, not squinting) plus a small mint-green smiling mouth curve below them, dark oval speaker grille on the chest, chubby egg-shaped torso, stubby arms with three soft fingers, thin mint-green ring at the neck, rounded hovering base, no legs. Panels: top-left front view, top-right three-quarter view, bottom-left side profile, bottom-right back view. Identical scale, colors and proportions in every panel. Flat warm cream #FFFDF9 background, soft studio light, matte clay render, gentle shadow. No text, no labels, no numbers."
+    },
+    {
+      "id": "chatbot-sheet-reroll",
+      "model": "gemini-3-pro-image",
+      "output": "chatbot/sheet-chatbot.png",
+      "why": "re-roll: versi pertama kehilangan senyum di visor",
+      "inputs": [
+        "raster:chatbot-hero.png"
+      ],
+      "prompt": "sama dengan chatbot-sheet, dengan penekanan 'eyes OPEN, not closed, not squinting' dan 'small mint-green smiling mouth curve'"
+    },
+    {
+      "id": "alure-sheet",
+      "model": "gemini-3-pro-image",
+      "output": "zaff/sheet-zaff.png",
+      "inputs": [],
+      "prompt": "Character model sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. Subject: a friendly baby seal mascot rendered in warm matte clay, standing upright on its tail, fresh warm yellow body (about #FFC93C) with soft shading, cream belly patch on the chest shaped like a rounded rectangle flow node, smooth round head with a short rounded muzzle, small dark navy nose (#1E3A5F), soft coral cheeks, two large friendly dark eyes with white highlight, thin whisker dots on the muzzle, two short flipper arms, small rounded tail fin at the base, and one signature detail: a small mint-green (#8FE3C0) gear-shaped pendant hanging from a short cord around the neck. Confident, reliable, approachable expression. Panels: top-left front view, top-right three-quarter view, bottom-left side profile, bottom-right back view showing the tail fin and back. Identical scale, colors and proportions in every panel. Flat warm cream #FFFDF9 background, soft studio lighting, matte clay texture, gentle contact shadow, consistent with a warm bright illustration style. No text, no labels, no numbers, no arrows."
+    },
+    {
+      "id": "uul-sheet",
+      "model": "gemini-3-pro-image",
+      "output": "uul/sheet-uul.png",
+      "inputs": [
+        "raster:uul-hero.png"
+      ],
+      "prompt": "Character model sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. Subject: the EXACT same chubby clay boy from the reference image - short dark brown hair with a soft side-swept fringe and a small cowlick, round friendly face, rosy cheeks, large dark eyes, wide easygoing smile, deep navy blue hoodie with white drawstrings and a roomy hood pushed back, round egg-shaped body, short rounded arms with soft three-fingered hands, short legs with blue rounded shoes. Panels: top-left front view, top-right three-quarter view, bottom-left side profile, bottom-right back view showing the hood resting on his back. Identical scale, identical colours, identical proportions in every panel so the four views line up. Flat warm cream #FFFDF9 background, soft studio lighting, matte clay texture, gentle contact shadow. No text, no labels, no numbers, no props."
+    },
+    {
+      "id": "chatbot-expressions",
+      "model": "gemini-3.1-flash-image",
+      "output": "chatbot/expressions-chatbot.png",
+      "inputs": [
+        "raster:chatbot-hero.png"
+      ],
+      "prompt": "Expression sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. The EXACT same white clay robot from the reference image in all four panels, same scale, same front-facing position, only the visor face changes. Top-left: relaxed friendly face, two upright mint almond eyes and a small mint smile. Top-right: curious face, one eye slightly larger, mouth a small open question shape, head tilted a few degrees. Bottom-left: apologetic face, eyes slightly lowered, small flat smile. Bottom-right: closed-eye smile, both mint eyes drawn as gentle downward arcs, mouth a warm smile. Everything else identical: ears, antenna, chest grille, arms, hovering base. Flat warm cream #FFFDF9 background, soft studio light, matte clay. No text, no labels, no numbers."
+    },
+    {
+      "id": "alure-expressions",
+      "model": "gemini-3.1-flash-image",
+      "output": "zaff/expressions-zaff.png",
+      "inputs": [
+        "raster:zaff/sheet-zaff.png"
+      ],
+      "prompt": "Expression sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. The EXACT same fresh yellow clay seal mascot from the reference image in all four panels - same yellow #FFC93C body, cream belly patch, mint gear pendant, dark navy nose, coral cheeks, same scale and same front-facing standing pose; only the face and one flipper change. Top-left: friendly confident smile, eyes open. Top-right: thinking, eyes looking up to one side, one flipper raised to the chin. Bottom-left: explaining a plan, one flipper gesturing forward, small open mouth. Bottom-right: relaxed closed-eye smile, eyes as gentle downward arcs, warm smile. Flat warm cream #FFFDF9 background, soft studio light, matte clay. No text, no labels, no numbers."
+    },
+    {
+      "id": "uul-expressions",
+      "model": "gemini-3.1-flash-image",
+      "output": "uul/expressions-uul.png",
+      "inputs": [
+        "raster:uul/sheet-uul.png"
+      ],
+      "prompt": "Expression sheet, 2 by 2 grid, four equal panels, thin warm cream gutters. The EXACT same chubby clay boy in the navy hoodie from the reference image in all four panels: identical scale, identical front-facing standing pose, identical hoodie, hair and shoes; only the face and one hand change. Top-left: friendly open smile, easygoing and welcoming. Top-right: curious, eyebrows raised, eyes looking up to one side, small open mouth, head tilted a few degrees. Bottom-left: focused, thinking it through, eyes slightly narrowed, mouth a soft line, one hand raised to the chin. Bottom-right: relaxed closed-eye smile, eyes drawn as gentle downward arcs, warm smile. Flat warm cream #FFFDF9 background, soft studio light, matte clay. No text, no labels, no numbers, no props."
+    },
+    {
+      "id": "blink-sheets-kept-as-storyboard",
+      "model": "gemini-3.1-flash-image",
+      "output": "sumber: characters/*/blink-sheet.png (tidak dipakai untuk loop)",
+      "why": "gagal uji stabilitas: model menggambar ulang badan, jadi potongan buka->tutup melompat. Loop akhir dibangun dari satu frame oleh source/make-blink.",
+      "prompt": "Blink test sheet, two equal panels: same character, identical pose, left eyes open, right eyes closed. (Dipanggil dua kali, untuk robot dan Alure.)"
+    },
+    {
+      "id": "mark-uul",
+      "model": "gemini-3.1-flash-image",
+      "output": "mark/mark-uul-*-alpha.png",
+      "inputs": [
+        "raster:uul-hero.png"
+      ],
+      "prompt": "A single modern app-icon style brand mark on a flat warm cream #FFFDF9 background, centered, generous padding: a soft rounded square badge in deep navy #1E3A5F with a thin cream keyline, and inside it a simplified friendly mascot face built from the same 3D clay style as the reference image - a chubby rounded boy's face cropped to a circle: dark brown swooped hair, two round friendly eyes, soft rosy cheeks, wide warm smile, no body, no hoodie. One tiny mint-green sparkle at the upper right corner of the badge. Soft studio lighting, matte clay, subtle shadow, crisp clean edges, high contrast at small sizes, polished brand-mark quality. Absolutely no text, no letters, no numbers, no lightning bolts, no gradients in the background."
+    },
+    {
+      "id": "frame-sheets",
+      "model": "gemini-3.1-flash-image",
+      "output": "frames/*-1..4.png",
+      "why": "dua pass: latar krem (untuk versi -loop-cream) dan latar magenta #FF00FF (untuk matte alpha yang bersih pada robot putih)",
+      "prompts": [
+        "Sprite sheet 2x2 robot: hanya offset hover yang berubah, skala dan karakter identik.",
+        "Sprite sheet 2x2 Uul: hanya lengan kanan yang berubah melalui lambaian.",
+        "Sprite sheet 2x2 warung: kamera terkunci, hanya kain tenda bergoyang dan uap naik."
+      ]
+    }
+  ],
+  "revision": "Owner memilih Ref A untuk Chat-Bot; entri di bawah menambahkan set A dan menandai set B sebagai pensiun.",
+  "naming": "Uul, Wann (robot Ref A), Zaff (anjing laut, sebelumnya Alure)."
+}
