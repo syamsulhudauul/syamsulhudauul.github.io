@@ -1,0 +1,437 @@
+{
+  "package": "2026-11-29-character-identity",
+  "built": "2026-11-29",
+  "characters": [
+    "Uul",
+    "Chat-Bot",
+    "Alure"
+  ],
+  "generator": "Gemini API (google-genai 3.6.1), models recorded in PROVENANCE.md",
+  "file_count": 51,
+  "total_bytes": 7771555,
+  "files": [
+    {
+      "path": "GUIDE.md",
+      "bytes": 4779,
+      "dimensions": null,
+      "sha256": "d9b75270b14d2ea7439f1de7ddfd650a17f54541eddbf733da103d7c87b7aaa9"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "bytes": 2813,
+      "dimensions": null,
+      "sha256": "61662ea320b463010d89db0e4a9cb750f8bac5090fcc57b23a132ba2940ad8c4"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2937,
+      "dimensions": null,
+      "sha256": "45f1c9b647d70e6716100bd5920abc0cd98e1f3da5b1f41c44fcb43891907671"
+    },
+    {
+      "path": "alure/VERIFY.md",
+      "bytes": 628,
+      "dimensions": null,
+      "sha256": "fe3f0d24e58d6e4af5611eee1021c89bb02f889fb2a43681999e07f463b5cea9"
+    },
+    {
+      "path": "alure/alure-blink-1-open.png",
+      "bytes": 250890,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "22dbe3986983d26cc64a7a8228467cd79421e042c1261882b6ca26b2295e7cea"
+    },
+    {
+      "path": "alure/alure-blink-2-closed.png",
+      "bytes": 248897,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "9180dab700a4b0bdd4079c379d05c42fd7549e53ad5fb7a7722eb14be8fcb655"
+    },
+    {
+      "path": "alure/alure-blink-loop.webp",
+      "bytes": 16176,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "4f7941eac0b312b96dbe3525fcbbebbf9bb573441f48d8df60037735be52ad73"
+    },
+    {
+      "path": "alure/diff-alure.png",
+      "bytes": 263944,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "e052e2f39422486d9a1a9975a7da34dc3dad6ca15c7d7782f5a12878684b59ec"
+    },
+    {
+      "path": "alure/expressions-alure.png",
+      "bytes": 497520,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "5eca9552f002e025f119b9c7f40359ba47d7ad47bb9e3f95d0fc0148fff957cf"
+    },
+    {
+      "path": "alure/sheet-alure.png",
+      "bytes": 429288,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "544340f84a4669d9f78ec4d52723854da41d2ea96aa85f9a2b9f9ecf7b63e7c5"
+    },
+    {
+      "path": "chatbot/VERIFY.md",
+      "bytes": 629,
+      "dimensions": null,
+      "sha256": "6e0739295d01fd96750b71b545d54509bc3012e39cb19e162d4ab7da5c6cb558"
+    },
+    {
+      "path": "chatbot/chatbot-blink-1-open.png",
+      "bytes": 280151,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "2aa604ee6832e7bcfb87b96b7c50c739d0164fcaebbbb37c570c9ee05df6083a"
+    },
+    {
+      "path": "chatbot/chatbot-blink-2-closed.png",
+      "bytes": 278860,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "ebe640adda06de0d3500ba316cec80c111bec812520a3294db834d36e303dc13"
+    },
+    {
+      "path": "chatbot/chatbot-blink-loop.webp",
+      "bytes": 17902,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "3862ac6ee2a595ca88f31f8d313ceb7c8ea6138e1d7318e7ca6a9c39836825b9"
+    },
+    {
+      "path": "chatbot/diff-chatbot.png",
+      "bytes": 287158,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "5eb95cc164340636ae1fa12be76a39330ddc78a13f10c9d9b6704e1d9c669815"
+    },
+    {
+      "path": "chatbot/expressions-chatbot.png",
+      "bytes": 503642,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "cd7d1c56dd9eddf36dad25a7f223e37b5ddca14d09cc03ddf94c8b9822e58049"
+    },
+    {
+      "path": "chatbot/sheet-chatbot.png",
+      "bytes": 480057,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "119c83773de746b8b5a074f91e803043fe46935139aa5aa237b66cb0f7b13ea0"
+    },
+    {
+      "path": "frames/robot-hover-1.png",
+      "bytes": 105572,
+      "dimensions": [
+        241,
+        330
+      ],
+      "sha256": "047aa57e939246e6636e8da77f9cc005e5ca5853e9b57251b7b63f4f04eb0287"
+    },
+    {
+      "path": "frames/robot-hover-2.png",
+      "bytes": 106528,
+      "dimensions": [
+        241,
+        330
+      ],
+      "sha256": "bc048e7d80c3f6a3fd6c91599f225041f5038a3cb61cb8cd5bd6caf3136b3df6"
+    },
+    {
+      "path": "frames/robot-hover-3.png",
+      "bytes": 104221,
+      "dimensions": [
+        241,
+        330
+      ],
+      "sha256": "c77d9b15d760cba678a2eb818449422005d6a26e23a12bcd83d745376053a699"
+    },
+    {
+      "path": "frames/robot-hover-4.png",
+      "bytes": 104274,
+      "dimensions": [
+        241,
+        330
+      ],
+      "sha256": "11118afe496d14e6f70b5731dd89a748ea791e7f3aab750272cee963139e3164"
+    },
+    {
+      "path": "frames/robot-hover-loop-cream.webp",
+      "bytes": 30090,
+      "dimensions": [
+        241,
+        330
+      ],
+      "sha256": "60f573974feb4a338f7e4841fd9652aae57a7f434fd9b74fe0987a8550486a72"
+    },
+    {
+      "path": "frames/robot-hover-loop.webp",
+      "bytes": 49468,
+      "dimensions": [
+        241,
+        330
+      ],
+      "sha256": "0097804d8ef5fa558642998592c19e704bf0e83289732c90d31b9ed26f093f61"
+    },
+    {
+      "path": "frames/uul-wave-1.png",
+      "bytes": 117676,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "e3e68dabe83f05dfa52977386c0738e609c557573c52ac70067b2b5f44dcf64a"
+    },
+    {
+      "path": "frames/uul-wave-2.png",
+      "bytes": 119008,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "c1d2ae9d3fbab5b4fa6f3e3bcacab2c4ea3fb039af28281702f6014f32e80658"
+    },
+    {
+      "path": "frames/uul-wave-3.png",
+      "bytes": 120130,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "58727d8389627c84faae85e64b270752fc9b74bc8f84f5d581a33cbe3aed92f4"
+    },
+    {
+      "path": "frames/uul-wave-4.png",
+      "bytes": 118827,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "78767dd9c1c18628dbd590f9a868e3656894473e169b281d72e80e7c0220d8ea"
+    },
+    {
+      "path": "frames/uul-wave-loop-cream.webp",
+      "bytes": 37384,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "417ffc3db76bbe095ac5129865e105fbfe98aec6402aead722cd81e064a94d69"
+    },
+    {
+      "path": "frames/uul-wave-loop.webp",
+      "bytes": 46524,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "691b21fee4cfbb32f121b1b65995924a06a72c6aa8a8cd3051d778d78d7f9aa0"
+    },
+    {
+      "path": "frames/warung-loop.webp",
+      "bytes": 77078,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "7c6644d16764d7faf9b7dfc77135ce6e5c87a9a69dbfb105592b70d92fd2d58c"
+    },
+    {
+      "path": "mark/mark-uul-128-alpha.png",
+      "bytes": 28459,
+      "dimensions": [
+        128,
+        128
+      ],
+      "sha256": "1a4511bb3fdccdcf7b1b82eaa6a30b0c62a66e18973829a58936bb6173d6e248"
+    },
+    {
+      "path": "mark/mark-uul-256-alpha.png",
+      "bytes": 96683,
+      "dimensions": [
+        256,
+        256
+      ],
+      "sha256": "fee178da7964e9de757d5b6e6c779d75383c7c4b7df086bee221ae7c30c7196d"
+    },
+    {
+      "path": "mark/mark-uul-32-alpha.png",
+      "bytes": 2874,
+      "dimensions": [
+        32,
+        32
+      ],
+      "sha256": "34465266c9f5d5e7355d3f1f20dde36eab54bac0cad0d36eb0882e9ac05277ee"
+    },
+    {
+      "path": "mark/mark-uul-512-alpha.png",
+      "bytes": 310732,
+      "dimensions": [
+        499,
+        499
+      ],
+      "sha256": "1f185f98379bcce481614c43cd2f298ec485b80b4fb08fc64175fc4452129063"
+    },
+    {
+      "path": "mark/mark-uul-64-alpha.png",
+      "bytes": 8607,
+      "dimensions": [
+        64,
+        64
+      ],
+      "sha256": "b9c5d8b5f6c97f67aeb3f5d113786eaf28629b9262fd656ca3c8f8c8856bd781"
+    },
+    {
+      "path": "mark/mark-uul-square.png",
+      "bytes": 319303,
+      "dimensions": [
+        534,
+        534
+      ],
+      "sha256": "a90e003540570a69fd6182bab0030529ffbeefd733c659c47f8e4cf36bcfb076"
+    },
+    {
+      "path": "preview.html",
+      "bytes": 7152,
+      "dimensions": null,
+      "sha256": "29da23b59e411a31084bf5799cd253b70819b2b3a0b023425ac7c46ab519976c"
+    },
+    {
+      "path": "prompts.json",
+      "bytes": 8971,
+      "dimensions": null,
+      "sha256": "c72fbbb8aaf7be58be8dafa9c18648a1fbbacc1d88b5bcda8195ce958cb8b699"
+    },
+    {
+      "path": "reference/robot-ref-A-side-antennae.png",
+      "bytes": 33715,
+      "dimensions": [
+        172,
+        226
+      ],
+      "sha256": "0980461e8fc3515674a41be6af551557df7a2496b609cf8d9f7855b3ac8202d2"
+    },
+    {
+      "path": "reference/robot-ref-B-cat-ears.png",
+      "bytes": 83205,
+      "dimensions": [
+        386,
+        400
+      ],
+      "sha256": "eb326b64590d94c443d21fec174d5bdee07ef0afa9c36108b973f49480d919ed"
+    },
+    {
+      "path": "source/gen-assets",
+      "bytes": 3484,
+      "dimensions": null,
+      "sha256": "5f1a5ec833979cdb4ac234a605eebee635a3a7d975b9c2cd5e6f79c485a80de7"
+    },
+    {
+      "path": "source/make-blink",
+      "bytes": 7014,
+      "dimensions": null,
+      "sha256": "f35b0e44037d7317013da9aab5c5361a7800938d9ad976983a859ef0ca5268e4"
+    },
+    {
+      "path": "source/make-frames",
+      "bytes": 9410,
+      "dimensions": null,
+      "sha256": "ec66530d91be5059e6adde9b91bf0d4f5167f906c9511391b77177fe9fc04de0"
+    },
+    {
+      "path": "source/verify-identity",
+      "bytes": 8069,
+      "dimensions": null,
+      "sha256": "b4880f205f3733543830b163c3fd466d68d8a68ba7660e20f80661a83e8d7086"
+    },
+    {
+      "path": "uul/VERIFY.md",
+      "bytes": 625,
+      "dimensions": null,
+      "sha256": "241a5e2ed04ef9a04e0232fe3802d185ff784d6dff49700f0518d374cceccee4"
+    },
+    {
+      "path": "uul/diff-uul.png",
+      "bytes": 303519,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "362de0de0b10e79d827373922ec159b48a64b065909e5e93654451fb246dbe93"
+    },
+    {
+      "path": "uul/expressions-uul.png",
+      "bytes": 640508,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "f173954fc15f304bfca382cfd57be0a890827b87aa4528934a5f88b3dea1471f"
+    },
+    {
+      "path": "uul/sheet-uul.png",
+      "bytes": 580104,
+      "dimensions": [
+        1408,
+        768
+      ],
+      "sha256": "1e70da47d31d40adfec38169881ae88340ce39ca9ade600d5a92ef93553b81d5"
+    },
+    {
+      "path": "uul/uul-blink-1-open.png",
+      "bytes": 297598,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "b5d8dd3f46af4363f33a0292250b6be5f7f700e45c8a584fc206a402401cd28a"
+    },
+    {
+      "path": "uul/uul-blink-2-closed.png",
+      "bytes": 294900,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "d1ae841c206f397da1071b31d18175dda03ca00b8f0d8f60f802cb0f6939cd8c"
+    },
+    {
+      "path": "uul/uul-blink-loop.webp",
+      "bytes": 23572,
+      "dimensions": [
+        704,
+        384
+      ],
+      "sha256": "1ad16c9ef035fe6b7b0c2599a9d19e4bf233dde809eeaaa7df88f6dcd2505316"
+    }
+  ]
+}

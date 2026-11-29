@@ -188,8 +188,8 @@
     .companion-button {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      padding: 0 14px 0 2px;
+      min-height: 44px;
+      padding: 6px 14px;
       border: 1px solid #a7b8ae;
       border-radius: 16px;
       background: #fff;
@@ -199,8 +199,6 @@
       cursor: pointer;
     }
     .companion-button:hover, .companion-button[aria-expanded="true"] { border-color: #147d52; background: #f8fff9; }
-    .companion-art { display: grid; place-items: center; width: clamp(84px, 13vw, 120px); aspect-ratio: 1; }
-    .companion-art img { grid-area: 1 / 1; display: block; width: 100%; height: 100%; object-fit: contain; }
     .companion-action { display: block; color: #116b48; font-size: .875rem; text-decoration: underline; }
     .companion-hint {
       margin-top: 8px;
@@ -209,14 +207,6 @@
       background: #18372a;
       color: #fff;
       font-size: .9375rem;
-    }
-    .companion.in-view .companion-art { animation: mascot-greeting .85s ease-out; transform-origin: 50% 80%; }
-    @keyframes mascot-greeting {
-      0% { opacity: 0; transform: translate(-12px, 8px) rotate(-8deg); }
-      35% { opacity: 1; transform: translateY(-5px) rotate(10deg); }
-      58% { transform: translateY(-2px) rotate(-7deg); }
-      78% { transform: rotate(5deg); }
-      100% { transform: none; }
     }
     .demo-label { color: #324c3e; font-size: .875rem; font-weight: 700; margin-bottom: 3px; }
     .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
@@ -265,7 +255,6 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .companion.in-view .companion-art { animation: none; }
       .btn { transition: none; }
       .btn:hover { transform: none; }
     }
@@ -293,7 +282,7 @@
     }
   </style>
   <link rel="icon" href="/static/art/uul-mark.png" type="image/png">
-  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-identity">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-alure-preview">
 </head>
 <body>
 
@@ -359,7 +348,10 @@
           </div>
           <div class="workflow-features">
             <div class="workflow-illustration robot-art" data-art-reveal>
-              <img src="/static/art/chatbot-hero.webp" alt="" width="1408" height="768" loading="lazy" decoding="async">
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/chatbot-blink-still.webp" data-animation="/static/art/chatbot-blink-once.webp">
+                <img src="/static/art/chatbot-blink-still.webp" alt="" width="704" height="384" loading="lazy" decoding="async">
+              </picture>
             </div>
             <h3 data-i18n="features"></h3>
             <ul>
@@ -381,10 +373,9 @@
         </div>
         <div class="workflow-layout">
           <div class="demo-box" id="workflow-feed">
-            <div class="companion" data-character="gear">
+            <div class="companion">
               <button class="companion-button" type="button" aria-controls="otomasi-hint" aria-expanded="false">
-                <span class="companion-art" aria-hidden="true"><img src="/bisnis/gear.webp" alt="" width="240" height="240" loading="lazy"></span>
-                <span><strong>Workflow-Gear</strong><span class="companion-action" data-i18n="tipButton"></span></span>
+                <span><strong>Alure</strong><span class="companion-action" data-i18n="tipButton"></span></span>
               </button>
               <p id="otomasi-hint" class="companion-hint" data-i18n="s2tip" hidden></p>
             </div>
@@ -406,6 +397,12 @@
             </div>
           </div>
           <div class="workflow-features">
+            <div class="workflow-illustration" data-art-reveal>
+              <picture>
+                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/alure-blink-still.webp" data-animation="/static/art/alure-blink-once.webp">
+                <img src="/static/art/alure-blink-still.webp" alt="" width="704" height="384" loading="lazy" decoding="async">
+              </picture>
+            </div>
             <h3 data-i18n="features"></h3>
             <ul>
               <li data-i18n="s2r1" data-html></li>
@@ -639,11 +636,6 @@
     }));
 
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => entry.target.classList.toggle('in-view', entry.intersectionRatio >= 0.4));
-      }, { threshold: 0.4 });
-      document.querySelectorAll('.companion').forEach(companion => observer.observe(companion));
-
       const artworkObserver = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (entry.intersectionRatio < 0.25) return;

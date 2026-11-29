@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character sheet — Chat-Bot &amp; Alure</title>
+<style>
+  :root { --bg:#fffdf9; --ink:#0f172a; --muted:#475569; --line:#0f172a;
+          --mint:#a2d5b3; --yellow:#f3c95f; --green:#17382b; --gold:#f5d38b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); padding:clamp(20px,4vw,56px);
+         font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { font-size:clamp(1.5rem,3vw,2.1rem); margin:0 0 .2em; letter-spacing:-.02em; }
+  h2 { font-size:1.02rem; margin:2.6em 0 .9em; text-transform:uppercase;
+       letter-spacing:.08em; color:var(--muted); }
+  p.lead { color:var(--muted); max-width:64ch; margin:0 0 2em; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); }
+  .card { background:#fff; border:2px solid var(--line); border-radius:18px; padding:14px;
+          box-shadow:4px 4px 0 var(--line); }
+  .card h3 { margin:0 0 10px; font-size:.92rem; }
+  .card img { width:100%; display:block; border-radius:10px; }
+  .stage.dark { background:var(--green); border-radius:12px; padding:10px; }
+  .stage.checker { border-radius:12px;
+    background-image:linear-gradient(45deg,#eee 25%,transparent 25%),
+      linear-gradient(-45deg,#eee 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#eee 75%),
+      linear-gradient(-45deg,transparent 75%,#eee 75%);
+    background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
+  .swatches { display:flex; flex-wrap:wrap; gap:8px; }
+  .sw { width:60px; text-align:center; font-size:.66rem; color:var(--muted); }
+  .sw i { display:block; height:42px; border-radius:9px; border:2px solid var(--line); margin-bottom:4px; }
+  ul.spec { margin:.2em 0 0; padding-left:1.1em; }
+  ul.spec li { margin:.15em 0; }
+  code { background:#f1f5f9; padding:.1em .35em; border-radius:5px; font-size:.9em; }
+  .note { color:var(--muted); font-size:.85rem; }
+  .tag { display:inline-block; font-size:.7rem; font-weight:700; letter-spacing:.06em;
+         text-transform:uppercase; padding:.25em .55em; border-radius:999px;
+         border:2px solid var(--line); background:#fef08a; }
+</style>
+</head>
+<body>
+
+<h1>Chat-Bot &amp; Alure — character sheet</h1>
+<p class="lead">Pratinjau lokal, bukan bagian situs. Dua referensi robot yang owner temukan ternyata
+berbeda desain; di bawah ini desain kanonik yang dipilih, spec-nya, dan hasil verifikasi
+konsistensi (bukan klaim).</p>
+
+<h2>1. Dua referensi yang bertabrakan</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Ref A — antena samping, mata batang</h3>
+    <img src="reference/robot-ref-A-side-antennae.png" alt="Referensi A">
+    <p class="note">Dua antena mint di samping kepala, kerah mint, plat dada mint dengan tombol,
+    mata dua batang vertikal tanpa mulut, sarung tangan mint.</p>
+  </div>
+  <div class="card">
+    <h3>Ref B — telinga kucing, satu antena <span class="tag">dipakai</span></h3>
+    <img src="reference/robot-ref-B-cat-ears.png" alt="Referensi B">
+    <p class="note">Dua telinga kucing dengan dalam mint, satu antena dengan bola mint di atas,
+    visor hitam dengan mata almond + senyum kecil, grille speaker oval di dada.</p>
+  </div>
+</div>
+
+<h2>2. Uul — sheet</h2>
+<div class="card">
+  <img src="uul/sheet-uul.png" alt="Character sheet Uul: depan, tiga per empat, samping, belakang">
+</div>
+<p class="note">Hoodie navy, rambut cokelat gelap dengan cowlick, sepatu biru, postur terbuka.
+Pendekatan: ramah dan santai, tapi tekun saat berpikir. Profesional mengikuti CV publik,
+tanpa klaim baru.</p>
+
+<h2>3. Chat-Bot — sheet</h2>
+<div class="card">
+  <img src="chatbot/sheet-chatbot.png" alt="Character sheet Chat-Bot: depan, tiga per empat, samping, belakang">
+</div>
+<p class="note">Empat tampak, skala sama. Detail khas: telinga kucing, antena bola mint, kerah tipis
+mint, grille oval, tiga jari, basis melayang tanpa kaki.</p>
+
+<h2>4. Alure — sheet</h2>
+<div class="card">
+  <img src="alure/sheet-alure.png" alt="Character sheet Alure: depan, tiga per empat, samping, belakang">
+</div>
+<p class="note">Anjing laut kuning segar, berdiri di atas ekor, perut krem, kalung gear mint sebagai
+tanda tangan, moncong pendek, kumis titik, pipi koral.</p>
+
+<h2>5. Ekspresi</h2>
+<div class="grid">
+  <div class="card"><h3>Uul</h3><img src="uul/expressions-uul.png" alt="Ekspresi Uul"></div>
+  <div class="card"><h3>Chat-Bot</h3><img src="chatbot/expressions-chatbot.png" alt="Ekspresi Chat-Bot"></div>
+  <div class="card"><h3>Alure</h3><img src="alure/expressions-alure.png" alt="Ekspresi Alure"></div>
+</div>
+<p class="note">Kiri atas netral/ramah, kanan atas penasaran/berpikir, kiri bawah menjelaskan,
+kanan bawah mata tertutup (senyum tenang).</p>
+
+<h2>6. Kedipan (frame konsisten, hasil verifikasi)</h2>
+<div class="grid">
+  <div class="card">
+    <h3>Uul — 1,6 s buka / 110 ms tutup</h3>
+    <div class="stage checker"><img src="uul/uul-blink-loop.webp" alt="Kedipan Uul" width="200"></div>
+  </div>
+  <div class="card">
+    <h3>Chat-Bot — 1,6 s buka / 110 ms tutup</h3>
+    <div class="stage checker"><img src="chatbot/chatbot-blink-loop.webp" alt="Kedipan Chat-Bot" width="240"></div>
+  </div>
+  <div class="card">
+    <h3>Alure — 1,6 s buka / 110 ms tutup</h3>
+    <div class="stage checker"><img src="alure/alure-blink-loop.webp" alt="Kedipan Alure" width="200"></div>
+  </div>
+</div>
+<p class="note">Bukan dua gambar terpisah: frame tertutup dibuat dari frame buka yang sama
+(mata dideteksi lalu digambar ulang), jadi badan benar-benar identik piksel-per-piksel.
+Lihat <code>diff-chatbot.png</code> / <code>diff-alure.png</code> — merah = area yang berubah.</p>
+
+<div class="grid" style="margin-top:16px">
+  <div class="card"><h3>Diff Chat-Bot (842 px, hanya mata)</h3><img src="chatbot/diff-chatbot.png" alt="Diff Chat-Bot"></div>
+  <div class="card"><h3>Diff Alure (1.117 px, hanya mata)</h3><img src="alure/diff-alure.png" alt="Diff Alure"></div>
+  <div class="card"><h3>Diff Uul (837 px, hanya mata)</h3><img src="uul/diff-uul.png" alt="Diff Uul"></div>
+</div>
+
+<h2>7. Palet terukur</h2>
+<div class="swatches">
+  <div class="sw"><i style="background:#3f4863"></i>hoodie<br>Uul</div>
+  <div class="sw"><i style="background:#604034"></i>rambut</div>
+  <div class="sw"><i style="background:#e5c4a4"></i>kulit</div>
+  <div class="sw"><i style="background:#a2d5b3"></i>mint<br>Chat-Bot</div>
+  <div class="sw"><i style="background:#222720"></i>visor</div>
+  <div class="sw"><i style="background:#f3f0e4"></i>badan</div>
+  <div class="sw"><i style="background:#f3c95f"></i>kuning<br>Alure</div>
+  <div class="sw"><i style="background:#fcf9ea"></i>perut</div>
+  <div class="sw"><i style="background:#98d2ab"></i>gear</div>
+  <div class="sw"><i style="background:#f08e7a"></i>pipi</div>
+  <div class="sw"><i style="background:#1e3a5f"></i>hidung</div>
+</div>
+<p class="note">Angka hex diambil dari piksel render, bukan dari brief — jadi ini yang benar-benar
+ada di gambar. Detail lengkap di <code>CHARACTERS.md</code>.</p>
+
+</body>
+</html>
