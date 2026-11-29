@@ -138,3 +138,98 @@ body .container { max-width: 1140px; }
 @media (prefers-reduced-motion: reduce) {
   .btn-primary:hover, .btn-secondary:hover { transform: none; }
 }
+
+/* Mascots: clickable hotspots, light loops, and per-character reactions.
+   Hero art is one raster, so its loops are overlays (blink patches, glow, cue marks)
+   and never move the characters' limbs. Everything animates only while .is-live. */
+.shop-hero-media, .workflow-illustration { position: relative; }
+.mascot-hit, .mascot-portrait {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascot-hit:hover, .mascot-portrait:hover { box-shadow: 0 0 0 2px rgba(20, 125, 82, .4); }
+.mascot-hit:focus-visible, .mascot-portrait:focus-visible { outline: 3px solid #147d52; outline-offset: 2px; }
+.mascot-portrait { position: static; display: block; width: 100%; border-radius: 12px; }
+.mascot-portrait img { pointer-events: none; }
+.mascot-frame { position: relative; }
+.mascot-fx { position: absolute; inset: 0; pointer-events: none; }
+.fx { position: absolute; display: block; transform: translate(-50%, -50%); }
+.mascot-bubble {
+  margin: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #18372a;
+  color: #fff;
+  font-size: .875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.mascot-bubble[hidden] { display: none; }
+.mascot-bubble[data-who="wann"] { background: #1f5c47; }
+.mascot-bubble[data-who="uul"] { background: #28365b; }
+.mascot-bubble[data-who="zaff"] { background: #7a4d12; }
+
+/* hero overlays; coordinates are percentages of the 11:6 hero frame */
+.fx-wann-ring { left: 24.2%; top: 80.6%; width: 17%; height: 4.6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(162, 213, 179, .7), rgba(162, 213, 179, 0)); opacity: .45; }
+.fx-wann-eye { background: #2f322b; border-radius: 40%; opacity: 0; }
+.fx-wann-eye::after { content: ''; position: absolute; inset: 46% 18%; background: #a2d5b3; border-radius: 2px; }
+.fx-wann-eye.l { left: 21.7%; top: 38%; width: 2.2%; height: 5.6%; }
+.fx-wann-eye.r { left: 27.2%; top: 37.7%; width: 1.9%; height: 5.2%; }
+.fx-zaff-eye { background: radial-gradient(#f0cf8c 55%, #eab85e); border-radius: 50%; opacity: 0; }
+.fx-zaff-eye::after { content: ''; position: absolute; inset: 52% 16% auto; height: 2px; background: #6b3f1c; border-radius: 2px; }
+.fx-zaff-eye.l { left: 69.5%; top: 57.4%; width: 2.7%; height: 4.9%; }
+.fx-zaff-eye.r { left: 74.5%; top: 57.5%; width: 2.4%; height: 4.5%; }
+.fx-zaff-dots { left: 73.2%; top: 42%; display: flex; gap: 5px; align-items: flex-end; opacity: 0; }
+.fx-zaff-dots i { width: clamp(5px, 1.1vw, 9px); aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9894a; }
+.fx-zaff-dots i:nth-child(2) { transform: translateY(-4px); }
+.fx-zaff-dots i:nth-child(3) { transform: translateY(-9px); width: clamp(7px, 1.5vw, 12px); }
+.fx-uul-arcs { left: 37%; top: 48.2%; width: 5%; height: 8%; opacity: 0; border: 3px solid transparent; border-left-color: #f2a65a; border-radius: 50%; }
+.fx-uul-arcs::after { content: ''; position: absolute; inset: 18%; border: 3px solid transparent; border-left-color: #f2a65a; border-radius: 50%; }
+
+/* portrait overlays */
+.fx-portrait-dots { left: 55%; top: 9%; display: flex; gap: 4px; align-items: flex-end; opacity: 0; }
+.fx-portrait-dots i { width: 7px; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9894a; }
+.fx-portrait-dots i:nth-child(2) { transform: translateY(-3px); }
+.fx-portrait-dots i:nth-child(3) { transform: translateY(-7px); width: 10px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot-stage .fx, .workflow-illustration .fx, .workflow-illustration img { animation-play-state: paused; }
+  .is-live .fx, .is-live img, .is-live .fx-portrait-dots { animation-play-state: running; }
+  .fx-wann-ring { animation: wann-hover 5.2s ease-in-out infinite; }
+  .fx-wann-eye { animation: eye-blink 6.7s ease-in-out 1.3s infinite; }
+  .fx-wann-eye.r { animation-delay: 1.34s; }
+  .fx-zaff-eye { animation: eye-blink 8.3s ease-in-out 3.1s infinite; }
+  .fx-zaff-eye.r { animation-delay: 3.14s; }
+  .fx-zaff-dots { animation: think-dots 4.6s ease-in-out 1.8s infinite; }
+  .fx-uul-arcs { animation: wave-cue 5.8s ease-in-out .6s infinite; }
+  .fx-portrait-dots { animation: think-dots 4.6s ease-in-out 1s infinite; }
+  .robot-art.is-live img { animation: portrait-bob 5.6s ease-in-out infinite; }
+  .zaff-art.is-live img { animation: portrait-sway 7.1s ease-in-out infinite; }
+  .mascot-bubble { animation: bubble-in 220ms ease-out; }
+  /* reactions on click, one per character */
+  .react-wann .fx-wann-eye { animation: eye-blink-fast 900ms ease-in-out 2; opacity: 0; }
+  .react-wann .fx-wann-ring { animation: ring-flash 1200ms ease-out; }
+  .react-uul .fx-uul-arcs { animation: wave-burst 1300ms ease-out; }
+  .react-zaff .fx-zaff-dots { animation: think-burst 1500ms ease-out; }
+  .react-zaff .fx-zaff-eye { animation: eye-blink-fast 1100ms ease-in-out 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fx-wann-eye, .fx-zaff-eye, .fx-zaff-dots, .fx-uul-arcs, .fx-portrait-dots { display: none; }
+  .react-wann .fx-wann-ring { opacity: .9; }
+}
+@keyframes wann-hover { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .35; } 50% { transform: translate(-50%, -50%) scale(.82); opacity: .6; } }
+@keyframes eye-blink { 0%, 93%, 100% { opacity: 0; } 95%, 97% { opacity: 1; } }
+@keyframes eye-blink-fast { 0%, 100% { opacity: 0; } 25%, 50% { opacity: 1; } 75% { opacity: 0; } }
+@keyframes think-dots { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } 85% { opacity: 0; } }
+@keyframes wave-cue { 0%, 55%, 100% { opacity: 0; transform: translate(-50%, -50%) rotate(0); } 62%, 78% { opacity: .85; transform: translate(-50%, -50%) rotate(-8deg); } 70% { opacity: .85; transform: translate(-50%, -50%) rotate(8deg); } }
+@keyframes wave-burst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 30%, 60% { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(-10deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) rotate(6deg); } }
+@keyframes think-burst { 0% { opacity: 0; transform: translate(-50%, -30%); } 25%, 75% { opacity: 1; transform: translate(-50%, -60%) scale(1.25); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1.25); } }
+@keyframes ring-flash { 0% { opacity: .35; } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); } 100% { opacity: .45; } }
+@keyframes portrait-bob { 0%, 100% { transform: scale(1.03) translateY(0); } 50% { transform: scale(1.03) translateY(-5px); } }
+@keyframes portrait-sway { 0%, 100% { transform: scale(1.03) rotate(0); } 50% { transform: scale(1.03) rotate(-1.2deg); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }

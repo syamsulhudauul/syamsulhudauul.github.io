@@ -1,0 +1,83 @@
+{
+  "note": "Registry untuk integrasi klik. id = data-character. Anchor diukur kasar dari hero-warung-trio.png (1312x816) dan harus disetel di peramban; toleransi ±3%.",
+  "hero": {
+    "file": "hero/hero-warung-trio.png",
+    "width": 1312,
+    "height": 816
+  },
+  "loops": [
+    {
+      "id": "wann",
+      "name": "Wann",
+      "behaviour": "float",
+      "loop": "loops/wann-float-loop.webp",
+      "loop_cream": "loops/wann-float-loop-cream.webp",
+      "still": "loops/wann-float-still.png",
+      "width": 321,
+      "height": 413,
+      "frames": 4,
+      "frame_ms": 220,
+      "alpha": true,
+      "bytes": 60628,
+      "hero_anchor": {
+        "x": 0.27,
+        "y": 0.82,
+        "w": 0.15
+      },
+      "click": "buka panel chat / demo asisten",
+      "alt": "Wann, robot putih dengan antena samping, melayang pelan",
+      "blink": "loops/wann-blink-friendly.webp",
+      "blink_width": 512,
+      "blink_height": 512,
+      "blink_alpha": true
+    },
+    {
+      "id": "uul",
+      "name": "Uul",
+      "behaviour": "wave",
+      "loop": "loops/uul-wave-loop.webp",
+      "loop_cream": "loops/uul-wave-loop-cream.webp",
+      "still": "loops/uul-wave-still.png",
+      "width": 276,
+      "height": 320,
+      "frames": 4,
+      "frame_ms": 260,
+      "alpha": true,
+      "bytes": 46524,
+      "hero_anchor": {
+        "x": 0.47,
+        "y": 0.88,
+        "w": 0.17
+      },
+      "click": "buka halaman layanan",
+      "alt": "Uul, pria ber-hoodie navy, melambaikan tangan"
+    },
+    {
+      "id": "zaff",
+      "name": "Zaff",
+      "behaviour": "think",
+      "loop": "loops/zaff-think-loop.webp",
+      "loop_cream": "loops/zaff-think-loop-cream.webp",
+      "still": "loops/zaff-think-still.png",
+      "width": 292,
+      "height": 491,
+      "frames": 4,
+      "frame_ms": 300,
+      "alpha": true,
+      "bytes": 87834,
+      "hero_anchor": {
+        "x": 0.75,
+        "y": 0.86,
+        "w": 0.14
+      },
+      "click": "buka demo alur kerja",
+      "alt": "Zaff, anjing laut kuning, berpikir dengan sirip di dagu"
+    }
+  ],
+  "rules": [
+    "Pakai loop transparan di latar apa pun; varian -cream hanya bila peramban menolak WebP animasi.",
+    "Still fallback wajib saat prefers-reduced-motion atau animasi gagal dimuat.",
+    "Jangan memutar kedip Wann bersamaan dengan hover di elemen yang sama (kedip berlatar krem).",
+    "Klik target minimal 44x44 CSS px, dapat dijangkau keyboard, dan punya label."
+  ]
+}

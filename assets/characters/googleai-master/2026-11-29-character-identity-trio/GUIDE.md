@@ -137,6 +137,17 @@ Aturan gerak:
 - Jangan men-scale frame secara individu di dalam satu set — crop memakai kotak
   bersama supaya gerak tidak hilang.
 
+## Loop siap pakai
+
+| Karakter | Loop | Isi | Catatan |
+| --- | --- | --- | --- |
+| Wann | `loops/wann-float-loop.webp` | 4 frame hover, transparan | melayang pelan; kedip terpisah di `wann-blink-friendly.webp` (latar krem) |
+| Uul | `loops/uul-wave-loop.webp` | 4 frame lambaian, transparan | lebar siluet berubah karena lengan, bukan drift |
+| Zaff | `loops/zaff-think-loop.webp` | 4 frame napas, transparan | satu frame sumber + pulsa 2%; pose berpikir dengan sirip di dagu |
+
+Aturan: satu loop per elemen, jangan menumpuk kedip di atas hover, sediakan still
+untuk reduced motion, dan jangan mengubah ukuran per frame.
+
 ## Mark
 
 `mark/mark-uul-64-alpha.png` di nav (34 px), `128-alpha` untuk retina,

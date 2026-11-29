@@ -14,6 +14,8 @@ warung. Tidak ada teks di dalam gambar, tidak ada klaim, tidak ada logo klien.
 | [`mark/`](mark/) | Mark Uul ukuran 32–512 px dengan alpha, pengganti teks `⚡ Syamsul Huda (Uul)` |
 | [`source/`](source/) | Skrip yang membangun ulang paket ini |
 | [`GUIDE.md`](GUIDE.md) | Panduan karakter: siluet, palet, wajah, proporsi, ekspresi, larangan |
+| [`loops/`](loops/) | Tiga loop transparan (Wann melayang, Uul melambai, Zaff berpikir), varian krem, still fallback, dan `registry.json` untuk integrasi klik |
+| [`loops-demo.html`](loops-demo.html) | Pratinjau hero + loop + still, dengan tombol jeda |
 | [`PROVENANCE.md`](PROVENANCE.md) | Model, prompt, jumlah generasi, apa yang disentuh tangan |
 | [`manifest.json`](manifest.json) | Daftar berkas dengan ukuran, dimensi, dan sha256 |
 | [`preview-a.html`](preview-a.html) | Pratinjau lokal sheet, ekspresi, dan loop |
@@ -29,6 +31,22 @@ warung. Tidak ada teks di dalam gambar, tidak ada klaim, tidak ada logo klien.
    dengan teks nama tetap sebagai HTML, bukan teks di dalam gambar.
 4. Jalankan build seperti biasa. Paket ini tidak mengubah generator, tidak
    menyentuh `dist/`, dan tidak di-deploy oleh pembuatnya.
+
+## Loop (integrasi klik)
+
+`loops/registry.json` mendaftarkan tiap karakter dengan `id` stabil, file loop,
+varian krem, still, jumlah frame, ukuran, dan perilaku klik:
+
+| id | Perilaku | Loop | Frame | Ukuran |
+| --- | --- | --- | --- | --- |
+| `wann` | melayang + kedip | `wann-float-loop.webp` | 4 · 220 ms | transparan · 59 KB |
+| `uul` | melambai | `uul-wave-loop.webp` | 4 · 260 ms | transparan · 45 KB |
+| `zaff` | berpikir | `zaff-think-loop.webp` | 4 · 300 ms | transparan · 85 KB |
+
+Semua loop punya still fallback (`*-still.png`) untuk `prefers-reduced-motion`
+atau kegagalan animasi — jangan menampilkan elemen kosong. Kedip Wann
+(`wann-blink-friendly.webp`) berlatar krem dan dipakai terpisah, bukan ditumpuk
+di atas loop transparan.
 
 ## Ringkasan verifikasi
 

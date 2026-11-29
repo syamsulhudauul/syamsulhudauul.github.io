@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop maskot — Wann, Uul, Zaff</title>
+<style>
+  :root { --bg:#fffdf9; --ink:#0f172a; --muted:#475569; --line:#0f172a;
+          --green:#17382b; --gold:#f5d38b; --mint:#a2d5b3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); padding:clamp(20px,4vw,48px);
+         font:16px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  h1 { font-size:clamp(1.4rem,3vw,2rem); margin:0 0 .3em; letter-spacing:-.02em; }
+  h2 { font-size:1rem; margin:2.4em 0 .8em; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  p.lead { color:var(--muted); max-width:66ch; margin:0 0 1.6em; }
+  .note { color:var(--muted); font-size:.85rem; }
+  .hero-wrap { position:relative; border:2px solid var(--line); border-radius:18px; overflow:hidden;
+               box-shadow:4px 4px 0 var(--line); }
+  .hero-wrap > img { width:100%; display:block; }
+  .actor { position:absolute; transform:translate(-50%,-100%); width:14%; }
+  .actor img { width:100%; display:block; cursor:pointer; }
+  .actor:hover img { filter:drop-shadow(0 6px 10px rgba(15,23,42,.25)); }
+  .actor.locked { outline:2px dashed #ef4444; outline-offset:4px; }
+  .row { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:18px; }
+  .card { background:#fff; border:2px solid var(--line); border-radius:18px; padding:14px;
+          box-shadow:4px 4px 0 var(--line); text-align:center; }
+  .card h3 { margin:0 0 8px; font-size:.95rem; }
+  .stage { border-radius:12px; padding:8px; display:grid; place-items:center; min-height:200px;
+    background-image:linear-gradient(45deg,#eee 25%,transparent 25%),
+      linear-gradient(-45deg,#eee 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#eee 75%),
+      linear-gradient(-45deg,transparent 75%,#eee 75%);
+    background-size:16px 16px; background-position:0 0,0 8px,8px -8px,-8px 0; }
+  .stage img { max-height:210px; width:auto; display:block; }
+  .meta { font-size:.72rem; color:var(--muted); margin-top:8px; }
+  button { font:inherit; font-size:.8rem; padding:.35em .8em; border:2px solid var(--line);
+           border-radius:999px; background:#fef08a; cursor:pointer; }
+  button:focus-visible { outline:3px solid #ad7225; outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .actor img, .stage img { /* still fallback is what the markup ships */ }
+  }
+</style>
+</head>
+<body>
+
+<h1>Loop maskot</h1>
+<p class="lead">Pratinjau lokal, bukan bagian situs. Tiga loop transparan yang bisa diklik,
+varian latar krem, dan still fallback. Posisi overlay di hero masih perkiraan —
+setel di peramban sebelum dipakai.</p>
+
+<h2>1. Hero + loop</h2>
+<div class="hero-wrap">
+  <img src="hero/hero-warung-trio.png" alt="Warung dengan Uul, Wann, dan Zaff">
+  <span class="actor" data-id="wann" style="left:27%; top:82%; width:15%">
+    <img src="loops/wann-float-loop.webp" alt="Wann melayang" title="Wann — klik untuk chat">
+  </span>
+  <span class="actor" data-id="uul" style="left:47%; top:88%; width:17%">
+    <img src="loops/uul-wave-loop.webp" alt="Uul melambai" title="Uul — klik untuk layanan">
+  </span>
+  <span class="actor" data-id="zaff" style="left:75%; top:86%; width:14%">
+    <img src="loops/zaff-think-loop.webp" alt="Zaff berpikir" title="Zaff — klik untuk alur kerja">
+  </span>
+</div>
+<p class="note">Actor diposisikan dengan <code>%</code> terhadap kotak hero, bukan piksel,
+supaya tetap menempel saat gambar diskalakan. Klik memicu <code>data-character</code>.</p>
+
+<h2>2. Loop per karakter</h2>
+<div class="row">
+  <div class="card" data-character="wann">
+    <h3>Wann — melayang</h3>
+    <div class="stage"><img src="loops/wann-float-loop.webp" alt="Wann melayang" width="150"></div>
+    <div class="meta">4 frame · 220 ms · transparan · 59 KB</div>
+    <p><button type="button" data-toggle>Jeda</button></p>
+  </div>
+  <div class="card" data-character="uul">
+    <h3>Uul — melambai</h3>
+    <div class="stage"><img src="loops/uul-wave-loop.webp" alt="Uul melambai" width="150"></div>
+    <div class="meta">4 frame · 260 ms · transparan · 45 KB</div>
+    <p><button type="button" data-toggle>Jeda</button></p>
+  </div>
+  <div class="card" data-character="zaff">
+    <h3>Zaff — berpikir</h3>
+    <div class="stage"><img src="loops/zaff-think-loop.webp" alt="Zaff berpikir" width="150"></div>
+    <div class="meta">4 frame · 300 ms · transparan · 85 KB</div>
+    <p><button type="button" data-toggle>Jeda</button></p>
+  </div>
+</div>
+
+<h2>3. Kedip Wann (latar krem)</h2>
+<div class="row">
+  <div class="card">
+    <h3>Wann — kedip ramah</h3>
+    <div class="stage" style="background-image:none;background:#fffdf9">
+      <img src="loops/wann-blink-friendly.webp" alt="Wann berkedip" width="150">
+    </div>
+    <div class="meta">2 frame · 1600 ms buka + 110 ms tutup · latar krem</div>
+    <p class="note">Tidak transparan: hanya untuk bagian berlatar krem.</p>
+  </div>
+  <div class="card">
+    <h3>Still fallback</h3>
+    <div class="stage"><img src="loops/wann-float-still.png" alt="Wann diam" width="130"></div>
+    <div class="meta">Dipakai saat <code>prefers-reduced-motion</code> atau animasi gagal.</div>
+  </div>
+</div>
+
+<h2>4. Cara pakai</h2>
+<ul class="note">
+  <li>Pakai <code>*.webp</code> transparan sebagai lapisan biasa; jangan mengubah ukuran per frame.</li>
+  <li>Tombol jeda hanya contoh: di situs, hentikan animasi dengan mengganti <code>src</code> ke still.</li>
+  <li>Klik target minimal 44×44 px dan harus bisa dijangkau keyboard — ini tombol, bukan dekorasi.</li>
+  <li>Jangan memutar kedip bersamaan dengan hover Wann; kedip punya latar krem sendiri.</li>
+</ul>
+
+<script>
+  // minimal wiring: click → custom event, toggle → swap to still
+  document.querySelectorAll('[data-character], .actor').forEach(el => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.character || el.dataset.id;
+      el.dispatchEvent(new CustomEvent('mascot:click', { detail: { id }, bubbles: true }));
+      console.log('mascot:click', id);
+    });
+  });
+  document.querySelectorAll('[data-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.card');
+      const img = card.querySelector('.stage img');
+      const still = { wann: 'loops/wann-float-still.png', uul: 'loops/uul-wave-still.png', zaff: 'loops/zaff-think-still.png' }[card.dataset.character];
+      const loop = { wann: 'loops/wann-float-loop.webp', uul: 'loops/uul-wave-loop.webp', zaff: 'loops/zaff-think-loop.webp' }[card.dataset.character];
+      const paused = img.dataset.paused === '1';
+      img.src = paused ? loop : still;
+      img.dataset.paused = paused ? '0' : '1';
+      btn.textContent = paused ? 'Jeda' : 'Main';
+    });
+  });
+</script>
+
+</body>
+</html>

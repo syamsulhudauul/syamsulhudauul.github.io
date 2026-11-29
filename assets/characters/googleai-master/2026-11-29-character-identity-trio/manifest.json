@@ -7,26 +7,26 @@
     "Zaff"
   ],
   "generator": "Gemini API (google-genai 3.6.1), models recorded in PROVENANCE.md",
-  "file_count": 60,
-  "total_bytes": 9968539,
+  "file_count": 72,
+  "total_bytes": 10768975,
   "files": [
     {
       "path": "GUIDE.md",
-      "bytes": 6763,
+      "bytes": 7386,
       "dimensions": null,
-      "sha256": "b494858ccf370727d92aa82443886d9965ca3c0ff200fd6b3290c9f94a5b4f75"
+      "sha256": "6373ae78dccc499f8b715da9162720eb80cea074dbcc079a286a6dc065200e2d"
     },
     {
       "path": "PROVENANCE.md",
-      "bytes": 3837,
+      "bytes": 4142,
       "dimensions": null,
-      "sha256": "28d7a20a7f68c816ad9676a56e2962dd3ba2fa09c4877b6b954104e511a48549"
+      "sha256": "89c7b643dbaebea96e5dd14a5b2124b4c7263e49db0ba2a78148bb734b022368"
     },
     {
       "path": "README.md",
-      "bytes": 3417,
+      "bytes": 4426,
       "dimensions": null,
-      "sha256": "91b04ac4a4b7442b83c4439270573962c2afa34ae64e56a9f536b904a2c25d25"
+      "sha256": "2040a62a03b58707add9516fe07891398258f77f21ad2905dd54e4be49a606d9"
     },
     {
       "path": "frames/uul-wave-1.png",
@@ -99,6 +99,108 @@
         816
       ],
       "sha256": "dff8e3dda1733327f5db09a637089c299122b253903c54d371d30e8c7e011bd7"
+    },
+    {
+      "path": "loops-demo.html",
+      "bytes": 6928,
+      "dimensions": null,
+      "sha256": "e4e28e6dcf9dd873d8f8807c7389670984d7ecffc98819bc6f276137777cfa66"
+    },
+    {
+      "path": "loops/registry.json",
+      "bytes": 2446,
+      "dimensions": null,
+      "sha256": "fe88062ff7ca9977712b406c781d6193d85c2038351fef678416f63138363a20"
+    },
+    {
+      "path": "loops/uul-wave-loop-cream.webp",
+      "bytes": 37384,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "417ffc3db76bbe095ac5129865e105fbfe98aec6402aead722cd81e064a94d69"
+    },
+    {
+      "path": "loops/uul-wave-loop.webp",
+      "bytes": 46524,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "691b21fee4cfbb32f121b1b65995924a06a72c6aa8a8cd3051d778d78d7f9aa0"
+    },
+    {
+      "path": "loops/uul-wave-still.png",
+      "bytes": 117676,
+      "dimensions": [
+        276,
+        320
+      ],
+      "sha256": "e3e68dabe83f05dfa52977386c0738e609c557573c52ac70067b2b5f44dcf64a"
+    },
+    {
+      "path": "loops/wann-blink-friendly.webp",
+      "bytes": 17754,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "9116150896615cefd788e381d73937b07c39351d447756e3bc973044c4f56cea"
+    },
+    {
+      "path": "loops/wann-float-loop-cream.webp",
+      "bytes": 32054,
+      "dimensions": [
+        321,
+        413
+      ],
+      "sha256": "a8d148ae91cee729a2151534ef14dc4c0d15786c47e89b9d9cf15aa7a70454d4"
+    },
+    {
+      "path": "loops/wann-float-loop.webp",
+      "bytes": 60628,
+      "dimensions": [
+        321,
+        413
+      ],
+      "sha256": "a9ad3d690000e4bfda58361ad3f7a8bac70c9302236c3223123efc40ce9ef1ab"
+    },
+    {
+      "path": "loops/wann-float-still.png",
+      "bytes": 161380,
+      "dimensions": [
+        321,
+        413
+      ],
+      "sha256": "0a19f3497087f0818e97559263668bbc0730ab74182d65a233ff3fc23e4d76a9"
+    },
+    {
+      "path": "loops/zaff-think-loop-cream.webp",
+      "bytes": 50014,
+      "dimensions": [
+        292,
+        491
+      ],
+      "sha256": "1223391e918fb311c5ddde82d0c330a9af3c43fc48776b446b8c2437fb5255e7"
+    },
+    {
+      "path": "loops/zaff-think-loop.webp",
+      "bytes": 87834,
+      "dimensions": [
+        292,
+        491
+      ],
+      "sha256": "48edbfd407931b13f92505c3d963ff4f40c377722412340b26b263de2874f796"
+    },
+    {
+      "path": "loops/zaff-think-still.png",
+      "bytes": 177877,
+      "dimensions": [
+        285,
+        480
+      ],
+      "sha256": "fbcd1bee8fbc8208c3b53175bfa3d0d84889c611a4efdd44b5d68a8d47ebf2dd"
     },
     {
       "path": "mark/mark-uul-128-alpha.png",

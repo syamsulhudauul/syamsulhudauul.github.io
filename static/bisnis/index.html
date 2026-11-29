@@ -258,7 +258,7 @@
     }
   </style>
   <link rel="icon" href="/static/art/uul-mark.png" type="image/png">
-  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-trio-hero">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261129-mascots">
 </head>
 <body>
 
@@ -293,8 +293,21 @@
             <a class="btn btn-secondary" href="#layanan" data-i18n="heroWork"></a>
           </div>
         </div>
-        <div class="shop-hero-media">
+        <div class="shop-hero-media mascot-stage" data-live>
+          <div class="mascot-frame">
           <img class="shop-hero-art" src="/static/art/umkm-hero.webp?v=trio" alt="" data-i18n-alt="heroAlt" width="1408" height="768" fetchpriority="high">
+          <div class="mascot-fx" aria-hidden="true">
+            <span class="fx fx-wann-ring"></span>
+            <span class="fx fx-wann-eye l"></span><span class="fx fx-wann-eye r"></span>
+            <span class="fx fx-uul-arcs"></span>
+            <span class="fx fx-zaff-eye l"></span><span class="fx fx-zaff-eye r"></span>
+            <span class="fx fx-zaff-dots"><i></i><i></i><i></i></span>
+          </div>
+          <button type="button" class="mascot-hit" data-mascot="wann" data-i18n-aria="wannBtn" style="left:12.5%;top:24.5%;width:23.4%;height:56.4%"></button>
+          <button type="button" class="mascot-hit" data-mascot="uul" data-i18n-aria="uulBtn" style="left:36%;top:31.3%;width:27%;height:59.4%"></button>
+          <button type="button" class="mascot-hit" data-mascot="zaff" data-i18n-aria="zaffBtn" style="left:63.6%;top:47.2%;width:19.4%;height:44.7%"></button>
+          </div>
+          <p class="mascot-bubble" role="status" hidden></p>
         </div>
       </div>
     </section>
@@ -309,7 +322,7 @@
         <div class="workflow-layout">
           <div class="demo-box">
             <div class="storyboard-guide">
-              <strong>Wann</strong>
+              <strong data-i18n="storyLabel"></strong>
               <p data-i18n="storyboardGuide"></p>
             </div>
             <figure class="storyboard">
@@ -324,16 +337,20 @@
           </div>
           <div class="workflow-features">
             <div class="workflow-illustration robot-art" data-art-reveal>
-              <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/wann-blink-still.webp" data-animation="/static/art/wann-blink-once.webp">
-                <img src="/static/art/wann-blink-still.webp" alt="" data-i18n-alt="wannAlt" width="704" height="384" loading="lazy" decoding="async">
-              </picture>
+              <button type="button" class="mascot-portrait" data-mascot="wann" data-i18n-aria="wannBtn">
+                <picture>
+                  <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/wann-blink-still.webp" data-loop="/static/art/wann-blink-loop.webp">
+                  <img src="/static/art/wann-blink-still.webp" alt="" data-i18n-alt="wannAlt" width="704" height="384" loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <p class="mascot-bubble" role="status" hidden></p>
             </div>
             <h3 data-i18n="features"></h3>
             <ul>
               <li data-i18n="s1r1" data-html></li>
               <li data-i18n="s1r2" data-html></li>
               <li data-i18n="s1r3" data-html></li>
+              <li data-i18n="s1r4" data-html></li>
             </ul>
             <button class="btn demo-disabled" type="button" disabled aria-describedby="wa-demo-status" data-i18n="waDemo"></button>
             <p id="wa-demo-status" class="demo-note" data-i18n="waPending"></p>
@@ -367,11 +384,15 @@
             </div>
           </div>
           <div class="workflow-features">
-            <div class="workflow-illustration" data-art-reveal>
-              <picture>
-                <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/zaff-blink-still.webp?v=trio" data-animation="/static/art/zaff-blink-once.webp?v=trio">
-                <img src="/static/art/zaff-blink-still.webp?v=trio" alt="" data-i18n-alt="zaffAlt" width="704" height="384" loading="lazy" decoding="async">
-              </picture>
+            <div class="workflow-illustration zaff-art" data-art-reveal>
+              <button type="button" class="mascot-portrait" data-mascot="zaff" data-i18n-aria="zaffBtn">
+                <picture>
+                  <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/zaff-blink-still.webp?v=trio" data-loop="/static/art/zaff-blink-loop.webp">
+                  <img src="/static/art/zaff-blink-still.webp?v=trio" alt="" data-i18n-alt="zaffAlt" width="704" height="384" loading="lazy" decoding="async">
+                </picture>
+              </button>
+              <span class="fx fx-portrait-dots mascot-fx-inline" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="mascot-bubble" role="status" hidden></p>
             </div>
             <h3 data-i18n="features"></h3>
             <ul>
@@ -397,10 +418,13 @@
         <a class="btn btn-primary" id="ctaBtn" href="https://wa.me/6281212888355" target="_blank" rel="noopener" data-i18n="ctaBtn"></a>
       </div>
       <div class="workflow-illustration consultation-art" data-art-reveal>
-        <picture>
-          <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/uul-wave-still.webp" data-animation="/static/art/uul-wave-once.webp">
-          <img src="/static/art/uul-wave-still.webp" alt="" data-i18n-alt="uulAlt" width="276" height="320" loading="lazy" decoding="async">
-        </picture>
+        <button type="button" class="mascot-portrait" data-mascot="uul" data-i18n-aria="uulBtn">
+          <picture>
+            <source media="(prefers-reduced-motion: no-preference)" type="image/webp" srcset="/static/art/uul-wave-still.webp" data-loop="/static/art/uul-wave-loop.webp">
+            <img src="/static/art/uul-wave-still.webp" alt="" data-i18n-alt="uulAlt" width="276" height="320" loading="lazy" decoding="async">
+          </picture>
+        </button>
+        <p class="mascot-bubble" role="status" hidden></p>
       </div>
     </section>
 
@@ -420,7 +444,8 @@
     "s1title": "Jawab pertanyaan pelanggan",
     "s2tag": "Alur kerja & pencatatan",
     "s2title": "Rapikan pekerjaan rutin",
-    "s1sol": "Susun jawaban dari informasi toko Anda. Pertanyaan seperti retur dapat diteruskan ke staf yang bertanggung jawab.",
+    "s1sol": "Chatbot disusun untuk toko Anda: nama, gaya bahasa, dan aturan jawabnya ditentukan bersama. Pertanyaan seperti retur dapat diteruskan ke staf yang bertanggung jawab.",
+    "s1r4": "<strong>Nama dan gaya bicara bot</strong> mengikuti toko Anda. Wann hanyalah maskot contoh.",
     "s1r1": "<strong>Respons pelanggan</strong> dengan informasi dari sumber yang ditentukan.",
     "s1r2": "<strong>Alur eskalasi</strong> untuk pertanyaan yang perlu ditangani manusia.",
     "s1r3": "<strong>Integrasi bertahap</strong> dengan kanal dan sistem yang digunakan.",
@@ -443,16 +468,23 @@
     "tryFlow": "Pilih alur untuk melihat jejak proses",
     "features": "Fitur yang bisa dibahas",
     "heroAlt": "Uul melambai di depan warung bersama Wann, robot putih berantena, dan Zaff, seal kuning.",
-    "wannAlt": "Wann, robot putih dengan antena di kedua sisi kepala dan visor gelap.",
+    "wannAlt": "Wann, maskot robot putih dengan antena di kedua sisi kepala dan visor gelap, tampil sebagai contoh bot.",
+    "wannBtn": "Wann, maskot robot. Tekan untuk mendengar sapaannya.",
+    "uulBtn": "Uul, pemilik studio. Tekan untuk mendengar sapaannya.",
+    "zaffBtn": "Zaff, maskot seal kuning. Tekan untuk mendengar sapaannya.",
+    "reactWann": "Saya Wann, maskot contoh. Bot toko Anda bisa punya nama, gaya bicara, dan aturan jawab sendiri.",
+    "reactUul": "Halo, saya Uul. Ceritakan satu pekerjaan rutin di toko Anda, kita mulai dari situ.",
+    "reactZaff": "Saya Zaff. Hmm, langkah mana yang paling pas dirapikan lebih dulu?",
     "zaffAlt": "Zaff, seal kuning dengan liontin roda gigi hijau mint.",
     "uulAlt": "Uul, tokoh ber-hoodie biru tua yang melambaikan tangan.",
-    "storyboardGuide": "Perhatikan kapan Wann mengecek katalog dan kapan staf mengambil alih.",
+    "storyLabel": "Contoh cerita demo",
+    "storyboardGuide": "Di cerita ini bot contoh diberi nama Wann. Bot toko Anda bisa memakai nama dan gaya bicara sendiri. Perhatikan kapan bot mengecek katalog dan kapan staf mengambil alih.",
     "mainNav": "Navigasi utama",
     "videoLabel": "Rancangan video demo · ilustrasi",
     "videoPending": "Video demo sedang disiapkan",
     "filmTitle": "Dari pertanyaan stok ke bantuan staf",
     "frame1": "Pelanggan menanyakan stok kopi botol.",
-    "frame2": "Wann membaca stok dari katalog contoh.",
+    "frame2": "Bot contoh (Wann) membaca stok dari katalog contoh.",
     "frame3": "Permintaan retur diteruskan untuk ditinjau staf.",
     "waDemo": "Coba di WhatsApp Business",
     "waPending": "Akun WhatsApp Business khusus demo belum tersedia.",
@@ -503,7 +535,8 @@
     "s1title": "Answer customer questions",
     "s2tag": "Workflow & record keeping",
     "s2title": "Keep routine work organised",
-    "s1sol": "Build replies around your shop’s information. Questions such as return requests can go to the staff member who handles them.",
+    "s1sol": "Your chatbot is built for your shop: its name, tone of voice, and answering rules are agreed together. Questions such as return requests can go to the staff member who handles them.",
+    "s1r4": "<strong>The bot’s name and voice</strong> follow your shop. Wann is only a sample mascot.",
     "s1r1": "<strong>Customer responses</strong> grounded in agreed sources.",
     "s1r2": "<strong>Escalation paths</strong> for questions that need a person.",
     "s1r3": "<strong>Phased integration</strong> with your channels and systems.",
@@ -526,16 +559,23 @@
     "tryFlow": "Choose a workflow to see its activity",
     "features": "Features we can discuss",
     "heroAlt": "Uul waves in front of a shop stall with Wann, a white robot with antennae, and Zaff, a yellow seal.",
-    "wannAlt": "Wann, a white robot with antennae on both sides of its head and a dark visor.",
+    "wannAlt": "Wann, a white robot mascot with antennae on both sides of its head and a dark visor, shown as a sample bot.",
+    "wannBtn": "Wann, the robot mascot. Press to hear its greeting.",
+    "uulBtn": "Uul, the studio owner. Press to hear the greeting.",
+    "zaffBtn": "Zaff, the yellow seal mascot. Press to hear its greeting.",
+    "reactWann": "I am Wann, a sample mascot. Your shop’s bot can have its own name, voice, and answering rules.",
+    "reactUul": "Hi, I am Uul. Tell me one routine job in your shop and we will start there.",
+    "reactZaff": "I am Zaff. Hmm, which step is best to tidy up first?",
     "zaffAlt": "Zaff, a yellow seal wearing a mint-green gear pendant.",
     "uulAlt": "Uul, a character in a navy hoodie waving.",
-    "storyboardGuide": "Watch for when Wann checks the catalogue and when a staff member takes over.",
+    "storyLabel": "Demo story example",
+    "storyboardGuide": "In this story the sample bot is named Wann. Your shop’s bot can have its own name and voice. Watch for when the bot checks the catalogue and when a staff member takes over.",
     "mainNav": "Main navigation",
     "videoLabel": "Demo video storyboard · illustration",
     "videoPending": "Demo video pending",
     "filmTitle": "From stock questions to staff handoff",
     "frame1": "A customer asks about bottled coffee stock.",
-    "frame2": "Wann checks stock in the sample catalogue.",
+    "frame2": "The sample bot (Wann) checks stock in the sample catalogue.",
     "frame3": "A return request goes to a staff member for review.",
     "waDemo": "Try on WhatsApp Business",
     "waPending": "A dedicated WhatsApp Business demo account is pending.",
@@ -601,18 +641,53 @@
       renderFeed();
     }));
 
-    if ('IntersectionObserver' in window) {
-      const artworkObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.intersectionRatio < 0.25) return;
-          const source = entry.target.querySelector('[data-animation]');
-          if (source) source.srcset = source.dataset.animation;
-          entry.target.classList.add('art-entered');
-          artworkObserver.unobserve(entry.target);
-        });
-      }, { threshold: 0.25 });
-      document.querySelectorAll('[data-art-reveal]').forEach(frame => artworkObserver.observe(frame));
+    // Loops run only while a frame is on screen and the tab is visible.
+    const liveFrames = new Set();
+    const frames = [...document.querySelectorAll('[data-art-reveal], [data-live]')];
+    function setLive(frame, on) {
+      frame.classList.toggle('is-live', on);
+      const source = frame.querySelector('[data-loop]');
+      if (source) source.srcset = on ? source.dataset.loop : source.dataset.still;
     }
+    frames.forEach(frame => {
+      const source = frame.querySelector('[data-loop]');
+      if (source) source.dataset.still = source.getAttribute('srcset');
+    });
+    function syncLive() {
+      frames.forEach(frame => setLive(frame, !document.hidden && liveFrames.has(frame)));
+    }
+    if ('IntersectionObserver' in window) {
+      const liveObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.35) {
+            liveFrames.add(entry.target);
+            entry.target.classList.add('art-entered');
+          } else if (!entry.isIntersecting || entry.intersectionRatio < 0.1) {
+            liveFrames.delete(entry.target);
+          }
+        });
+        syncLive();
+      }, { threshold: [0, 0.1, 0.35] });
+      frames.forEach(frame => liveObserver.observe(frame));
+      document.addEventListener('visibilitychange', syncLive);
+    }
+
+    // Each character answers a click differently: text plus a distinct effect.
+    const reactTimers = new WeakMap();
+    function respond(who, host) {
+      const bubble = host.querySelector('.mascot-bubble');
+      bubble.textContent = window.I18N[lang]['react' + who[0].toUpperCase() + who.slice(1)];
+      bubble.dataset.who = who;
+      bubble.hidden = false;
+      host.classList.remove('react-wann', 'react-uul', 'react-zaff');
+      void host.offsetWidth;
+      host.classList.add('react-' + who);
+      clearTimeout(reactTimers.get(host));
+      reactTimers.set(host, setTimeout(() => { host.classList.remove('react-' + who); bubble.hidden = true; }, 7000));
+    }
+    document.querySelectorAll('[data-mascot]').forEach(button => {
+      button.addEventListener('click', () => respond(button.dataset.mascot, button.closest('.workflow-illustration, .mascot-stage')));
+    });
 
     function apply() {
       const t = window.I18N[lang];
@@ -622,6 +697,7 @@
         if (el.hasAttribute('data-html')) el.innerHTML = v;
         else el.textContent = v;
       });
+      document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if (v != null) el.setAttribute('aria-label', v); });
       document.querySelectorAll('[data-i18n-alt]').forEach(el => {
         const v = t[el.dataset.i18nAlt];
         if (v != null) el.alt = v;
