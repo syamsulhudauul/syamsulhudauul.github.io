@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aset identitas + frame maskot — pratinjau</title>
+<style>
+  :root {
+    --bg: #fffdf9; --ink: #0f172a; --muted: #475569;
+    --green: #22c55e; --navy: #1e3a5f; --yellow: #fef08a;
+    --orange: #ffedd5; --blue: #e0f2fe; --line: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: clamp(20px, 4vw, 56px);
+  }
+  h1 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin: 0 0 .2em; letter-spacing: -.02em; }
+  h2 { font-size: 1.05rem; margin: 2.6em 0 .8em; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  p.lead { color: var(--muted); margin: 0 0 2em; max-width: 62ch; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+  /* --- nav variants --- */
+  .nav {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #fff; border: 2px solid var(--line); border-radius: 14px;
+    padding: 8px 14px 8px 8px; box-shadow: 4px 4px 0 var(--line);
+    font-weight: 800; letter-spacing: -.01em;
+  }
+  .nav img { width: 34px; height: 34px; display: block; }
+  .nav small { display: block; font-weight: 600; color: var(--muted); font-size: .72rem; letter-spacing: 0; }
+  .nav.compact { padding: 6px; }
+
+  /* --- frames --- */
+  .card {
+    background: #fff; border: 2px solid var(--line); border-radius: 18px;
+    padding: 16px; box-shadow: 4px 4px 0 var(--line);
+  }
+  .card h3 { margin: 0 0 12px; font-size: .95rem; }
+  .stage { display: grid; place-items: center; background: var(--bg); border-radius: 12px; padding: 10px; }
+  .stage.dark { background: #17382b; }
+  .stage.checker {
+    background-image:
+      linear-gradient(45deg, #eee 25%, transparent 25%),
+      linear-gradient(-45deg, #eee 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #eee 75%),
+      linear-gradient(-45deg, transparent 75%, #eee 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+  .stage img { max-width: 100%; display: block; height: auto; }
+  .strip { display: flex; gap: 4px; overflow-x: auto; padding: 4px; }
+  .strip img { height: 150px; width: auto; }
+  .note { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+  code { background: #f1f5f9; padding: .1em .35em; border-radius: 5px; font-size: .9em; }
+  .swatches { display: flex; gap: 6px; flex-wrap: wrap; }
+  .sw { width: 46px; height: 46px; border-radius: 10px; border: 2px solid var(--line); }
+</style>
+</head>
+<body>
+
+<h1>Identitas + frame maskot</h1>
+<p class="lead">Pratinjau lokal untuk integrasi. Bukan bagian situs, tidak di-deploy.
+Semua gambar dibuat dengan Gemini dari aset UMKM sebelumnya; tidak ada teks di dalam gambar.</p>
+
+<h2>1. Tiga varian nav</h2>
+<div class="row">
+  <div class="nav compact" aria-label="Varian ikon saja">
+    <img src="identity/mark-uul-64-alpha.png" alt="Ikon Uul">
+  </div>
+
+  <div class="nav">
+    <img src="identity/mark-uul-64-alpha.png" alt="">
+    <span>Syamsul Huda<small>AI &amp; otomasi untuk UMKM</small></span>
+  </div>
+
+  <div class="nav">
+    <img src="identity/mark-uul-64-alpha.png" alt="">
+    <span>Syamsul Huda <span style="font-weight:600;color:var(--muted)">(Uul)</span></span>
+  </div>
+</div>
+<p class="note">Rekomendasi: ikon + teks HTML (bukan teks di dalam gambar) supaya tetap tajam, bisa dibaca
+screen reader, dan ikut ter-index. Ikon 34&nbsp;px di layar; pakai <code>mark-uul-64-alpha.png</code>
+atau <code>128-alpha</code> untuk layar retina.</p>
+
+<h2>2. Loop maskot</h2>
+<div class="row">
+  <div class="card">
+    <h3>Uul — lambaian (4 frame, 260 ms)</h3>
+    <div class="stage checker"><img src="frames/uul-wave-loop.webp" alt="Uul melambai" width="220"></div>
+  </div>
+  <div class="card">
+    <h3>Robot — hover (4 frame, 220 ms)</h3>
+    <div class="stage checker"><img src="frames/robot-hover-loop.webp" alt="Robot melayang" width="190"></div>
+  </div>
+  <div class="card">
+    <h3>Warung — suasana (4 frame, 300 ms)</h3>
+    <div class="stage"><img src="frames/warung-loop.webp" alt="Warung Uul" width="360"></div>
+  </div>
+</div>
+<p class="note">Versi <code>*-loop.webp</code> punya transparansi; versi <code>*-loop-cream.webp</code>
+berlatar krem <code>#FFFDF9</code> persis seperti halaman, untuk jaga-jaga bila animasi WebP
+tidak didukung (Safari lama).</p>
+
+<h2>3. Frame terpisah (untuk animasi scroll/JS)</h2>
+<div class="card">
+  <div class="stage checker"><div class="strip">
+    <img src="frames/uul-wave-1.png" alt="frame 1">
+    <img src="frames/uul-wave-2.png" alt="frame 2">
+    <img src="frames/uul-wave-3.png" alt="frame 3">
+    <img src="frames/uul-wave-4.png" alt="frame 4">
+  </div></div>
+</div>
+<div class="card" style="margin-top:16px">
+  <div class="stage checker"><div class="strip">
+    <img src="frames/robot-hover-1.png" alt="frame 1">
+    <img src="frames/robot-hover-2.png" alt="frame 2">
+    <img src="frames/robot-hover-3.png" alt="frame 3">
+    <img src="frames/robot-hover-4.png" alt="frame 4">
+  </div></div>
+</div>
+
+<h2>4. Palet yang dipakai</h2>
+<div class="swatches">
+  <div class="sw" style="background:#fffdf9" title="#FFFDF9"></div>
+  <div class="sw" style="background:#1e3a5f" title="#1E3A5F"></div>
+  <div class="sw" style="background:#22c55e" title="#22C55E"></div>
+  <div class="sw" style="background:#f5d38b" title="#F5D38B"></div>
+  <div class="sw" style="background:#17382b" title="#17382B"></div>
+  <div class="sw" style="background:#ffedd5" title="#FFEDD5"></div>
+</div>
+
+</body>
+</html>

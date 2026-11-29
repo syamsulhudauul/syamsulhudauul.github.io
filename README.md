@@ -12,9 +12,12 @@ content/site.yaml      all site copy: name, tagline, services, contact, stack
 content/work/*.md      one case study per file (YAML frontmatter + markdown)
 templates/*.html       html/template layouts
 static/style.css       the entire stylesheet
+assets/characters/     character masters, guides, and local WebGL archive
 cmd/build/main.go      the generator (~330 lines, 2 deps)
 dist/                  build output — gitignored, produced by CI
 ```
+
+See the [character archive index](assets/characters/README.md) for asset provenance and source files.
 
 ## Commands
 
