@@ -1,3 +1,5 @@
+> **Dipensiunkan.** Owner memilih robot A. Lihat [SUPERSEDED.md](SUPERSEDED.md) dan paket `2026-11-29-character-identity-a`. Catatan di bawah adalah riwayat tinjauan B.
+
 # Catatan tinjauan repo
 
 Paket ini disalin apa adanya dari keluaran GOOGLEAI_MASTER (`dist-package`, 29 November 2026). Semua berkas cocok dengan `manifest.json`. Pindai teks tidak menemukan credential. `source/gen-assets` hanya menyebut nama variabel lingkungan `GEMINI_API_KEY`, tanpa nilai.

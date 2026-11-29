@@ -4,8 +4,9 @@ Folder ini menyimpan master, panduan, dan sumber yang dapat ditinjau dari checko
 
 | Paket | Isi |
 | --- | --- |
-| [GOOGLEAI_MASTER · 29 November 2026](googleai-master/2026-11-29/README.md) | Uul, Chat-Bot, Workflow-Gear, warung, mark, frame, dan catatan asal-usul |
-| [Identitas Uul, Chat-Bot, dan Alure (final)](googleai-master/2026-11-29-character-identity/README.md) | Sheet empat tampak, ekspresi, loop kedip, referensi robot A dan B, frame, mark, panduan, source, manifest, dan provenance. Menggantikan paket kandidat lama. [Catatan tinjauan](googleai-master/2026-11-29-character-identity/REVIEW.md) |
+| [GOOGLEAI_MASTER · 29 November 2026](googleai-master/2026-11-29/README.md) | Uul, Chat-Bot, Workflow-Gear, warung, mark, frame, dan catatan asal-usul. Frame robot hover di sini berasal dari kandidat lama, jangan dipakai sebagai canon |
+| [Identitas karakter, robot B (dipensiunkan)](googleai-master/2026-11-29-character-identity/SUPERSEDED.md) | Kandidat Chat-Bot telinga kucing. Hanya arsip keputusan, bukan canon |
+| [**Identitas karakter, robot A (canon)**](googleai-master/2026-11-29-character-identity-a/README.md) | Pilihan owner. Sheet empat tampak, ekspresi, loop kedip, hero warung A, frame hover, referensi A dan B, panduan, source, manifest, provenance. [Catatan tinjauan](googleai-master/2026-11-29-character-identity-a/REVIEW.md) |
 | [WebGL lama](legacy-webgl/index.html) | Adegan asli, kontrol, CSS, dialog ID/EN, dan gambar fallback dari versi UMKM sebelum panel arsip dihapus |
 
 ## Adegan WebGL lama

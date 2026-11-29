@@ -1,0 +1,329 @@
+#!/usr/bin/env python3
+"""make-frames — turn a 2x2 sprite sheet into transparent, loop-ready frames.
+
+  make-frames frames/robot-sheet.png --name robot-hover --trim shared
+
+Steps: slice 2x2 -> key out the flat cream backdrop (flood fill from the
+border, so white subject parts survive) -> trim the same margins from every
+frame so the motion is preserved -> write PNG + WebP frames and an animated
+WebP loop.
+
+Frames stay registered: trimming uses the union bounding box, never per-frame
+centering, so a hover or a wave keeps its real displacement.
+"""
+import argparse
+import pathlib
+import sys
+
+from PIL import Image, ImageFilter
+
+BG_TOLERANCE = 14      # how far from the border colour the fill may travel
+FEATHER = 1            # px of soften at the cut edge
+
+
+def key_out(img: Image.Image) -> Image.Image:
+    """Remove the cream backdrop touching the border; leave the subject intact.
+
+    The studio backdrop is a soft vertical gradient, so a fixed-colour key eats
+    halos. Instead: model the backdrop per row from the two edge columns, keep
+    only pixels close to that model, then drop the connected region that touches
+    the border. Interior whites (the robot's body) are never touched because they
+    are not connected to the edge through backdrop-like pixels.
+    """
+    import numpy as np
+    from scipy import ndimage
+
+    img = img.convert("RGB")
+    a = np.asarray(img).astype(np.float32)
+    h, w, _ = a.shape
+
+    # The studio backdrop is a soft radial gradient, so a fixed-colour key or a
+    # per-row ramp leaves a halo. Instead: take the colour of the nearest border
+    # pixel as the expected backdrop for each pixel (the gradient is smooth, so
+    # this is a good estimate everywhere), then keep only pixels close to it and
+    # drop the connected region touching the edge.
+    band = max(3, int(min(h, w) * 0.05))
+    ring = np.zeros((h, w), bool)
+    ring[:band, :] = ring[-band:, :] = ring[:, :band] = ring[:, -band:] = True
+    idx = ndimage.distance_transform_edt(~ring, return_distances=False,
+                                         return_indices=True)
+    model = a[idx[0], idx[1]]
+    dist = np.sqrt(((a - model) ** 2).sum(axis=2))
+
+    cand = dist < 20.0
+    pad = 4                       # closing erodes at the frame edge; pad first
+    cand = np.pad(cand, pad, constant_values=True)
+    cand = ndimage.binary_closing(cand, np.ones((5, 5)))[pad:-pad, pad:-pad]
+
+    labels, _ = ndimage.label(cand)
+    border_labels = set(labels[0, :]) | set(labels[-1, :]) | \
+        set(labels[:, 0]) | set(labels[:, -1])
+    border_labels.discard(0)
+    bg = np.isin(labels, list(border_labels))
+    # NB: no binary_fill_holes here — it would swallow the subject, which is a
+    # hole inside the backdrop region.
+    if bg.mean() > 0.92:                                           # key failed
+        print("  warning: backdrop key covered >92% of the frame", file=sys.stderr)
+
+    alpha = np.where(bg, 0, 255).astype(np.uint8)
+    alpha = ndimage.gaussian_filter(alpha.astype(np.float32), FEATHER)
+    out = img.convert("RGBA")
+    out.putalpha(Image.fromarray(alpha.astype(np.uint8)))
+    return out
+
+
+def key_chroma(img: Image.Image) -> Image.Image:
+    """Key a flat saturated backdrop (magenta/green screen) with despill.
+
+    Distance to the sampled backdrop colour gives a soft matte; a despill pass
+    pulls the fringe back toward neutral so magenta does not halo the edges.
+    """
+    import numpy as np
+
+    rgb = img.convert("RGB")
+    a = np.asarray(rgb).astype(np.float32)
+    h, w, _ = a.shape
+    b = max(2, int(min(h, w) * 0.03))
+    ring = np.concatenate([a[:b].reshape(-1, 3), a[-b:].reshape(-1, 3),
+                           a[:, :b].reshape(-1, 3), a[:, -b:].reshape(-1, 3)])
+    bgc = np.median(ring, axis=0)
+
+    dist = np.sqrt(((a - bgc) ** 2).sum(axis=2))
+
+    # Hard matte first, then shave a pixel so no backdrop survives in the
+    # fringe, then soften: a wide colour ramp alone leaves a coloured halo.
+    from scipy import ndimage
+    hard = dist > 62.0
+    hard = ndimage.binary_erosion(hard, np.ones((3, 3)))
+    hard = ndimage.binary_opening(hard, np.ones((3, 3)))
+    alpha = ndimage.gaussian_filter(hard.astype(np.float32), 1.0)
+    alpha = np.clip((alpha - 0.15) / 0.7, 0, 1)
+
+    # Despill: the backdrop bounces onto the subject; pull the excess red/blue
+    # back toward the green channel wherever the pixel reads magenta.
+    g = a[..., 1]
+    limit = np.minimum(g * 1.06 + 10, 255)
+    spill = (a[..., 0] > limit + 6) & (a[..., 2] > limit + 6)
+    a[..., 0] = np.where(spill, limit, a[..., 0])
+    a[..., 2] = np.where(spill, limit, a[..., 2])
+
+    out = Image.fromarray(np.dstack([a, alpha * 255]).astype(np.uint8), "RGBA")
+    return out
+
+
+FORCE_CUT = 0.0
+
+
+def key_magenta(img: Image.Image) -> Image.Image:
+    """Matte a magenta backdrop by magenta-ness, not by lightness.
+
+    m = min(R,B) - G is ~0 for cream/white/mint/navy subject pixels and very
+    large for magenta or magenta-glow pixels, so the decision holds even where
+    the backdrop has a soft bounce glow around the subject.
+    """
+    import numpy as np
+
+    rgb = img.convert("RGB")
+    a = np.asarray(rgb).astype(np.float32)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    m = np.minimum(r, b) - g
+
+    alpha = np.clip((70.0 - m) / 50.0, 0, 1)
+
+    edge = alpha < 0.995
+    limit = np.minimum(g * 1.12 + 6, 255)
+    spill = edge & (r > g + 40) & (b > g + 40)
+    a[..., 0] = np.where(spill, limit, a[..., 0])
+    a[..., 2] = np.where(spill, limit, a[..., 2])
+
+    return Image.fromarray(np.dstack([a, alpha * 255]).astype(np.uint8), "RGBA")
+
+
+def key_auto(img: Image.Image) -> Image.Image:
+    """Pick the right matte: flat saturated backdrop -> chroma, else studio."""
+    import numpy as np
+
+    a = np.asarray(img.convert("RGB")).astype(np.float32)
+    corners = np.array([a[0, 0], a[0, -1], a[-1, 0], a[-1, -1]])
+    spread = corners.std(axis=0).max()
+    mx, mn = corners.max(axis=1), corners.min(axis=1)
+    sat = ((mx - mn) / np.maximum(mx, 1)).mean()
+    if spread < 6 and sat > 0.35:              # uniform and vivid -> key it
+        return key_chroma(img)
+    return key_out(img)
+
+
+def neutralize(img: Image.Image) -> "Image.Image":
+    """Remove a coloured bounce cast by balancing the brightest subject pixels to neutral.
+
+    A magenta backdrop bounces onto a white body; keying removes the backdrop but
+    leaves the tint. Measured on the subject's own highlights, so it corrects the
+    cast without guessing at a global white balance.
+    """
+    import numpy as np
+
+    a = np.asarray(img.convert("RGBA")).astype(np.float32)
+    rgb, alpha = a[..., :3], a[..., 3]
+    m = alpha > 200
+    if not m.any():
+        return img
+    lum = (0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2])
+    # midtones, not speculars: speculars are already neutral on these renders,
+    # so balancing them corrects nothing and hides the cast in the body
+    lo, hi_t = np.percentile(lum[m], 15), np.percentile(lum[m], 78)
+    band = m & (lum >= lo) & (lum <= hi_t)
+    if band.sum() < 50:
+        return img
+    med = np.median(rgb[band], axis=0)
+    target = float(med.mean())
+    gain = np.clip(target / np.maximum(med, 1e-3), 0.70, 1.30)
+    rgb = np.clip(rgb * gain, 0, 255)
+    out = np.dstack([rgb, alpha]).astype(np.uint8)
+    print(f"  neutralized cast, gain {np.round(gain, 3).tolist()}", file=sys.stderr)
+    return Image.fromarray(out, "RGBA")
+
+
+def despill_magenta(img: Image.Image) -> "Image.Image":
+    """Pull magenta bounce out of every opaque pixel, including the dark visor.
+
+    Magenta light lifts red and blue equally; wherever both exceed green by a
+    margin, that excess is the backdrop bleeding in, so subtract it. Mint parts
+    are green-dominant and untouched.
+    """
+    import numpy as np
+
+    a = np.asarray(img.convert("RGBA")).astype(np.float32)
+    rgb, alpha = a[..., :3], a[..., 3]
+    r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+    excess = np.minimum(r - g, b - g) - 6.0
+    spill = (alpha > 40) & (excess > 0)
+    rgb[..., 0] = np.where(spill, r - excess, r)
+    rgb[..., 2] = np.where(spill, b - excess, b)
+    out = np.dstack([rgb, alpha]).astype(np.uint8)
+    print(f"  despilled {int(spill.sum())} px", file=sys.stderr)
+    return Image.fromarray(out, "RGBA")
+
+
+def recolor_eyes(img: Image.Image, hex_color: str) -> "Image.Image":
+    """Recolour eye bars inside a dark visor to a spec colour, keeping shading.
+
+    Image models drift the eye hue when the backdrop is a strong chroma key; the
+    bars keep their shape and shading, only the pigment is reset to spec.
+    """
+    import numpy as np
+    from scipy import ndimage
+
+    a = np.asarray(img.convert("RGBA")).astype(np.float32)
+    rgb, alpha = a[..., :3], a[..., 3]
+    lum = 0.299 * rgb[..., 0] + 0.587 * rgb[..., 1] + 0.114 * rgb[..., 2]
+    dark = (lum < 80) & (alpha > 200)
+    if not dark.any():
+        return img
+    lab, n = ndimage.label(dark)
+    sizes = ndimage.sum(dark, lab, range(1, n + 1))
+    visor = lab == (int(np.argmax(sizes)) + 1)
+    ys, xs = np.where(visor)
+    bb = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+
+    inner = np.zeros_like(dark)
+    inner[bb[1]:bb[3], bb[0]:bb[2]] = True
+    eyes = (lum > 120) & (alpha > 200) & inner
+    eyes = ndimage.binary_opening(eyes, np.ones((3, 3)))
+    if eyes.sum() < 30:
+        return img
+
+    tgt = np.array([int(hex_color[i:i + 2], 16) for i in (1, 3, 5)], np.float32)
+    tgt_lum = float(0.299 * tgt[0] + 0.587 * tgt[1] + 0.114 * tgt[2])
+    scale = np.clip(lum[eyes] / max(tgt_lum, 1e-3), 0.6, 1.4)
+    rgb[eyes] = np.clip(tgt[None, :] * scale[:, None], 0, 255)
+    out = np.dstack([rgb, alpha]).astype(np.uint8)
+    print(f"  recoloured {int(eyes.sum())} eye px to {hex_color}", file=sys.stderr)
+    return Image.fromarray(out, "RGBA")
+
+
+def union_bbox(imgs):
+    boxes = [im.getbbox() for im in imgs]
+    boxes = [b for b in boxes if b]
+    if not boxes:
+        return None
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sheet")
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--grid", default="2x2", help="cols x rows in the sheet")
+    ap.add_argument("--outdir", default=None)
+    ap.add_argument("--trim", choices=["shared", "none"], default="shared")
+    ap.add_argument("--key", choices=["auto", "chroma", "magenta", "studio", "none"], default="auto")
+    ap.add_argument("--pick", default="", help="comma list of 1-based panel indices to keep")
+    ap.add_argument("--cut", type=float, default=0.0, help="force the backdrop cut threshold")
+    ap.add_argument("--neutral", action="store_true", help="balance a bounce cast on the subject")
+    ap.add_argument("--eyes", default="", help="recolour visor eye bars, e.g. #A2D5B3")
+    ap.add_argument("--pad", type=int, default=6)
+    ap.add_argument("--duration", type=int, default=250, help="ms per frame")
+    args = ap.parse_args(argv)
+    global FORCE_CUT
+    FORCE_CUT = args.cut
+
+    sheet_path = pathlib.Path(args.sheet)
+    outdir = pathlib.Path(args.outdir) if args.outdir else sheet_path.parent
+    outdir.mkdir(parents=True, exist_ok=True)
+
+    cols, rows = (int(v) for v in args.grid.lower().split("x"))
+    sheet = Image.open(sheet_path).convert("RGBA")
+    fw, fh = sheet.width // cols, sheet.height // rows
+
+    tiles = []
+    for r in range(rows):
+        for c in range(cols):
+            tiles.append(sheet.crop((c * fw, r * fh, (c + 1) * fw, (r + 1) * fh)))
+    if args.pick:
+        keep = [int(v) - 1 for v in args.pick.split(",") if v.strip()]
+        tiles = [tiles[i] for i in keep]
+
+    keyer = {"auto": key_auto, "chroma": key_chroma, "magenta": key_magenta,
+             "studio": key_out, "none": lambda im: im.convert("RGBA")}[args.key]
+    frames = [keyer(t) for t in tiles]
+    if args.neutral:
+        frames = [despill_magenta(neutralize(f)) for f in frames]
+    if args.eyes:
+        frames = [recolor_eyes(f, args.eyes) for f in frames]
+
+    if args.trim == "shared":
+        box = union_bbox(frames)
+        if box:
+            x0, y0, x1, y1 = box
+            p = args.pad
+            x0, y0 = max(0, x0 - p), max(0, y0 - p)
+            x1, y1 = min(fw, x1 + p), min(fh, y1 + p)
+            frames = [f.crop((x0, y0, x1, y1)) for f in frames]
+
+    size = frames[0].size
+    names = []
+    for i, fr in enumerate(frames, 1):
+        png = outdir / f"{args.name}-{i}.png"
+        fr.save(png, optimize=True)
+        fr.save(outdir / f"{args.name}-{i}.webp", quality=86, method=6)
+        names.append(png.name)
+
+    cream = outdir / f"{args.name}-loop-cream.webp"
+    flat = [(Image.alpha_composite(Image.new("RGBA", size, "#FFFDF9"), f)).convert("RGB")
+            for f in frames]
+    flat[0].save(cream, save_all=True, append_images=flat[1:],
+                 duration=args.duration, loop=0, quality=86, method=6)
+
+    loop = outdir / f"{args.name}-loop.webp"
+    frames[0].save(loop, save_all=True, append_images=frames[1:],
+                   duration=args.duration, loop=0, quality=86, method=6)
+
+    print(f"{args.name}: {len(frames)} frames, {size[0]}x{size[1]} -> {outdir}")
+    print("  " + ", ".join(names))
+    print(f"  loop: {loop.name} + {cream.name}  {args.duration} ms/frame, infinite")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
