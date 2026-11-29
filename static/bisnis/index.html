@@ -388,9 +388,9 @@
               <button type="button" class="mascot-portrait" data-mascot="zaff" data-i18n-aria="zaffBtn">
                 <span class="sprite">
                   <img src="/static/art/seq/zaff-0.webp" alt="" data-i18n-alt="zaffAlt" width="704" height="384" loading="lazy" decoding="async">
+                  <span class="zdots" aria-hidden="true"><i></i><i></i><i></i></span>
                 </span>
               </button>
-              <span class="fx fx-portrait-dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <p class="mascot-bubble" role="status" hidden></p>
             </div>
             <h3 data-i18n="features"></h3>
@@ -647,23 +647,24 @@
     const SEQ = {
       uul: {
         cycle: 6800, phase: 900, hideBase: true,
-        poses: { closed: '/static/art/seq/uul-closed.webp', waveMid: '/static/art/seq/uul-wave-mid.webp', waveUp: '/static/art/seq/uul-wave-up.webp' },
+        poses: { grin: '/static/art/seq/uul-grin.webp', blink: '/static/art/seq/uul-closed.webp', waveMid: '/static/art/seq/uul-wave-mid.webp', waveUp: '/static/art/seq/uul-wave-up.webp' },
         steps: [
-          [900, 'closed', 80, 'tilt'], [1640, null, 80, '-tilt'], [2120, null, 0, 'nod'],
-          [2940, 'waveMid', 80], [3090, 'waveUp', 80], [3240, 'waveMid', 80], [3390, 'waveUp', 80], [3540, 'waveMid', 80], [3690, 'waveUp', 80], [3840, 'waveMid', 80],
-          [4080, null, 80], [5600, 'closed', 60], [5710, null, 60]
+          [900, 'grin', 0, 'tilt'], [1640, null, 0, '-tilt'], [2120, null, 0, 'nod'],
+          [2940, 'waveMid', 0], [3090, 'waveUp', 0], [3240, 'waveMid', 0], [3390, 'waveUp', 0], [3540, 'waveMid', 0], [3690, 'waveUp', 0], [3840, 'waveMid', 0],
+          [4080, null, 0], [5600, 'blink', 0], [5710, null, 0]
         ]
       },
       zaff: {
         cycle: 7500, phase: 2400,
         poses: { greet: '/static/art/seq/zaff-greet.webp', chin: '/static/art/seq/zaff-chin.webp', chinClosed: '/static/art/seq/zaff-chin-closed.webp', closed: '/static/art/seq/zaff-closed.webp' },
         steps: [
-          [0, 'greet', 240], [1120, null, 300], [1520, null, 0, 'dots'], [3920, 'chin', 300, 'tilt'], [4240, 'chinClosed', 80],
+          [0, 'greet', 240], [1120, null, 300], [3920, 'chin', 300, 'tilt dots'], [4240, 'chinClosed', 80],
           [5580, 'chin', 80], [5700, null, 300, '-tilt -dots'], [6800, 'closed', 100], [6910, null, 120]
         ]
       }
     };
     const seqState = new WeakMap();
+    const seqClock = new WeakMap(); // cycle time (ms) per host; negative while waiting for the phase offset
     function seqStart(host) {
       if (seqState.has(host) || !motionOK.matches) return;
       const cfg = SEQ[host.dataset.seq], sprite = host.querySelector('.sprite');
@@ -671,12 +672,12 @@
       Object.entries(cfg.poses).forEach(([name, url]) => {
         const img = new Image();
         img.className = 'layer'; img.alt = ''; img.decoding = 'async'; img.src = url;
-        sprite.insertBefore(img, sprite.querySelector('.fx'));
+        sprite.insertBefore(img, sprite.querySelector('.zdots'));
         layers[name] = img;
       });
-      const state = { timers: [], layers };
-      seqState.set(host, state);
       const baseImg = sprite.querySelector('img:not(.layer)');
+      const state = { timers: [], layers, c0: seqClock.has(host) ? seqClock.get(host) : -cfg.phase, t0: performance.now() };
+      seqState.set(host, state);
       const show = (name, fade) => {
         Object.entries(layers).forEach(([n, img]) => {
           img.style.transitionDuration = fade + 'ms';
@@ -684,18 +685,37 @@
         });
         if (cfg.hideBase) { baseImg.style.transitionDuration = fade + 'ms'; baseImg.style.opacity = name ? '0' : '1'; }
       };
-      const flag = (spec) => spec.split(' ').forEach(f => {
+      const flag = (spec, skip) => spec.split(' ').forEach(f => {
+        if (f === 'dots') host.style.setProperty('--dots-skip', (skip || 0) + 'ms');
         if (f[0] === '-') host.classList.remove('seq-' + f.slice(1)); else host.classList.add('seq-' + f);
       });
-      const run = () => {
+      const reset = () => { show(null, 0); flag('-tilt -nod -dots'); };
+      const loop = () => {
+        reset();
         cfg.steps.forEach(([t, pose, fade, f]) => state.timers.push(setTimeout(() => { show(pose, fade); if (f) flag(f); }, t)));
-        state.timers.push(setTimeout(run, cfg.cycle));
+        state.timers.push(setTimeout(loop, cfg.cycle));
       };
-      state.timers.push(setTimeout(run, cfg.phase));
+      if (state.c0 < 0) {
+        reset();
+        state.timers.push(setTimeout(loop, -state.c0));
+      } else {
+        // resume exactly where the cycle was paused: rebuild the pose and flags, then schedule the rest
+        const pos = state.c0 % cfg.cycle;
+        reset();
+        cfg.steps.forEach(([t, , , f]) => {
+          if (t > pos) return;
+          if (f) flag(f, pos - t);
+        });
+        const last = cfg.steps.filter(x => x[0] <= pos).pop();
+        show(last ? last[1] : null, 0);
+        cfg.steps.forEach(([t, p, fade, f]) => { if (t > pos) state.timers.push(setTimeout(() => { show(p, fade); if (f) flag(f); }, t - pos)); });
+        state.timers.push(setTimeout(loop, cfg.cycle - pos));
+      }
     }
     function seqStop(host) {
       const state = seqState.get(host);
       if (!state) return;
+      seqClock.set(host, state.c0 + (performance.now() - state.t0));
       state.timers.forEach(clearTimeout);
       Object.values(state.layers).forEach(img => img.remove());
       const baseImg = host.querySelector('.sprite img:not(.layer)');

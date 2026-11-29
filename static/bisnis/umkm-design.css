@@ -187,29 +187,26 @@ body .container { max-width: 1140px; }
 .fx-zaff-eye.l { left: 69.5%; top: 57.4%; width: 2.7%; height: 4.9%; }
 .fx-zaff-eye.r { left: 74.5%; top: 57.5%; width: 2.4%; height: 4.5%; }
 .fx-zaff-dots { left: 73.2%; top: 42%; display: flex; gap: 5px; align-items: flex-end; opacity: 0; }
-.fx-zaff-dots i { width: clamp(5px, 1.1vw, 9px); aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9894a; }
+.fx-zaff-dots i { width: clamp(5px, 1.1vw, 9px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 35%, #f1e2c4); box-shadow: 0 0 0 1px rgba(205, 150, 70, .55), 0 3px 5px rgba(120, 80, 20, .3); }
 .fx-zaff-dots i:nth-child(2) { transform: translateY(-4px); }
 .fx-zaff-dots i:nth-child(3) { transform: translateY(-9px); width: clamp(7px, 1.5vw, 12px); }
 .fx-uul-arcs { left: 37%; top: 48.2%; width: 5%; height: 8%; opacity: 0; border: 3px solid transparent; border-left-color: #f2a65a; border-radius: 50%; }
 .fx-uul-arcs::after { content: ''; position: absolute; inset: 18%; border: 3px solid transparent; border-left-color: #f2a65a; border-radius: 50%; }
 
 /* portrait overlays */
-.fx-portrait-dots { left: 55%; top: 9%; display: flex; gap: 4px; align-items: flex-end; opacity: 0; }
-.fx-portrait-dots i { width: 7px; aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px #b9894a; }
-.fx-portrait-dots i:nth-child(2) { transform: translateY(-3px); }
-.fx-portrait-dots i:nth-child(3) { transform: translateY(-7px); width: 10px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .mascot-stage .fx, .workflow-illustration .fx, .workflow-illustration img { animation-play-state: paused; }
-  .is-live .fx, .is-live img, .is-live .fx-portrait-dots { animation-play-state: running; }
+  .is-live .fx, .is-live img { animation-play-state: running; }
   .fx-wann-ring { animation: wann-hover 5.2s ease-in-out infinite; }
   .fx-wann-eye { animation: eye-blink 6.7s ease-in-out 1.3s infinite; }
   .fx-wann-eye.r { animation-delay: 1.34s; }
   .fx-zaff-eye { animation: eye-blink 8.3s ease-in-out 3.1s infinite; }
   .fx-zaff-eye.r { animation-delay: 3.14s; }
-  .fx-zaff-dots { animation: think-dots 4.6s ease-in-out 1.8s infinite; }
   .fx-uul-arcs { animation: wave-cue 5.8s ease-in-out .6s infinite; }
-  .robot-art.is-live img { animation: portrait-bob 5.6s ease-in-out infinite; }
+  .robot-art.is-live .mascot-portrait { animation: wann-float 5.6s ease-in-out infinite; will-change: transform; }
+  .robot-art.is-live img { animation: wann-sway 7.3s ease-in-out infinite; will-change: transform; }
+  .robot-art.react-wann img { animation-duration: 2.4s; }
   .mascot-bubble { animation: bubble-in 220ms ease-out; }
   /* reactions on click, one per character */
   .react-wann .fx-wann-eye { animation: eye-blink-fast 900ms ease-in-out 2; opacity: 0; }
@@ -219,7 +216,7 @@ body .container { max-width: 1140px; }
   .react-zaff .fx-zaff-eye { animation: eye-blink-fast 1100ms ease-in-out 1; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fx-wann-eye, .fx-zaff-eye, .fx-zaff-dots, .fx-uul-arcs, .fx-portrait-dots { display: none; }
+  .fx-wann-eye, .fx-zaff-eye, .fx-zaff-dots, .fx-uul-arcs { display: none; }
   .react-wann .fx-wann-ring { opacity: .9; }
 }
 @keyframes wann-hover { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: .35; } 50% { transform: translate(-50%, -50%) scale(.82); opacity: .6; } }
@@ -230,6 +227,8 @@ body .container { max-width: 1140px; }
 @keyframes wave-burst { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.8); } 30%, 60% { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(-10deg); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.4) rotate(6deg); } }
 @keyframes think-burst { 0% { opacity: 0; transform: translate(-50%, -30%); } 25%, 75% { opacity: 1; transform: translate(-50%, -60%) scale(1.25); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1.25); } }
 @keyframes ring-flash { 0% { opacity: .35; } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); } 100% { opacity: .45; } }
+@keyframes wann-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes wann-sway { 0%, 100% { transform: scale(1.1) translateX(-5px) rotate(-1.1deg); } 50% { transform: scale(1.1) translateX(5px) rotate(1.1deg); } }
 @keyframes portrait-bob { 0%, 100% { transform: scale(1.03) translateY(0); } 50% { transform: scale(1.03) translateY(-5px); } }
 @keyframes portrait-sway { 0%, 100% { transform: scale(1.03) rotate(0); } 50% { transform: scale(1.03) rotate(-1.2deg); } }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -237,14 +236,8 @@ body .container { max-width: 1140px; }
 /* pose sequencer */
 .sprite { position: relative; display: block; scale: 1.05; }
 .sprite > img:first-child { display: block; }
-.sprite .layer { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition-property: opacity; transition-timing-function: cubic-bezier(.22, 1, .36, 1); object-fit: contain; }
-.zaff-art .fx-portrait-dots { left: 61%; top: 8%; opacity: 0; transition: opacity 120ms ease-out; }
-.zaff-art.seq-dots .fx-portrait-dots { opacity: 1; }
-.zaff-art .fx-portrait-dots i { animation: none; }
+.sprite .layer { animation: none !important; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition-property: opacity; transition-timing-function: cubic-bezier(.22, 1, .36, 1); object-fit: contain; }
 @media (prefers-reduced-motion: no-preference) {
-  .zaff-art.seq-dots .fx-portrait-dots i { animation: dot-pulse 1.2s ease-in-out infinite; }
-  .zaff-art.seq-dots .fx-portrait-dots i:nth-child(2) { animation-delay: 240ms; }
-  .zaff-art.seq-dots .fx-portrait-dots i:nth-child(3) { animation-delay: 480ms; }
   [data-seq].is-live .sprite { animation: sprite-breathe 3s cubic-bezier(.45, 0, .55, 1) infinite; will-change: transform; }
   [data-seq] .sprite { rotate: 0deg; transition: rotate 220ms cubic-bezier(.22, 1, .36, 1); }
   [data-seq].seq-tilt .sprite { rotate: 2deg; }
@@ -254,5 +247,21 @@ body .container { max-width: 1140px; }
 @keyframes sprite-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
 @keyframes sprite-nod { 0%, 100% { rotate: 0deg; } 50% { rotate: 1.5deg; } }
 @media (prefers-reduced-motion: reduce) {
-  .zaff-art .fx-portrait-dots { display: none; }
+  }
+
+/* Zaff thinking dots: live inside the sprite, appear only in the thinking state (seq-dots), same rhythm every cycle */
+.zdots { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 150ms ease-out; }
+.zaff-art.seq-dots .zdots { opacity: 1; }
+.zdots i { position: absolute; translate: -50% -50%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 35%, #f1e2c4); box-shadow: 0 0 0 1px rgba(205, 150, 70, .55), 0 3px 5px rgba(120, 80, 20, .3); }
+.zdots i:nth-child(1) { left: 62.9%; top: 18.5%; width: 1.5%; --di: 0; }
+.zdots i:nth-child(2) { left: 66%; top: 12%; width: 2%; --di: 1; }
+.zdots i:nth-child(3) { left: 70%; top: 5.2%; width: 2.7%; --di: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .zaff-art.seq-dots .zdots i {
+    animation: dot-in 220ms cubic-bezier(.22, 1, .36, 1) calc(var(--di) * 150ms - var(--dots-skip, 0ms)) both,
+      dot-beat 1.2s cubic-bezier(.45, 0, .55, 1) calc(var(--di) * 240ms + 500ms - var(--dots-skip, 0ms)) infinite;
+  }
 }
+@media (prefers-reduced-motion: reduce) { .zdots { display: none; } }
+@keyframes dot-in { from { opacity: 0; transform: translateY(8px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes dot-beat { 0%, 100% { transform: scale(.9); } 50% { transform: scale(1.12); } }

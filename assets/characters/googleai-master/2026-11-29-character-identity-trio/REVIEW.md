@@ -112,3 +112,33 @@ Tetap menunggu aset: tangan naik ceria sungguhan pada warna kanon (pose `zaff-ch
 ### Performa (Chromium headless, CPU 4x, mobile)
 
 Frame pose situs: Uul 4 frame sekitar 47 KB, Zaff 5 frame sekitar 29 KB. Unduhan halaman 122 KB dengan reduced motion dan 190 KB dengan gerak (setelah menggulir semua). Satu siklus penuh: sekitar 120 fps, frame terburuk 9,4 ms, nol frame di atas 33 ms. Angka headless tanpa GPU, hanya indikasi.
+
+## Revisi feedback owner (29 November 2026, larut malam)
+
+### Uul berkedip putih saat melambai: penyebab dan perbaikan
+
+Dua penyebab nyata, keduanya terukur di browser:
+
+1. Pergantian pose memakai crossfade 80 ms antara dua PNG transparan. Di tengah transisi dua lapisan sama-sama separuh transparan, sehingga cakupan gabungan turun ke 53% dan latar putih kartu tembus. Diukur per frame selama 8 detik: sebelum 81 frame di bawah 99% cakupan (terendah 0,526), sesudah 0 frame (cakupan 1,0). Perbaikan: pergantian instan (0 ms), sesuai saran TIMING.md (jangan melebur raster).
+2. Animasi masuk (`artwork-entrance`, opacity 0,78 ke 1 selama 520 ms) ikut menimpa semua gambar di dalam bingkai, termasuk lapisan pose yang seharusnya tersembunyi, sehingga semua pose tertumpuk terlihat sekitar 0,6 detik setiap kali bingkai pertama kali muncul. Perbaikan: lapisan pose dikecualikan dari animasi masuk.
+
+### Mata terpejam Uul: senyum gigi bertemu (hehe)
+
+Pose beat mata terpejam kini `static/art/seq/uul-grin.webp`: mata terpejam hasil retouch ditambah mulut baru berupa senyum lebar dengan gigi atas dan bawah bertemu (mulut terbuka lama diisi warna kulit, lalu lensa gigi dan garis bibir digambar, `site-motion/uul-teeth-grin.py`). Ini gambar vektor datar di atas clay, bukan render clay, jadi lebih bersih dan sedikit kurang bertekstur dari wajah aslinya. Kedip singkat tetap memakai mata terpejam dengan mulut asli.
+
+### Tiga titik berpikir Zaff
+
+- Hanya tampil pada state berpikir: muncul bersamaan dengan pose tangan ke dagu, hilang saat kembali. Sebelumnya titik muncul 2,4 detik sebelum pose berpikir, saat Zaff masih tersenyum (diukur: 576 frame titik tanpa pose berpikir, sekarang 0). Titik hero kini hanya muncul saat diklik.
+- Di dalam sprite, jadi ikut miring dan bernapas bersama Zaff. Posisi naik serong dari kanan atas kepala, tiga ukuran (kecil ke besar), putih dengan gradasi hangat dan bayangan lembut. Ritme: muncul bertahap 150 ms, lalu berdenyut 1,2 detik dengan selisih 240 ms.
+- Stabil antar siklus: awal titik dan awal pose berpikir selisih 0 ms pada tiga siklus berturut-turut (desktop dan mobile), periode 7,5 detik.
+- Jeda dan lanjut luar layar: waktu siklus disimpan saat bingkai keluar layar atau tab tersembunyi, lalu dilanjutkan dari posisi yang sama (pose dan titik direkonstruksi, animasi titik dimajukan dengan delay negatif). Diuji menggulir pergi selama 3 detik di tengah berpikir: pose berpikir dan titik kembali bersama (selisih 9 ms).
+- Reduced motion: titik disembunyikan, hanya gambar diam.
+- Transisi senyum ke berpikir yang sudah disetujui tidak diubah.
+
+### Potret Wann: melayang dan bergoyang
+
+Seluruh gambar melayang naik-turun 6 px (5,6 detik) sambil bergoyang kiri-kanan 5 px dan miring 1,1 derajat (7,3 detik), dua periode berbeda agar organik. Kedipan tetap. Diukur: rentang tengah gambar 11 px horizontal dan 6 px vertikal, nol frame dengan tepi bingkai terbuka (skala 1,1). Hanya aktif saat terlihat dan gerak diizinkan.
+
+### Pengujian
+
+Visual sepanjang siklus dan melewati batas loop (Uul dan Zaff, desktop dan mobile): `review/loop3-*.jpg`. Playwright: ID/EN, desktop dan mobile, reduced motion (124 KB, tanpa lapisan) dan gerak (204 KB), tanpa error console, 4xx, atau overflow, balasan klik dan Enter berfungsi, lapisan dibuang offscreen dan saat tab tersembunyi. CPU 4x mobile: sekitar 120 fps, frame terburuk 25 ms (Zaff) dan 33 ms (Uul, satu frame di atas 33 ms). Headless tanpa GPU, hanya indikasi.
