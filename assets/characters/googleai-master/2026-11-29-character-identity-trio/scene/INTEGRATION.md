@@ -25,3 +25,10 @@ Anchors: measured from `scene-idle.png` minus the plate (scene.json heights = im
 - Still a stepped sequence of separate renders with short fades: stop-motion-like, not interpolated flipper motion. Faster than the v2 single cross-fade and without pop.
 - `zaff-hero-greet-loop.webp` (6 frames, no per-frame durations in file) is archived but unused: it is the same sequence idle,mid1,mid2,greet,mid2,mid1 with the same 11px offset.
 - Playwright: reduced motion creates no layers/animation; 375/768/1100/1440 no overflow, hitboxes cover actors; ID/EN OK; 120fps, max frame 10ms; layers removed offscreen; no console errors.
+
+## v4 Zaff still, blink only (supersedes v3 greeting)
+- Zaff no longer greets or moves a flipper. He stands still beside Uul; the only motion is a blink.
+- `static/art/hero/zaff-closed.webp` = hero `zaff-idle` with both eyes repainted closed (fill from a plane fit of surrounding fur, then drawn lid arcs). Pixels outside the two eye discs are identical to idle. Source script + file archived in `hero/zaff-closed-retouch/`. The identity pack's own closed frame (`zaff/zaff-blink-2-closed.png`) was rejected: different render and blocky patches under the lids.
+- Blinks run on the same cycle and phase as `heroUul` (6200ms, 300ms), at 500ms and 1000ms, i.e. during Uul's wave, 120ms each, opacity swap over an always-visible idle frame (no gap, no flicker).
+- Greet poses (mid1, mid2, greet) removed from `static/art/hero/`; archived under `hero/zaff-v3-registered/`.
+- Limitation: faint soft disc around each eye visible only at 8x zoom; invisible at display size.

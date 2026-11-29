@@ -666,16 +666,13 @@
           [1650, null, 0, '-tilt'], [3900, 'blink', 0], [4010, null, 0]
         ]
       },
-      // Zaff: four renders re-registered to idle (head and baseline aligned, body color matched). Poses are
-      // stacked, so a higher pose fades in over an opaque lower one and no gap ever shows the base.
-      // Still pose swaps with short fades, not a continuous flipper tween.
+      // Zaff stays still beside Uul. His only motion is a real closed-eye frame (the idle render with eyelids
+      // retouched, body pixels identical) shown over the idle frame in step with Uul's wave: same cycle and phase
+      // as heroUul, blinks at the wave start and mid-wave. Opacity swap only, the idle frame is never hidden.
       heroZaff: {
-        cycle: 6800, phase: 1000, stack: true,
-        poses: { mid1: '/static/art/hero/zaff-mid1.webp?v=scene3', mid2: '/static/art/hero/zaff-mid2.webp?v=scene3', greet: '/static/art/hero/zaff-greet.webp?v=scene3' },
-        steps: [
-          [0, 'mid1', 90, 'tilt'], [170, 'mid2', 90], [340, 'greet', 90], [640, 'mid2', 90], [840, 'greet', 90], [1040, 'mid2', 90], [1240, 'greet', 90],
-          [1440, 'mid2', 90], [1620, 'mid1', 90], [1800, null, 140, '-tilt']
-        ]
+        cycle: 6200, phase: 300, stack: true,
+        poses: { closed: '/static/art/hero/zaff-closed.webp?v=scene4' },
+        steps: [[500, 'closed', 0], [620, null, 0], [1000, 'closed', 0], [1120, null, 0]]
       },
       zaff: {
         cycle: 7500, phase: 2400,
