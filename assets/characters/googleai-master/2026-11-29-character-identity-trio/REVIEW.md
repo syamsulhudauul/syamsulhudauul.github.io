@@ -111,4 +111,4 @@ Tetap menunggu aset: tangan naik ceria sungguhan pada warna kanon (pose `zaff-ch
 
 ### Performa (Chromium headless, CPU 4x, mobile)
 
-Frame pose situs: Uul 4 frame sekitar 47 KB, Zaff 5 frame sekitar 28 KB. Unduhan halaman 122 KB dengan reduced motion dan 190 KB dengan gerak (setelah menggulir semua). Satu siklus penuh: sekitar 120 fps, frame terburuk 9,4 ms, nol frame di atas 33 ms. Angka headless tanpa GPU, hanya indikasi.
+Frame pose situs: Uul 4 frame sekitar 47 KB, Zaff 5 frame sekitar 29 KB. Unduhan halaman 122 KB dengan reduced motion dan 190 KB dengan gerak (setelah menggulir semua). Satu siklus penuh: sekitar 120 fps, frame terburuk 9,4 ms, nol frame di atas 33 ms. Angka headless tanpa GPU, hanya indikasi.
