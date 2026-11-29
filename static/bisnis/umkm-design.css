@@ -108,7 +108,7 @@ body .container { max-width: 1140px; }
   gap: clamp(18px, 4vw, 44px);
   padding: clamp(20px, 4vw, 48px);
   text-align: start;
-  background: #f5dfae;
+  background: linear-gradient(135deg, #f8e3b4 0%, #f5d49b 100%);
   border: 1px solid #ddc896;
   box-shadow: var(--shadow);
 }
@@ -118,7 +118,11 @@ body .container { max-width: 1140px; }
   margin-bottom: 0;
   padding: clamp(8px, 2vw, 20px);
   border-radius: 16px 16px 36px 16px;
-  background: #fffdf9;
+  border-color: #e9bf8a;
+  /* Uul frames are transparent cut-outs: the warm panel plus a soft ground shadow seats him in the scene. */
+  background:
+    radial-gradient(ellipse 38% 5% at 50% 90%, rgba(70, 48, 28, .22), rgba(70, 48, 28, 0)),
+    radial-gradient(circle at 50% 38%, #fff3dc 0%, #f9dcb0 62%, #f1c98f 100%);
 }
 .consultation-art .sprite { width: min(100%, 260px); margin-inline: auto; }
 .consultation-art img { width: 100%; aspect-ratio: 276 / 320; }
