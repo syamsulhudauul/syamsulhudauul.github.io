@@ -4,24 +4,38 @@ Site: https://syamsulhudauul.github.io/bisnis/ (source today: `static/bisnis/ind
 Plan only. No site file is changed by this document. Written from `origin/main` at `2bcaf94` (approved hero "B" deployed).
 Checked against `anti-slop-web` (rules cited as AS-n). Written in Mode 3 (Autonomous) from the approved concept.
 
+**Revision 2 (owner answers applied).** Option A approved; "Anda" confirmed; the counter now reads as "any UMKM" (online seller, local brand, small shop); Wann, the flow-chip simulator, the demo-video placeholder and the hidden WhatsApp-demo button are **archived, not deleted**; the Go builder change is accepted; mascot poses are being made now and the build runs on existing poses until they arrive. What is still unanswered is marked `[OWNER TO CONFIRM]` / `[INSERT ...]` and listed in section 16.
+
 ---
 
-## 0. Assumptions and decisions (read first)
+## 0. Decisions (read first)
 
-Every decision below was made without the owner. The owner can overturn any of them; the "Open questions" list in section 16 is the short version.
+### 0.1 Answered by the owner (binding)
 
-1. **Hero B stays the hero.** It is not moved into the counter scene. Reasons in section 5.
+| # | Decision | Where it lands |
+|---|---|---|
+| 1 | **Look: Option A "Warung Diorama" approved.** The static-composite approval gate stays (build step 4). | section 9, 13.4 |
+| 2 | **Visitors are addressed as "Anda".** | all copy, section 12 |
+| 3 | **The counter is not one specific warung.** It reads as "any UMKM": online sellers, local brands and small shops that use AI/tech as a business tool. One coherent counter mixes a packing end, a local-brand product shelf, a phone with chat and marketplace orders, and a laptop/tablet with a simple order dashboard. | section 6.2, 12 |
+| 4 | **Wann, the flow-chip simulator, the "video demo sedang disiapkan" block and the hidden WhatsApp-demo button leave the UMKM page, but are moved to a local archive folder, not deleted.** Proposed path `archive/bisnis-umkm-2026-12/` with a README. | section 1.1, 13.3, 13.4 |
+| 5 | **Go builder change accepted:** `renderBisnis()` + `templates/bisnis/` + `content/bisnis/copy.yaml`. | section 13 |
+| 6 | **Unanswered, kept as marked placeholders:** FAQ facts (timeline, price, free first consultation, data storage), real proof, WhatsApp number `6281212888355`, the "Saya baca langsung" promise. | section 12, 16 |
+| 7 | **Rive later and the font follow the plan's defaults** unless the owner says otherwise: no Rive in v1 (upgrade path kept), Bricolage Grotesque for headings + system font for body. | section 8, 10 |
+| 8 | **Mascot poses are being requested from GOOGLEAI_MASTER now.** The build runs on the existing poses and swaps the new ones in when they arrive (fallback and swap procedure in 7.3). | section 7 |
+
+### 0.2 Assumptions made without the owner (can be overturned)
+
+1. **Hero B stays the hero.** It is not moved into the counter scene (reasons in section 5).
 2. **The counter scene is a new section directly under the hero**, not a replacement for it.
-3. **No Rive in v1.** "Rive or equivalent" is met by a small pose-sprite state machine that reuses the crossfade approach already shipped on the page, with state names that map 1:1 to a Rive state machine so Rive can replace it later. Reasons in section 8.
-4. **No Lottie, no WebM in v1.** Small UI loops (badge pulse, tick) are inline SVG/CSS. Reasons in section 8.
-5. **No GSAP, no WebGL, no 3D.** Scroll beats use native `position: sticky`, IntersectionObserver and the Web Animations API (WAAPI) with a ~40-line FLIP helper. GSAP is allowed only if a build session proves WAAPI cannot do a specific effect.
-6. **Mascots in the scene are the existing clay-render cutouts (upper body), standing behind an isometric SVG counter.** The counter hides their lower body, which removes the biggest perspective mismatch (clay front view vs isometric floor).
-7. **Wann leaves the UMKM page.** The owner said Wann belongs more to Enterprise. Today Wann is still in the hero markup (`.hero-wann`, `static/bisnis/index.html:302`) and has a whole portrait block in section "chat" (`.robot-art`). The plan removes both. A generic chat-bubble/phone replaces the "sample bot" role. (Open question 2: confirm.)
-8. **Pronoun "Anda" stays** (the shipped page uses it), softened with casual particles ("yuk", "nggak", "biar"). Open question 1.
-9. **No prices, no metrics, no testimonials in v1.** Everything that is not real is marked `[INSERT ...]` or `[OWNER TO CONFIRM]` (section 12) and the build must fail if one reaches `dist/` (section 14).
-10. **WhatsApp number stays `6281212888355`** (already live in `#ctaBtn`). Confirm it is still the right one.
-11. **Copy moves to one YAML data file and the page moves into Go templates**, following the repo's existing `content/` + `templates/` + `cmd/build` convention (section 13). This is the one change that touches the build generator.
-12. **Retired from the current page** (nothing the owner removed comes back): the "storyboard / video demo sedang disiapkan" placeholder block (AS-5 risk and dead weight), the five-chip "contoh alur" simulator (replaced by the scene's beats; it is the nearest thing to a guessing-game toy), and Wann's portrait. The hidden WhatsApp-demo button is deleted, not left hidden.
+3. **No Rive in v1.** "Rive or equivalent" is met by a small pose-sprite state machine reusing the crossfade approach already shipped, with state names that map 1:1 to a Rive state machine (section 8).
+4. **No Lottie, no WebM in v1.** Small UI loops (badge pulse, tick) are inline SVG/CSS.
+5. **No GSAP, no WebGL, no 3D.** Scroll beats use native `position: sticky`, IntersectionObserver and the Web Animations API with a ~40-line FLIP helper. GSAP only if a build session proves WAAPI cannot do a specific effect.
+6. **Mascots in the scene are the existing clay-render cutouts (upper body), standing behind an isometric SVG counter.** The counter hides their lower body, which removes the biggest perspective mismatch.
+7. **No prices, no metrics, no testimonials in v1.** Anything not real is `[INSERT ...]` or `[OWNER TO CONFIRM]`, and the build fails if one reaches `dist/` (section 14).
+8. **The WhatsApp CTA keeps number `6281212888355`** (live in `#ctaBtn` today) until the owner confirms it.
+9. **The concept name "Warung workflow" stays as the metaphor** (the warung is the hero B storefront and the brand warmth). The scene itself is generic, so file names use `counter`, not `warung`.
+
+---
 
 ---
 
@@ -39,31 +53,46 @@ Every decision below was made without the owner. The owner can overturn any of t
 | Language of `#layanan` two solution cards (Jawab pertanyaan / Rapikan pekerjaan) | `#chat`, `#otomasi` | **Replace** with the stacked service cards (section 4, S3). Copy mostly reused. |
 | Enterprise page, CV page | `static/bisnis/enterprise/`, `/` | **Untouched. No cross-links** (AS-7). The shared builder change must not alter their output. |
 
+### 1.1 Archived, not deleted (owner decision 4)
+
+These four items are removed from the live UMKM page by the build, but their markup, CSS, JS, copy keys and assets are **moved** into `archive/bisnis-umkm-2026-12/` (section 13.3 has the layout and the README contents). Nothing is destroyed and any of them can be restored from the archive. They are not served: `archive/` is outside `static/` and `templates/`, so `dist/` never contains it, and no page links to it.
+
+| Item | Current location | What the archive receives |
+|---|---|---|
+| **Wann** | hero actor `.hero-wann` and hitbox `data-mascot="wann"` (`static/bisnis/index.html:302`, `:306`), `.robot-art` portrait block in `#chat` | markup; CSS (`.robot-art`, `.hero-wann`, `wann-float`/`wann-sway`/`react-wann`, `.mascot-bubble[data-who="wann"]`); JS branches; i18n keys (`wannAlt`, `wannBtn`, `reactWann`, `s1r4`); assets `static/art/hero/wann.webp`, `static/art/wann-blink-loop.webp`, `static/art/wann-blink-still.webp` |
+| **Flow-chip simulator** | `#workflow-feed` (chips + activity feed) in `#otomasi`, `renderFeed()` | markup; CSS (`.chip-row`, `.chip-btn`, `.activity-feed`, `.demo-box`); JS; i18n `flows`, `tryFlow`, `feed*` keys |
+| **Demo-video placeholder** | `.storyboard` / `.film-placeholder` in `#chat` | markup; CSS; i18n `storyLabel`, `storyboardGuide`, `videoLabel`, `videoPending`, `filmTitle`, `frame1-3` |
+| **Hidden WhatsApp-demo button** | `.demo-disabled` + `#wa-demo-status` (`hidden`) in `#chat` | markup; CSS; i18n `waDemo`, `waPending` |
+
+Check done for this revision: `wann` appears only in `static/bisnis/index.html` and `static/bisnis/umkm-design.css` (not in Enterprise, CV, templates or the builder), so the Wann assets can be **moved**. At build time, re-grep each asset before moving it; if anything else references it, copy instead of move.
+
+Also snapshot `static/bisnis/index.html` and `umkm-design.css` as they are on `2bcaf94` into the archive (`legacy/`), so the whole previous page is restorable in one step.
+
 Page weakness the plan fixes: the live page ships **empty `data-i18n` elements and fills them in JS**, so with JS off or in a crawler the page is nearly blank. The new build pre-renders Indonesian into the HTML (section 13).
 
 ---
 
 ## 2. Positioning and the above-the-fold hook
 
-**Position:** Syamsul ("Uul") helps small shops stop losing orders in WhatsApp. Plain, one routine job at a time, nothing to install first.
+**Position:** Syamsul ("Uul") helps online sellers, local brands and small shops stop losing orders in chats and notebooks, using AI and simple automation as a business tool. Plain, one routine job at a time, nothing to install first.
 
-**One sentence value proposition:** Chat pelanggan numpuk dan pesanan nyelip di buku? Kita rapikan satu pekerjaan dulu, mulai dari chat dan catatan pesanan.
+**One sentence value proposition:** Chat pelanggan numpuk dan pesanan nyelip? Kita rapikan satu pekerjaan dulu, mulai dari chat dan catatan pesanan.
 
 **Hook (hero, copy refresh only; art stays):**
-- Badge: `Untuk toko dan usaha kecil`
-- H1: `Chat pelanggan numpuk, pesanan nyelip di buku? <span>Kita rapikan.</span>`
-- Sub: `Saya Uul. Kita mulai dari satu pekerjaan yang bikin repot, misalnya balas "stok masih ada?" atau catat pesanan dari chat. Sisanya nanti.`
+- Badge: `Untuk toko online, brand lokal, dan usaha kecil`
+- H1: `Chat pelanggan numpuk, pesanan nyelip? <span>Kita rapikan.</span>`
+- Sub: `Saya Uul. Kita mulai dari satu pekerjaan yang bikin repot, misalnya balas "stok masih ada?" atau catat pesanan dari chat dan toko online. Sisanya nanti.`
 - Primary CTA: `Chat soal pesanan via WhatsApp` (AS-4: specific action)
 - Secondary: `Lihat cara kerjanya` (scrolls to the counter scene)
 
-The old H1 ("Bantu jawab chat pelanggan dan catat pesanan toko.") is accurate but describes a service. The new one names the owner's problem first, which is what a shop owner scanning on a phone recognises in two seconds.
+The old H1 ("Bantu jawab chat pelanggan dan catat pesanan toko.") is accurate but describes a service. The new one names the owner's problem first, which is what a seller scanning on a phone recognises in two seconds.
 
 ---
 
 ## 3. Audience and the one conversion goal
 
-- **Audience A, middle-aged owners (35–60):** run a warung, toko online, catering, laundry, salon. Live in WhatsApp. Distrust jargon and "AI". Want to know: will this make my day easier, is it hard, will it cost a lot, will I lose control. Read the first screen only if it is large and plain.
-- **Audience B, Gen Z / young owners (18–30):** sell on IG/TikTok, take orders by DM/WA. Fine with tech words but bored by corporate copy. Respond to playful, tappable things and short sentences.
+- **Audience A, middle-aged owners (35–60):** run a toko online, a local brand, a warung, catering, laundry, a salon. Live in WhatsApp. Distrust jargon and "AI". Want to know: will this make my day easier, is it hard, will it cost a lot, will I lose control. Read the first screen only if it is large and plain.
+- **Audience B, Gen Z / young owners (18–30):** sell on IG/TikTok and marketplaces, run a small local brand, take orders by DM/WA. Fine with tech words but bored by corporate copy. Respond to playful, tappable things and short sentences.
 - **Shared device:** phone, mid-range Android, 4G. Design mobile first.
 - **One conversion goal:** tap the WhatsApp consultation button with a prefilled message about customer chat or order routine. Nothing else on the page competes (no email form, no second contact channel, no "download").
 - Language: casual natural Indonesian by default; English fully supported by the existing toggle.
@@ -77,7 +106,7 @@ Single page, one scroll, no other pages. Anchors: `#top`, `#cara-kerja`, `#layan
 ```
 S0  Nav            brand mark + Uul · [Cara kerja] [Layanan] [Tanya] · ID/EN · (mobile: WA pill)
 S1  Hero B         copy left · approved B scene right (Uul + Zaff, held hands, sage crates)
-S2  Warung scene   "Coba ketuk HP-nya"  ← star of the page, 3 beats, mascots react
+S2  Counter scene  "Coba ketuk HP-nya"  ← star of the page, 3 beats, mascots react
 S3  Layanan        4 stacked cards with line-art: Jawab chat · Catat pesanan · Cek stok & tagihan · Rekap harian
 S4  Cara kerja     3 steps (ceritakan → kita cek → sepakati dulu)
 S5  Tanya jawab    5 FAQ (native <details>)
@@ -102,31 +131,32 @@ Brand mark `uul-mark.png` + "Syamsul Huda (Uul)" (as now). Links: Cara kerja, La
 ```
 Cast layout stays on the 1408×768 percent anchors already in the page. Mobile: copy first, scene below at full width, CTA visible without scrolling past the scene.
 
-### S2 Warung scene ("Coba ketuk HP-nya")
-The isometric counter, centred, `aspect-ratio` reserved (4:3 desktop, 1:1 mobile) so there is no layout shift. Uul stands left behind the counter, Zaff right, upper bodies above the counter top.
+### S2 Counter scene ("Coba ketuk HP-nya")
+The isometric counter (one L-shaped counter: order desk on the left, packing end on the right, product shelf behind), centred, `aspect-ratio` reserved (4:3 desktop, 1:1 mobile) so there is no layout shift. Uul stands left behind the counter, Zaff right, upper bodies above the counter top.
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│ kicker: Contoh: satu hari di warung                         │
+│ kicker: Contoh: satu hari jualan                            │
 │ H2: Dari chat numpuk jadi antrean rapi                      │
 │                                                             │
 │  ┌ stage (sticky on desktop) ───────────────┐  ┌ beats ───┐ │
-│  │      awning                              │  │ 1 Numpuk │ │
-│  │  Uul   ┌──phone──┐   Zaff                │  │ 2 Dipilah│ │
-│  │ ═══════counter════════                   │  │ 3 Rapi   │ │
-│  │  [order book]   [ticket rail]  jars      │  │ (text +  │ │
-│  │  hint: ketuk HP · ketuk buku pesanan     │  │  example)│ │
+│  │  shelf: produk brand lokal ▫▫▫ ▫▫        │  │ 1 Numpuk │ │
+│  │  Uul  ┌phone┐ [laptop]   Zaff             │  │ 2 Dipilah│ │
+│  │ ═════counter══════════╗  packing end     │  │ 3 Rapi   │ │
+│  │ [buku][rel tiket]     ║ [boxes][printer] │  │ (text +  │ │
+│  │ hint: ketuk HP · buku · meja kemas       │  │  example)│ │
 │  └──────────────────────────────────────────┘  └──────────┘ │
 └─────────────────────────────────────────────────────────────┘
 ```
 
 Interaction contract (all real `<button>`s, 44 px minimum, visible focus ring):
-- **Phone** → Uul's eyes go wide (`worry`), chat bubbles pop out of the phone one by one and pile over the counter (badge shows the pile size).
-- **Order book** → the pages flip open to a messy spread (crossed-out lines, double entries, sticky notes sticking out); Zaff leans in (`think`).
-- **Scroll to beat 3, or the "Rapikan" button** → bubbles fly in a stagger onto numbered slips on the **ticket rail** (rel pesanan: the thing diners/cafés clip order slips onto). The book spread closes into a clean ledger. Uul `relief`, Zaff `cheer`.
-- **Beats text** explains each step with an everyday example (section 12). Beat 3 ends with Uul's `point` toward the S6 button and a link `Lanjut ke WhatsApp`.
+- **Phone** → Uul's eyes go wide (`worry`), chat bubbles pop out of the phone one by one and pile over the counter. Each bubble carries a small source chip (`WhatsApp`, `DM`, `Toko online`; plain text chips, no marketplace logos) so the pile reads as "orders from everywhere". A badge shows the pile size.
+- **Order notebook** → the pages flip open to a messy spread (crossed-out lines, double entries, sticky notes sticking out); on the laptop/tablet the dashboard rows jumble and one row gets a coral "dobel" mark; Zaff leans in (`think`).
+- **Packing table** (optional third tap) → parcels pile up with sticky notes ("alamat?"), the label printer's light blinks coral.
+- **Scroll to beat 3, or the "Rapikan" button** → bubbles fly in a stagger onto numbered slips on the **ticket rail**; the notebook closes into a clean ledger; dashboard rows line up with ticks; the label printer slides a label out onto each parcel. Uul `relief`, Zaff `cheer`.
+- **Beats text** explains each step with everyday examples for online sellers and local brands (section 12). Beat 3 ends with Uul's `point` toward the S6 button and a link `Lanjut ke WhatsApp`.
 
-Why a ticket rail: the Anatomy rule is "the object is the explanation". A queue is abstract; a rail of numbered slips is something every warung and café owner has seen. Chaos = loose bubbles + a smeared notebook. Order = slips in a row, one after another.
+Why a ticket rail: the Anatomy rule is "the object is the explanation". A queue is abstract; a rail of numbered slips is something any seller who has packed orders, run a café counter or worked a market stall has seen. The packing end and the dashboard show the same idea for an online seller: order, label, parcel, one at a time. Chaos = loose bubbles + a smeared notebook. Order = slips in a row, one after another.
 
 ### S3 Layanan (stacked cards, Keffi-style)
 Four cards stacked in `position: sticky` layers (each pins at `top: calc(72px + n*16px)` and the previous one scales to 0.97 and dims slightly as the next slides over). Each card: line-art spot illustration (inline SVG, one stroke weight, two accent fills), title, one-sentence everyday example, and a small `Mau yang ini?` link that opens WhatsApp with the card's topic prefilled. Desktop two-column inside the card (art left, text right); mobile stacked, **no sticky stacking on mobile** (plain list; cheaper and kinder to small screens).
@@ -168,39 +198,44 @@ Continuity details: the sage crates from B become the crates in the counter scen
 Read: `anatomy/SKILL.md` and `examples/desk-computer` (435-line `build.mjs`; ~85 solids, ~850 paths; the generated page is 237 KB raw / ~47 KB gzip; interactive keyboard, CRT drawn in the plane of the case front).
 
 What the counter takes by the same yardstick:
-- **Size tier: "Hero-lite"** (SKILL says Figure = 40–80 parts, Hero = 80–150, about 2–4 hours). Target ~70 solids: it needs a counter, awning, phone with a screen plane, notebook, ticket rail with 8 slips, jars, scale, crates, cups, bulb. That is a Figure by part count but a Hero by interaction (three coordinated states plus an overlay of flying bubbles registered to the SVG).
-- **Rough effort:** 3–5 hours for the SVG build and audit, plus 2–3 hours to wire the states and registration anchors. The skill also says to have a page open in the browser within the first hour and iterate; the plan's gate (build step 3) does exactly that.
-- **Gzip budget from the desk example:** ~85 solids ≈ 47 KB gz, so ~70 solids ≈ 40–45 KB gz. Plan cap: **55 KB gz for the scene SVG**.
-- **Audit tooling** (`A.recorder`, `A.settle`, `--audit`) exists for pipes and round parts; the counter has almost none (no pipes), so the audit is light. Run the line check (`scripts/lines.mjs`) to zero and read the 4× close-ups, as the skill requires.
+- **Size tier: "Hero-lite"** (SKILL says Figure = 40–80 parts, Hero = 80–150, about 2–4 hours). Target ~80 solids: an L-shaped counter, awning, phone with a screen plane, laptop/tablet with a dashboard screen, notebook, ticket rail with 8 slips, packing end (boxes, tape gun, label printer), product shelf with local-brand goods, crates. That is the top of a Figure by part count and a Hero by interaction (three coordinated states plus an overlay of flying bubbles registered to the SVG).
+- **Rough effort:** 4–6 hours for the SVG build and audit (more props than the first draft), plus 2–3 hours to wire the states and registration anchors. The skill also says to have a page open in the browser within the first hour and iterate; the plan's gate (build step 4) does exactly that.
+- **Gzip budget from the desk example:** ~85 solids ≈ 47 KB gz, so ~80 solids ≈ 44–50 KB gz. Plan cap: **55 KB gz for the scene SVG**.
+- **Audit tooling** (`A.recorder`, `A.settle`, `--audit`) exists for pipes and round parts; the counter has almost none (no pipes; the only cable is the printer lead), so the audit is light. Run the line check (`scripts/lines.mjs`) to zero and read the 4× close-ups, as the skill requires.
 - **Trap 1: look.** Anatomy's default is a monochrome engineered-instrument look (dark card, mono type, 4 neutral tones, one white "lit" part). That is the opposite of warm and playful. The kit exposes the whole look through CSS variables on `.iso` (`--anatomy-paper`, `--anatomy-shade-0..3`, `--anatomy-top`, `--anatomy-hi/mid/lo/faint`, `--anatomy-lit`, `--anatomy-halo*`, `--anatomy-weight`), so the plan **re-tones, not re-draws**: cream paper, sand/sage shade ramp, softer weight, warm halo, one lit accent = the phone screen in WhatsApp green. It also drops the Anatomy "Fig n" card chrome and mono labels (words stay out of the drawing, which suits this page).
-- **Trap 2: mixed media.** Crisp vector counter + soft clay mascots can look pasted together. Mitigations: soft contact shadows under mascots (CSS blur on a flat ellipse, not on the cutout), matching the same warm light direction, no hard outline on the counter (weight ≤ 0.6, low-contrast stroke), slight shared paper-grain overlay at 4% over both. **Gate:** build a static composite first and get owner approval before any motion (build step 3). Fallback is art-direction option C (section 9).
+- **Trap 2: mixed media.** Crisp vector counter + soft clay mascots can look pasted together. Mitigations: soft contact shadows under mascots (CSS blur on a flat ellipse, not on the cutout), matching the same warm light direction, no hard outline on the counter (weight ≤ 0.6, low-contrast stroke), slight shared paper-grain overlay at 4% over both. **Gate:** build a static composite first and get owner approval before any motion (build step 4). Fallback is art-direction option C (section 9).
 - **Trap 3: build tool.** Anatomy is a Node build. The repo says "no npm, no framework" for the site (a root `package.json` exists only for `scripts/generate-assets.ts`). So Anatomy runs **at authoring time only** under `scripts/counter-scene/`, vendoring the needed kit files (MIT), and its output (`counter.svg` + `anchors.json`) is committed. CI and Pages never run Node. The shipped runtime is one small hand-written JS file that moves things.
 - **WebGL:** Anatomy can add WebGL shaders; **not used** (owner removed WebGL; AS-12).
 
-### 6.2 Parts list (target ~70 solids; each sits on another part)
+### 6.2 Parts list (target ~80 solids; each sits on another part)
 
-| Group | Parts |
+One scene, one counter, three zones that any small business recognises. Nothing in it says "coffee stall": the goods are generic (blank-label jars and bottles, a tote bag, a boxed set), and every sign or label is blank (words stay out of the drawing).
+
+| Zone | Parts |
 |---|---|
-| Base/structure (~22) | floor plate with soft halo, 4 corner feet, counter body (rounded slab), 6 front slats with seams, top slab with bevel and edge trim, 2 side panels, awning frame (2 posts, 1 rail), awning cloth (5 striped scallops, sage and cream), hanging bulb (cord, socket, bulb) |
-| Mechanism: phone (~8) | phone body, bezel, screen plane (WhatsApp-green header, bubble rows drawn in the plane), camera dot, speaker slit, small stand wedge, badge circle (count) |
-| Mechanism: order book (~10) | cover, page block, 2 spread pages (left/right), ribbon, pen, pen clip, 3 sticky notes (coral, yellow, sage), coffee ring stain |
-| Mechanism: ticket rail (~14) | rail bar, 2 end brackets, 8 numbered slips (clips and slip bodies; numerals as tiny engraved ticks, not text), spike (the "tusuk" for finished slips) |
-| Props (~12) | 3 crates (sage, from hero B), 2 jars (kerupuk, permen) with lids, bottle ×3 (kopi botol, the example item used in copy), kitchen scale, calculator, small cash tray |
-| Detail passes | screws on bracket plates, wood-grain seams, label plate, price tag stubs (blank, no words) |
+| **Base and structure (~20)** | floor plate with soft halo, 4 feet; **L-shaped counter**: long order-desk run + short packing return (rounded slabs, bevelled top, edge trim), 6 front slats with seams, 2 side panels; awning frame (2 posts, 1 rail), awning cloth (5 scallops, sage and cream), hanging bulb (cord, socket, bulb) |
+| **Orders in: phone (~8)** | phone body, bezel, screen plane (chat rows drawn in the plane, green header), camera dot, speaker slit, stand wedge, badge circle (count), charging cable stub |
+| **Orders in: laptop or tablet with a simple order dashboard (~9)** | base, hinge, lid, screen plane (6 table rows, a tick column, one slot for the coral "dobel" mark), trackpad, keys strip, 2 rubber feet, small stand |
+| **Order notebook (~10)** | cover, page block, 2 spread pages (left, right), ribbon, pen, pen clip, 3 sticky notes (coral, yellow, sage), a ring stain |
+| **Ticket rail (~14)** | rail bar, 2 end brackets, 8 numbered slips (clip + slip body; numerals as engraved ticks, not text), spike for finished slips |
+| **Packing end (~16)** | 3 stacked shipping boxes (kraft, cream, sage), 1 open box with tissue, tape gun, **label printer** (body, roller, feed slot, status light, label strip that slides out), bubble-wrap roll, 3 mailer bags, 1 parcel with a blank label panel, printer lead |
+| **Local-brand product shelf (~14)** | wall shelf (2 boards, 2 brackets), 2 bottles, 2 jars with blank labels (lids), folded tote bag, small boxed set with ribbon, tiny plant pot, 3 **sage crates** (carried over from hero B) |
+| **Detail passes** | screws on bracket plates, wood-grain seams, a label plate, price-tag stubs (blank), 4× zoom pass over every region per the Anatomy skill |
 
-Anchors exported by the build for the overlay (`anchors.json`, SVG viewBox units): `phoneScreen`, `pileZone` (rect where loose bubbles land), `railSlot[0..7]` (8 slips), `bookSpread`, `uulStand`, `zaffStand`, `ctaPoint` (where Uul's pointing direction aims).
+Anchors exported by the build for the overlay (`anchors.json`, SVG viewBox units): `phoneScreen`, `pileZone` (rect where loose bubbles land), `railSlot[0..7]`, `bookSpread`, `dashRows[0..5]`, `parcelStack`, `printerSlot` (where the label exits), `uulStand`, `zaffStand`, `ctaPoint` (where Uul's pointing aims).
 
 ### 6.3 Overlay and registration
 Chat bubbles, the badge number and the pointing arrow are **HTML/SVG overlay nodes** (not part of the Anatomy SVG) positioned from `anchors.json` through one scale factor (`stageWidth / viewBoxWidth`). Reasons: they need text (i18n), they move on their own timelines, and Anatomy keeps words out of the drawing. Mobile cap: 12 bubble nodes at once, transform/opacity only.
 
-### 6.4 Scene state model (one pure module, `warung.model.js`)
+### 6.4 Scene state model (one pure module, `counter.model.js`)
 
 ```
 state:  idle → chaosChats → chaosBook → sorted        (beats 0..3)
-data:   chats[] (copy.yaml scene.chats), orders[] (scene.orders)
-derived: pileSize, queueLength, mascotState(uul), mascotState(zaff)
+data:   chats[] (copy.yaml scene.chats, each with a source: wa | dm | shop), orders[] (scene.orders; the dashboard rows)
+derived: pileSize, queueLength, labelsPrinted, mascotState(uul), mascotState(zaff)
 rules:  tapping phone from idle → chaosChats; tapping book → chaosBook (both can be on)
-        scroll to beat 3 or press "Rapikan" → sorted (from any state)
+        tapping the packing table adds unlabeled parcels (chaosPack), also combinable
+        scroll to beat 3 or press "Rapikan" → sorted (from any state; prints labels)
         reset → idle (button "Ulang")
 ```
 Everything shown (pile badge count, slip numbers) comes from `chats.length`; nothing is a fake statistic. The chats are labelled as examples in the UI (section 12).
@@ -240,15 +275,33 @@ Implementation v1: `js/mascot.js`, pose layers in one `.sprite` (stacked images,
 | 4 | **Upper-body counter crops** of Uul and Zaff (waist-up, transparent, edge-clean) at counter scale, for every state in 7.1 | **GOOGLEAI_MASTER** (crops of the registered poses, with the same clean matte rules as hero) | The counter hides the lower body, so renders can be waist-up; no feet needed. |
 | 5 | **Zaff `cheer`**: flippers up, mouth open, gear visible | **GOOGLEAI_MASTER** (re-render, or clean up `loops/zaff-cheer.png`) | Must not drift in head width/body colour from idle (known issue from `INTEGRATION.md` v2). |
 | 6 | **Zaff `lean`** (elbows on counter): used in beat 2 | **GOOGLEAI_MASTER** (optional; `think` can cover it) | Skip if time is short. |
-| 7 | Isometric counter scene SVG + `anchors.json` | **Builder session using the Anatomy skill** (this repo, `scripts/counter-scene/`) | ~70 solids, section 6. |
-| 8 | Chat bubble, badge, slip, arrow overlay art | **Builder session** (inline SVG/CSS) | No raster needed. |
+| 7 | Isometric counter scene SVG + `anchors.json` | **Builder session using the Anatomy skill** (this repo, `scripts/counter-scene/`) | ~80 solids, section 6. |
+| 8 | Chat bubble (with source chips), badge, slip, dashboard "dobel" mark, arrow overlay art | **Builder session** (inline SVG/CSS) | No raster needed. |
 | 9 | 4 line-art spot illustrations for S3 cards; 3 step glyphs for S4 | **Builder session** (hand-written inline SVG, one stroke weight) | No GOOGLEAI needed. |
 | 10 | Fonts (display face, section 10) | **Builder session** | Self-host WOFF2 latin subset. |
 | 11 | *Optional:* Rive file (`.riv`) for Uul and Zaff | **Owner or a Rive designer** | A `.riv` is authored in the Rive editor (GUI), so an agent session cannot produce it; also the clay raster look needs a mesh-deform rig to look right. Only if the owner commissions it. |
 
 **Needs GOOGLEAI_MASTER: #1, #2, #3, #4, #5 (and optionally #6).** For each: one archive folder `…/2026-12-xx-umkm-warung-poses/` with the registered pose files, a `VERIFY.md` using `source/verify-identity`, and a `PROVENANCE.md` as the trio package has.
 
-Until the new poses arrive, the build can ship with the existing poses and a still of the pointing arrow overlay; the `point` payoff degrades to Uul `greet` + overlay arrow.
+Until the new poses arrive, the build ships with the existing poses (see 7.3). The `point` payoff degrades to Uul `greet` plus the overlay arrow.
+
+### 7.3 Fallback poses and the swap procedure (owner decision 8)
+
+The poses are being requested from GOOGLEAI_MASTER now. The build **does not wait**: it runs on existing poses and swaps the new ones in when they land, with no code change.
+
+| State | Fallback now (existing file) | Real asset when delivered |
+|---|---|---|
+| Uul `idle` | `static/art/seq/uul-idle.webp` | same |
+| Uul `greet` | `uul-wave-mid.webp` / `uul-wave-up.webp` | same |
+| Uul `worry` | `uul-idle.webp` + overlay "!" mark and a 2° tilt | `static/art/umkm/uul-worry.webp` |
+| Uul `relief` | `uul-grin.webp` | `static/art/umkm/uul-relief.webp` |
+| Uul `point` | `uul-wave-up.webp` + overlay arrow toward the button | `static/art/umkm/uul-point.webp` |
+| Zaff `idle` | `zaff-0.webp` | same |
+| Zaff `think` | `zaff-chin.webp` / `zaff-chin-closed.webp` | same |
+| Zaff `cheer` | `zaff-greet.webp` | `static/art/umkm/zaff-counter-cheer.webp` |
+| Counter crops (waist-up) | existing full-body sprites, cropped by the counter itself (the counter art covers the lower body) | `static/art/umkm/*-counter-*.webp` |
+
+Mechanism: `static/bisnis/js/mascot.js` reads one map, `static/bisnis/mascot-poses.json` (`{ "uul": { "worry": { "src": "...", "fallback": true, "overlay": "bang" } } }`). Swapping = replace the `src`, set `fallback: false`, drop the `overlay`. The build prints the states still on a fallback so the owner can see what is outstanding. A new pose is accepted only after the archive's `verify-identity` script passes and a 1× and 2× visual read shows no ghosting, pink matte or jump in proportion.
 
 ---
 
@@ -272,13 +325,14 @@ Reference mapping (what the owner can compare): MasGem's isometric desk = counte
 ## 9. Art-direction options (2–3, with a recommendation)
 
 ### Option A: "Warung Diorama" (recommended)
-Warm cream paper background, a crisp but soft isometric counter (re-toned Anatomy: sand and sage ramps, 0.6 px low-contrast strokes, warm halo), clay mascot cutouts behind it, WhatsApp green only on the phone, coral only on the mess. Cards have rounded asymmetric corners as today. Line-art on the stacked cards in forest green on cream. Most "own identity", plays with the approved hero, interactions are real objects.
+Approved by the owner. Warm cream paper background, a crisp but soft isometric counter (re-toned Anatomy: sand and sage ramps, 0.6 px low-contrast strokes, warm halo), clay mascot cutouts behind it, WhatsApp green only on the phone, coral only on the mess. Cards have rounded asymmetric corners as today. Line-art on the stacked cards in forest green on cream. Most "own identity", plays with the approved hero, interactions are real objects.
 
 ```
  ╭───────────── awning (sage/cream stripes) ─────────────╮
-      (Uul)         ┌phone┐          (Zaff)
- ══════════════════ counter ═════════════════════════════
-   [buku pesanan]   [ rel tiket ▮▮▮▮▮▮▮▮ ]   [toples][peti]
+   shelf: ▫ bottle ▫ jar ▫ tote ▫ boxed set ▫ sage crates
+      (Uul)      ┌phone┐ [laptop ≡≡≡]      (Zaff)
+ ═════════ counter ═══════════════╗
+  [buku] [ rel tiket ▮▮▮▮▮▮▮▮ ]   ║ [boxes] [label printer]
 ```
 Risks: vector-vs-clay mismatch (mitigations in 6.1, gated by the static composite review). Cost: highest of the three on art, but only one Anatomy build.
 
@@ -291,7 +345,7 @@ GOOGLEAI_MASTER renders the whole counter scene in the same clay style as hero B
 Risks: each state needs new registered cutouts (the repo's `INTEGRATION.md` records registration drift, ghosting and matte problems on exactly this kind of work); weight grows with each layer (WebP cutouts ×15–25); chat bubbles must still be HTML overlays, so the "clay" look stops at the props; interactivity less crisp; no Anatomy.
 
 ### Recommendation
-**Option A.** It is the only one where the objects are real, tappable and crisp at any size, it keeps the weight low (one SVG ≈ 55 KB gz), and it keeps the approved hero as is. It carries one real risk (style mismatch), so a **gate** is built in: step 3 produces a static composite (counter SVG + existing mascot cutouts, no motion) for the owner to approve. If the owner rejects it, switch the props to Option C (clay plates) but keep the same layout, anchors, state machine and copy. Option B is not recommended.
+**Option A (approved).** It is the only one where the objects are real, tappable and crisp at any size, it keeps the weight low (one SVG ≈ 55 KB gz), and it keeps the approved hero as is. It carries one real risk (style mismatch), so a **gate** is built in: step 4 produces a static composite (counter SVG + existing mascot cutouts, no motion) for the owner to approve. If the owner rejects it, switch the props to Option C (clay plates) but keep the same layout, anchors, state machine and copy. Option B is not recommended.
 
 ---
 
@@ -366,8 +420,8 @@ All durations/easings reference the tokens in section 10. "RM" = fallback under 
 | 6 | S2: mascots idle | Breathing 1.5 px/3 s; Uul blink every 4–6 s; Zaff phase +2.4 s | loop, in view | 3 s `--ease-inout` | pose sprite machine (7.1) | Still `idle` poses |
 | 7 | S2: hint "Ketuk HP-nya" | Phone gives one small wiggle after 3 s without interaction (invites the tap) | idle 3 s, once per view | 450 ms `--spring`, rotate ±3° | CSS on SVG group | Static hint text with arrow |
 | 8 | S2: tap phone | Screen lights, bubbles pop out one by one and land on the pile, badge count ticks up, Uul → `worry` (shows the problem) | click / Enter / Space | pop 320 ms `--spring`, stagger 90 ms, 6–8 bubbles (≈1 s total) | WAAPI overlay + pose machine | Pile appears at once (final layout), Uul `worry` still, badge shows number |
-| 9 | S2: tap order book | Pages flip open to the messy spread; sticky notes flick out; Zaff → `think` (shows the second pain) | click / Enter / Space | flip 400 ms `--ease-out`, notes 180 ms stagger | SVG transform (rotateY emulated with scaleX + skew) | Spread shown open immediately |
-| 10 | S2: beat 3 / "Rapikan" | Bubbles fly in an arc from the pile into the numbered slips on the rail; the book closes into a clean ledger; slip tabs flip coral → forest; Uul `relief`, Zaff `cheer` (explains workflow, the payoff) | scroll to beat 3 (sticky track) OR button press | fly 520 ms `--spring`, stagger 70 ms, total ≤ 1.4 s; tabs 180 ms | WAAPI + FLIP helper, overlay nodes | Final tidy state shown instantly (still, no flight) |
+| 9 | S2: tap order book | Pages flip open to the messy spread; sticky notes flick out; dashboard rows jumble and one gets a coral "dobel" mark; Zaff → `think` (shows the second pain) | click / Enter / Space | flip 400 ms `--ease-out`, notes 180 ms stagger | SVG transform (rotateY emulated with scaleX + skew) | Spread shown open immediately |
+| 10 | S2: beat 3 / "Rapikan" | Bubbles fly in an arc from the pile into the numbered slips on the rail; the book closes into a clean ledger; dashboard rows line up with ticks; the label printer slides a label onto each parcel (400 ms, 90 ms stagger); slip tabs flip coral → forest; Uul `relief`, Zaff `cheer` (explains workflow, the payoff) | scroll to beat 3 (sticky track) OR button press | fly 520 ms `--spring`, stagger 70 ms, total ≤ 1.4 s; tabs 180 ms | WAAPI + FLIP helper, overlay nodes | Final tidy state shown instantly (still, no flight, labels already on parcels) |
 | 11 | S2: beat text | Active beat highlights, others dim to 55%; text swaps with a 150 ms fade (keeps the reader oriented) | beat becomes active (IO center line) | 150 ms ease | CSS | Active beat highlighted, no fade |
 | 12 | S2: beats on mobile | 3 tab buttons "1 Numpuk / 2 Dipilah / 3 Rapi" replace the scroll track; first view auto-plays 1→3 once with 1.2 s per beat, then waits for taps | enter viewport, once; then taps | 150 ms swap | CSS + same state module | No autoplay; tabs show static states |
 | 13 | S2: reset | "Ulang" button replays idle → chaos → sorted | click | 300 ms | state module | Button shows idle state |
@@ -401,40 +455,50 @@ Language: casual natural Indonesian first, English second. Anything not real is 
 | `hero.cta` | Chat soal pesanan via WhatsApp | Chat about orders on WhatsApp |
 | `hero.cta2` | Lihat cara kerjanya | See how it works |
 
-### 12.2 Warung scene (S2)
+### 12.2 Counter scene (S2)
 | key | id | en |
 |---|---|---|
-| `scene.kicker` | Contoh: satu hari di warung | Example: one day at the shop |
+| `scene.kicker` | Contoh: satu hari jualan | Example: one day of selling |
 | `scene.h2` | Dari chat numpuk jadi antrean rapi | From a pile of chats to a tidy queue |
-| `scene.intro` | "Workflow" itu cuma urutan kerja yang sama setiap hari: chat masuk, dicek, dicatat, dibalas. Kalau urutannya jelas, bagian yang berulang bisa dibantu komputer. | "Workflow" just means the same order of work every day: a chat comes in, gets checked, recorded, answered. When the order is clear, the repeating parts can be helped by a computer. |
-| `scene.hint` | Ketuk HP-nya, lalu buku pesanannya | Tap the phone, then the order book |
+| `scene.intro` | "Workflow" itu cuma urutan kerja yang sama setiap hari: pesanan masuk, dicek, dicatat, dikemas, dibalas. Kalau urutannya jelas, bagian yang berulang bisa dibantu komputer. | "Workflow" just means the same order of work every day: an order comes in, gets checked, recorded, packed, answered. When the order is clear, the repeating parts can be helped by a computer. |
+| `scene.hint` | Ketuk HP-nya, buku pesanannya, lalu meja kemas | Tap the phone, the order book, then the packing table |
 | `scene.note` | Ilustrasi contoh, bukan data toko sungguhan | Illustration with sample data, not a real shop's data |
-| `scene.beat1.title` | 1. Chat masuk dari mana-mana | 1. Chats arrive from everywhere |
-| `scene.beat1.body` | Tanya stok, kirim bukti transfer, pesan barang. Semua nyampur di satu layar, jadi ada yang kelewat. | Stock questions, transfer receipts, orders. All mixed on one screen, so something gets missed. |
+| `scene.beat1.title` | 1. Pesanan masuk dari mana-mana | 1. Orders arrive from everywhere |
+| `scene.beat1.body` | Tanya stok, bukti transfer, pesanan dari WhatsApp, DM, dan toko online. Semua nyampur di satu layar, jadi ada yang kelewat. | Stock questions, transfer receipts, orders from WhatsApp, DMs and your online shop. All mixed on one screen, so something gets missed. |
 | `scene.beat2.title` | 2. Dipilah dulu | 2. Sort first |
-| `scene.beat2.body` | Mana yang cuma tanya, mana yang pesan, mana yang bayar. Buku pesanan pun begitu: dicoret, dobel, nyelip. | Which one is a question, an order, a payment. The order book is the same: crossed out, doubled, lost. |
+| `scene.beat2.body` | Mana yang cuma tanya, mana yang pesan, mana yang bayar. Catatannya pun begitu: buku dicoret, tabel dobel, paket belum ada alamat. | Which one is a question, an order, a payment. The records are the same: a crossed-out notebook, a doubled table row, a parcel with no address. |
 | `scene.beat3.title` | 3. Jadi antrean satu per satu | 3. One by one in a queue |
-| `scene.beat3.body` | Tiap chat dapat nomor, dicatat sekali, dan yang butuh keputusan Anda tetap sampai ke Anda. | Each chat gets a number and is recorded once, and anything that needs your decision still reaches you. |
-| `scene.chats[0..4]` (example text) | "Kak, kopi botol masih ada?" · "Sudah transfer ya kak 🙏" · "Bisa dikirim hari ini?" · "Pesan 2, alamat sama kayak kemarin" · "Kak?? dibaca doang 😅" | "Hi, is the bottled coffee in stock?" · "Transferred already 🙏" · "Can it ship today?" · "Order 2, same address as last time" · "Hello?? only read it 😅" |
+| `scene.beat3.body` | Tiap pesanan dapat nomor, dicatat sekali, label kirimnya siap dicetak, dan yang butuh keputusan Anda tetap sampai ke Anda. | Each order gets a number, is recorded once, its shipping label is ready to print, and anything that needs your decision still reaches you. |
+| `scene.chats[0..4]` (example text) | "Kak, tote bag hijau masih ada?" · "Sudah transfer ya kak 🙏" · "Sambalnya bisa dikirim hari ini?" · "Pesan 2, alamat sama kayak kemarin" · "Kak?? dibaca doang 😅" | "Hi, is the green tote bag in stock?" · "Transferred already 🙏" · "Can the sambal ship today?" · "Order 2, same address as last time" · "Hello?? only read it 😅" |
+| `scene.src.wa` / `.dm` / `.shop` (chips) | WhatsApp / DM / Toko online | WhatsApp / DM / Online shop |
 | `scene.badge` | `{n}` chat belum dibalas (contoh) | `{n}` unanswered chats (sample) |
+| `scene.dup` (dashboard mark) | dobel | duplicate |
 | `scene.btn.sort` | Rapikan | Tidy up |
 | `scene.btn.reset` | Ulang | Replay |
 | `scene.uul.worry` | Waduh, banyak banget. Yang mana dulu? | Whoa, that's a lot. Which first? |
-| `scene.zaff.think` | Hmm, catatannya dobel. Kita urutkan dulu. | Hmm, this note is doubled. Let's put it in order. |
+| `scene.zaff.think` | Hmm, ada pesanan dobel di tabel. Kita urutkan dulu. | Hmm, there's a doubled order in the table. Let's put it in order. |
 | `scene.uul.relief` | Nah, jalurnya jelas. Nggak ada yang nyelip. | There. Clear path. Nothing slips through. |
 | `scene.zaff.cheer` | Yang butuh keputusan Anda tetap ke Anda ya. | Anything that needs your decision still goes to you. |
-| `scene.aria` | Ilustrasi interaktif toko: HP pelanggan, buku pesanan, dan rel tiket. Ada tombol untuk melihat chat numpuk dan merapikannya. | Interactive shop illustration: a phone, an order book and a ticket rail, with buttons to see chats pile up and tidy them. |
+| `scene.aria` | Ilustrasi interaktif meja jualan: HP pelanggan, laptop dengan tabel pesanan, buku pesanan, rel tiket, dan meja kemas. Ada tombol untuk melihat chat numpuk dan merapikannya. | Interactive selling-counter illustration: a phone, a laptop with an order table, an order book, a ticket rail and a packing table, with buttons to see chats pile up and tidy them. |
 
 ### 12.3 Layanan (S3)
+Examples cover three kinds of reader on purpose: an online seller (O), a local brand (L) and a small shop (S).
+
 | key | id | en |
 |---|---|---|
 | `svc.h2` | Pekerjaan yang biasa kita rapikan | Jobs we usually tidy up |
-| `svc1.title` / `.body` | Jawab chat pelanggan / Pertanyaan yang sama berulang ("stok ada?", "ongkir ke mana?") dijawab dari data toko Anda. Yang perlu keputusan, seperti retur, diteruskan ke staf. | Answer customer chats / Repeat questions ("in stock?", "shipping to…?") answered from your shop's data. Anything needing a decision, like returns, goes to your staff. |
-| `svc2.title` / `.body` | Catat pesanan / Pesanan dari chat masuk ke spreadsheet atau sistem toko, lengkap alamat dan jumlahnya, tanpa disalin satu-satu. | Record orders / Orders from chat go into a spreadsheet or shop system, with address and quantity, no copy-pasting. |
+| `svc1.title` / `.body` | Jawab chat pelanggan / Pertanyaan yang sama berulang ("stok ada?", "ongkir ke mana?", "ukuran apa saja?") dijawab dari data usaha Anda. Yang perlu keputusan, seperti retur, diteruskan ke Anda atau staf. | Answer customer chats / Repeat questions ("in stock?", "shipping to…?", "which sizes?") answered from your business's data. Anything needing a decision, like returns, goes to you or your staff. |
+| `svc1.example` | O: pembeli tanya "ready?" di DM jam 11 malam, dijawab dari daftar stok. · L: pertanyaan bahan dan ukuran dijawab dari katalog produk. | O: a buyer asks "available?" in a DM at 11 pm, answered from the stock list. · L: questions about materials and sizes answered from the product catalogue. |
+| `svc2.title` / `.body` | Catat pesanan / Pesanan dari WhatsApp, DM, dan toko online dikumpulkan di satu tabel, lengkap alamat dan jumlahnya, tanpa disalin satu-satu. | Record orders / Orders from WhatsApp, DMs and your online shop collected in one table, with address and quantity, no copy-pasting. |
+| `svc2.example` | O: pesanan marketplace dan WhatsApp masuk ke satu spreadsheet. · S: pesanan antar dari chat tercatat rapi. | O: marketplace and WhatsApp orders land in one spreadsheet. · S: delivery orders from chat recorded neatly. |
 | `svc3.title` / `.body` | Cek stok dan tagihan / Stok menipis memunculkan pengingat. Bukti transfer yang jumlahnya beda dari tagihan diteruskan ke Anda untuk dicek. | Check stock and payments / Low stock raises a reminder. Transfer receipts that differ from the bill are passed to you to check. |
-| `svc4.title` / `.body` | Rekap harian / Menjelang tutup, rekap penjualan dan pesanan dobel sudah ditandai, tinggal Anda cek. | Daily recap / Near closing, a sales recap with duplicate orders flagged, ready for you to check. |
+| `svc3.example` | L: stok produk batch terbatas tinggal 5, ada pengingat produksi. · S: transfer kurang Rp 5.000 ditandai. (angka contoh) | L: a limited-batch product down to 5, with a production reminder. · S: a transfer short by Rp 5,000 flagged. (sample numbers) |
+| `svc4.title` / `.body` | Label kirim dan rekap harian / Label kirim siap dicetak, pesanan dobel sudah ditandai, dan rekap hari itu tinggal Anda cek. | Shipping labels and daily recap / Shipping labels ready to print, duplicate orders flagged, and the day's recap ready for you to check. |
+| `svc4.example` | O: 20 pesanan hari ini, 20 label siap cetak. (angka contoh) · L: rekap penjualan per produk untuk rapat mingguan. | O: 20 orders today, 20 labels ready to print. (sample number) · L: a sales recap per product for the weekly meeting. |
 | `svc.link` | Mau yang ini? | Want this one? |
-| `svc.example` (label) | Contoh: {text} | Example: {text} |
+| `svc.example.label` | Contoh | Example |
+
+(All numbers in examples are illustrative and carry the visible tag "contoh"; none is a claim about a real client.)
 
 ### 12.4 Cara kerja (S4)
 | key | id | en |
@@ -488,9 +552,10 @@ No "solusi terbaik", "transformasi digital", "next-level", "unlock", "seamless".
 - **One data file for copy:** `content/bisnis/copy.yaml`, with top-level `id:` and `en:` maps (same key names as today's `I18N` where they exist; new keys from section 12; scene data under `scene:`; FAQ and cards as lists). Placeholders are real strings that start with `[OWNER TO CONFIRM` or `[INSERT`.
 - **Generator change (small, ~80 lines in `cmd/build/main.go`):** `renderBisnis()` loads `copy.yaml`, parses `templates/bisnis/*.html`, pre-renders **Indonesian into the HTML** (readable without JS, good for crawlers and slow phones), embeds the English strings as one JSON `<script type="application/json" id="copy-en">`, and writes `dist/bisnis/index.html`. `static/bisnis/` still copies as today for CSS/JS/art. `static/bisnis/enterprise/` and its output are unchanged; sitemap unchanged.
 - **Client i18n** keeps the same attributes and `localStorage` key, but swaps from the embedded JSON and the pre-rendered ID, not from an empty page.
-- **Fallback if the owner prefers no Go change:** keep the inline `window.I18N` pattern but move it to `static/bisnis/js/copy.js` (single file) and keep sections as static HTML. Costs: no ID pre-render, no section partials.
+- **Status:** the owner accepted this change (decision 5). The old fallback (inline `copy.js`, no ID pre-render) is dropped.
+- **Archive step:** the same build phase that introduces `renderBisnis()` moves the four retired items into `archive/bisnis-umkm-2026-12/` (13.3, step 2 of 13.4). The builder never reads `archive/`.
 
-### 13.3 File map (one file per section, one data file)
+### 13.3 File map (one file per section, one data file, plus the archive)
 
 ```
 content/bisnis/copy.yaml                 ← the one copy/data file (id + en + scene data + FAQ + cards)
@@ -499,7 +564,7 @@ templates/bisnis/
   layout.html                            document shell, <head>, includes, font preload, JSON-LD (none)
   00-nav.html                            S0
   01-hero.html                           S1 (hero B, moved verbatim, Wann removed)
-  02-warung.html                         S2 (stage shell, hotspots as <button>, beats, inline counter.svg)
+  02-counter.html                         S2 (stage shell, hotspots as <button>, beats, inline counter.svg)
   03-layanan.html                        S3 (4 stacked cards, inline SVG art)
   04-cara-kerja.html                     S4
   05-tanya.html                          S5
@@ -509,14 +574,15 @@ templates/bisnis/
 static/bisnis/
   css/tokens.css                         section 10 tokens (replaces :root block in umkm-design.css)
   css/base.css                           reset, type, buttons, focus, utilities, reduced-motion global
-  css/nav.css  hero.css  warung.css  layanan.css  cara-kerja.css  tanya.css  cta.css
+  css/nav.css  hero.css  counter.css  layanan.css  cara-kerja.css  tanya.css  cta.css
   js/core.js                             i18n switch, live/IO controller, motion helpers (FLIP, spring), lazy loader
   js/mascot.js                           pose-sprite state machine (7.1), click reactions
-  js/warung.js                           scene (loaded lazily): model + overlay + beats + hotspots
-  js/warung.model.js                     pure state module (6.4), unit-testable in Node
+  js/counter.js                           scene (loaded lazily): model + overlay + beats + hotspots
+  js/counter.model.js                     pure state module (6.4), unit-testable in Node
   js/layanan.js                          IO class fallback for the stacked cards (CSS scroll-driven is primary)
   js/cta.js                              Uul point trigger, pinned bar
-  scene/counter.svg                      generated by Anatomy build (inlined into 02-warung.html at build time)
+  mascot-poses.json                      state → pose file map, fallback flags (7.3)
+  scene/counter.svg                      generated by Anatomy build (inlined into 02-counter.html at build time)
   scene/anchors.json                     phone/pile/rail/book/mascot/CTA anchors
   fonts/bricolage-grotesque-latin.woff2
   umkm-design.css                        (existing) kept until the cut-over, then removed
@@ -532,23 +598,33 @@ scripts/counter-scene/                   authoring-time only (Node), not run in 
 
 assets/characters/googleai-master/2026-12-xx-umkm-warung-poses/   new archive folder (GUIDE/PROVENANCE/VERIFY as the trio package)
 
+archive/bisnis-umkm-2026-12/             owner decision 4: retired UMKM items, moved not deleted; never served, never linked
+  README.md                              what was moved, from where (file + line on 2bcaf94), why, how to restore
+  wann/                                  hero actor + hitbox markup, .robot-art block, CSS, JS branches, i18n keys, assets (wann.webp, wann-blink-loop.webp, wann-blink-still.webp)
+  flow-chip-simulator/                   #workflow-feed markup, renderFeed(), CSS, i18n flows/tryFlow/feed* keys
+  demo-video-placeholder/                .storyboard/.film-placeholder markup, CSS, i18n keys
+  wa-demo-button/                        .demo-disabled + #wa-demo-status markup, CSS, i18n keys
+  legacy/index.html  legacy/umkm-design.css   full snapshot of the page at 2bcaf94
+
 scripts/preflight.sh                     add: fail if `[INSERT` or `[OWNER TO CONFIRM` appears in dist/
 ```
 
-Section CSS/JS are separate files by section (HTTP/2 on Pages makes this fine); `warung.*` JS and CSS load lazily, others are small and `defer`.
+Section CSS/JS are separate files by section (HTTP/2 on Pages makes this fine); `counter.*` JS and CSS load lazily, others are small and `defer`.
 
 ### 13.4 Build order (each step is one reviewable commit; gates marked ★)
 
-1. **Safe refactor, no visual change.** Add `content/bisnis/copy.yaml` from today's `I18N` (ID+EN) and `renderBisnis()` + templates that reproduce the current page. Parity check: rendered text equals today's. Add the placeholder guard to `preflight.sh`.
-2. **Hero and chrome.** Move S0/S1 into templates, delete Wann actor/hitbox/portrait, ship the new hero copy. Hero art untouched.
-3. ★ **Static counter composite.** Anatomy build produces `counter.svg` and `anchors.json`; place existing mascot cutouts behind it; **no motion**. Owner approves the look (Option A gate). Concurrently send the pose requests (7.2 #1–#5) to GOOGLEAI_MASTER.
-4. **Mascot state machine** with existing poses; extract `mascot.js` from the inline script; hero behaviour identical (regression check).
-5. **Scene interactions.** Model, hotspots, bubble overlay, beats (desktop sticky + mobile tabs), keyboard, reduced-motion static states.
-6. **S3–S7.** Stacked cards with line art, steps, FAQ, CTA with pointing (new poses when delivered; fallback pose until then), pinned mobile bar.
-7. **Motion polish and budgets.** Tune springs; check every row of section 11; measure against section 14; fix.
-8. ★ **QA and review.** 375/768/1100/1440, ID and EN, reduced motion emulation, keyboard-only pass, offscreen pause check, throttled-CPU phone profile; run the anti-slop checklist and the line check on `counter.svg`. Owner reviews the PR; deploy is the owner's call (not part of the build session).
+1. **Safe refactor, no visual change.** Add `content/bisnis/copy.yaml` from today's `I18N` (ID+EN), `renderBisnis()` and templates that reproduce the current page. Parity check: rendered text equals today's. Add the placeholder guard to `preflight.sh` (fails on `[INSERT` and `[OWNER TO CONFIRM` in `dist/`).
+2. **Archive and remove the four retired items.** Create `archive/bisnis-umkm-2026-12/` first: snapshot the page into `legacy/`, then **move** (not delete) the Wann, flow-chip simulator, demo-video placeholder and WhatsApp-demo markup, CSS, JS, i18n keys and assets into their folders, and write the README (item, original file and line on `2bcaf94`, what moved, how to restore). Re-grep each asset before moving it; copy instead of move if anything else references it. Then remove the items from the templates, CSS and JS. Verify: `make check` passes, no dead references (`grep -ri wann dist/bisnis/index.html` is empty), nothing under `archive/` appears in `dist/`, Enterprise and CV output is byte-identical to before.
+3. **Hero and chrome.** Move S0/S1 into templates (hero B art untouched, Wann already gone), ship the new hero copy ("Anda").
+4. ★ **Static counter composite.** Anatomy build produces `counter.svg` and `anchors.json` (the any-UMKM counter of 6.2); place existing mascot cutouts behind it; **no motion**. Owner approves the look (Option A gate). The GOOGLEAI_MASTER pose requests are already in flight (owner decision 8); no waiting.
+5. **Mascot state machine** on the fallback poses (7.3); extract `mascot.js` from the inline script; hero behaviour identical (regression check). `mascot-poses.json` is created with every non-final state flagged `fallback: true`.
+6. **Scene interactions.** Model, hotspots, bubble overlay with source chips, dashboard and label-printer states, beats (desktop sticky + mobile tabs), keyboard, reduced-motion static states.
+7. **S3–S7.** Stacked cards with line art and the O/L/S examples, steps, FAQ (placeholders intact), CTA with pointing, pinned mobile bar.
+8. **Swap in the real poses whenever they arrive** (can happen between any two steps): drop files into `static/art/umkm/`, update `mascot-poses.json`, run the identity check; the build prints the remaining fallback states.
+9. **Motion polish and budgets.** Tune springs; check every row of section 11; measure against section 14; fix.
+10. ★ **QA and review.** 375/768/1100/1440, ID and EN, reduced-motion emulation, keyboard-only pass, offscreen pause check, throttled-CPU phone profile; run the anti-slop checklist and the line check on `counter.svg`. Owner reviews the PR; deploy is the owner's call (not part of the build session).
 
-Parallelisable: step 3 art pose requests (GOOGLEAI_MASTER) run during steps 3–5; S3 line art can be built at any point.
+Parallelisable: the pose swap (8) runs whenever the art lands; S3 line art can be built at any point.
 
 ---
 
@@ -563,7 +639,7 @@ Parallelisable: step 3 art pose requests (GOOGLEAI_MASTER) run during steps 3–
 | Fonts | ≤ 30 KB (one WOFF2) |
 | Hero art above the fold (existing plate + cutouts) | ≤ 130 KB (today ≈ 120 KB) |
 | **Initial transfer, mobile, before any scroll** | **≤ 250 KB** |
-| Counter scene (lazy, `rootMargin: 600px`) | SVG ≤ 55 KB gz + `warung.*` JS ≤ 10 KB gz + CSS ≤ 6 KB gz |
+| Counter scene (lazy, `rootMargin: 600px`) | SVG ≤ 55 KB gz + `counter.*` JS ≤ 10 KB gz + CSS ≤ 6 KB gz |
 | Mascot pose files (lazy, per state) | ≤ 14 KB each, ≤ 110 KB total |
 | Full page after scrolling everything | ≤ 700 KB gz |
 | Runtime libraries (GSAP/Rive/Lottie) | 0 in v1 (a later add needs a justification and a separate lazy budget) |
@@ -594,23 +670,29 @@ AS-1 no buzzwords: checked in 12.8. AS-2 plain Indonesian with everyday examples
 - Anatomy: `anatomy/SKILL.md`, `references/craft.md`, `examples/desk-computer/` (closest example). Build with `node scripts/counter-scene/build.mjs`, audit the geometry, run the line check to zero, zoom to 4× in both themes (the site only needs the light theme).
 - Verification commands that already exist: `make check` (vet + build), `scripts/preflight.sh`. Browser checks with the gstack `/browse` skill (never the Chrome MCP tools).
 - Never ship `[INSERT …]` or `[OWNER TO CONFIRM …]` to `dist/`: the build must fail on them (step 1).
-- Do not re-add: UMKM technical case studies, the product guessing game, WebGL/3D, the demo-video placeholder, Wann.
+- Do not re-add: UMKM technical case studies, the product guessing game, WebGL/3D. The demo-video placeholder, the flow-chip simulator, the hidden WhatsApp-demo button and Wann stay off the page and live in `archive/bisnis-umkm-2026-12/` (moved, never deleted).
 
 ---
 
-## 16. Open questions for the owner
+## 16. Status of owner decisions and what is still open
 
-1. **"Anda" or "kamu"?** The shipped page uses "Anda". Casual Gen Z tone would be "kamu"; middle-aged owners may prefer "Bapak/Ibu". Default: keep "Anda".
-2. **Remove Wann from the UMKM page entirely?** The plan says yes (hero actor + chat portrait). The source still has him in the hero markup. Confirm that deployed B shows only Uul and Zaff.
-3. **OK to retire** the flow-chip simulator, the "video demo sedang disiapkan" block and the hidden WhatsApp-demo button?
-4. **Go generator change** (`renderBisnis` + templates + `content/bisnis/copy.yaml`) acceptable, or keep a static page with `js/copy.js`?
-5. **Facts for the FAQ:** timeline, price (or "bahas dulu"), data storage and deletion, and whether the first consultation is free. None is invented in the plan.
-6. **Real proof:** any real client quote or number you are allowed to show? Otherwise the page has no proof section.
-7. **WhatsApp number and a response promise:** is `6281212888355` correct, and is "Saya baca langsung" true?
-8. **Counter type:** warung kopi, toko kelontong or toko online packing table? The plan uses kopi botol, kerupuk and sage crates; changing the shop changes the props list only.
-9. **Rive:** do you want to commission a Rive rig later, or stay with pose sprites for good?
-10. **Look gate:** are you happy to approve the static counter composite (build step 3) before any motion is built?
-11. **Font:** Bricolage Grotesque for headings, system font for body: OK?
+### 16.1 Answered (applied in this revision)
+Option A + static-composite gate · "Anda" · counter reads as any UMKM (6.2) · Wann / flow-chip simulator / demo-video placeholder / hidden WhatsApp-demo button archived to `archive/bisnis-umkm-2026-12/` · Go builder change · Rive later and font default to the plan (no Rive in v1, Bricolage Grotesque + system body) · build runs on existing poses and swaps new ones in.
+
+### 16.2 Still open (all kept as marked placeholders; none is invented)
+1. **FAQ facts**, placeholders `[OWNER TO CONFIRM: ...]` in 12.5:
+   - typical timeline for a first small workflow;
+   - price range, or the line "kita bahas setelah Anda cerita pekerjaannya";
+   - whether the first consultation is free (no "gratis" claim anywhere until confirmed);
+   - what customer data is stored, where, who can see it, how to delete it;
+   - whether "Nggak harus ganti HP atau aplikasi" is true for the WhatsApp setup.
+2. **Real proof**: any real client quote or number you may show (`[INSERT REAL TESTIMONIAL]`, `[INSERT REAL METRIC]`). Until then the page has no proof section.
+3. **WhatsApp number** `6281212888355`: confirm it is the right one (it is live in the page today).
+4. **"Saya baca langsung"** (Uul's CTA bubble in 12.6): is it true that you read WhatsApp messages yourself? If not, the line becomes "Ceritanya boleh singkat."
+
+### 16.3 Smaller things the build will decide unless told otherwise
+- The scene's example numbers (chat counts, "20 pesanan", "Rp 5.000") are illustrative and tagged "contoh".
+- The counter has no brand, no real shop name and no marketplace logos (source chips are plain text).
 
 ---
 
