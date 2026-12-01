@@ -116,6 +116,9 @@ async function widths(s) {
     const m = await s.ev(`(() => { const d = document.documentElement; const wide = [...document.querySelectorAll('body *')].filter(e => { const r = e.getBoundingClientRect(); return r.right > innerWidth + 1 && r.width > 0 && !e.closest('svg') && getComputedStyle(e).position !== 'fixed' && !e.closest('.topbar nav'); }).slice(0, 4).map(e => e.tagName + '.' + e.className); return { sw: d.scrollWidth, iw: innerWidth, lang: d.lang, wide, h1: document.querySelector('h1').textContent.slice(0, 30) }; })()`);
     check(r, `${width}: no horizontal scroll`, m.sw <= m.iw, `scrollWidth ${m.sw} / ${m.iw}${m.wide.length ? ' wide: ' + m.wide.join(',') : ''}`);
     check(r, `${width}: no console errors`, s.problems.length === 0, s.problems.join(' | '));
+    // no clipped text in the proof strips (a number wider than its cell)
+    const clip = await s.ev("[...document.querySelectorAll('.proof dt, .proof dd')].filter(e => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > e.closest('.proof').getBoundingClientRect().right + 1).map(e => e.textContent)");
+    check(r, `${width}: no clipped text in the proof strips`, clip.length === 0, clip.join(' | '));
     out.shots.push(await s.shot(`w${width}-top.png`));
   }
 }

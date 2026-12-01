@@ -54,3 +54,8 @@ li { list-style: none; }
 .proof > div:first-child { border-left: 0; }
 .proof dt { font: 800 clamp(1.05rem, .85rem + 1vw, 1.6rem)/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-wrap: balance; }
 .proof dd { color: var(--muted); font-size: .875rem; line-height: 1.4; margin-top: var(--s1); }
+
+/* Four proof items: use the full column, smaller numbers, tighter cells, and let a long number wrap */
+.hero .proof[data-n="4"] { max-width: none; }
+.proof[data-n="4"] > div { padding: var(--s4) var(--s3); }
+.proof[data-n="4"] dt { font-size: clamp(1rem, .8rem + .7vw, 1.3rem); overflow-wrap: anywhere; }
