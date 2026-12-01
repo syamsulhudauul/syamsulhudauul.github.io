@@ -1,0 +1,31 @@
+/* from static/style.css:310-339 on 8c3dc79 (services / process block) */
+/* ---------- services / process ---------- */
+.services { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.service {
+  background: radial-gradient(400px circle at var(--mouse-x, -999px) var(--mouse-y, -999px), rgba(20, 125, 82, 0.07), transparent 45%), var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+.service:hover {
+  border-color: rgba(20, 125, 82, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px -10px rgba(23, 35, 29, 0.14), 0 0 18px -5px rgba(20, 125, 82, 0.09);
+}
+.service p { color: var(--muted); font-size: 0.95rem; }
+.deliver { font-size: 0.84rem; color: var(--muted); margin: 0; border-top: 1px solid var(--line); padding-top: 0.8rem; }
+.deliver span {
+  display: inline-block; font-family: var(--mono); font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-right: 0.5rem;
+}
+
+.process { counter-reset: step; list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; }
+.process li { position: relative; padding-left: 3rem; }
+.process li::before {
+  counter-increment: step; content: counter(step);
+  position: absolute; left: 0; top: 0;
+  width: 2rem; height: 2rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--mono); font-size: 0.85rem;
+  border: 1px solid var(--line); background: var(--card); color: var(--accent);
+}
+.process p { color: var(--muted); font-size: 0.95rem; margin: 0; }

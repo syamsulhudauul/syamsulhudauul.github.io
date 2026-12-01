@@ -1,0 +1,13 @@
+<!-- from templates/index.html on 8c3dc79 (#services), as templates/cv/04-desk-stack.html defined it after build step 1 -->
+{{define "services"}}<section id="services">
+  <h2 class="sec-title">{{t "services.title"}}</h2>
+  <div class="services">
+    {{range .Site.Services}}
+    <article class="service">
+      <h3>{{.Title}}</h3>
+      <p>{{.Body}}</p>
+      {{with .Deliverables}}<p class="deliver"><span>Deliverable</span> {{.}}</p>{{end}}
+    </article>
+    {{end}}
+  </div>
+</section>{{end}}

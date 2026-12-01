@@ -17,7 +17,6 @@ id: {}
 
 en:
   nav.work: Work
-  nav.services: Services
   nav.contact: Contact
   nav.stack: Stack
   hero.status: Open to full-time roles · contract work welcome · remote · GMT+7
@@ -31,7 +30,6 @@ en:
   hero.cta.work: View selected work
   work.title: Selected work
   work.sub: Real systems, real constraints. Client names withheld where under NDA.
-  services.title: What I do
   stack.title: Stack
   cta.h2: Hiring for an AI or backend role?
   cta.p: The CV lists roles, dates and tech. The case studies show how the systems were built and measured. Contract work is welcome too. Email is the fastest way to reach me.

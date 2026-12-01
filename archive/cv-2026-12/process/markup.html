@@ -1,0 +1,9 @@
+<!-- from templates/index.html on 8c3dc79 (#process). Hidden from the page in build step 1, moved here in step 2. -->
+{{with .Site.Process}}
+<section id="process">
+  <h2 class="sec-title">How working together goes</h2>
+  <ol class="process">
+    {{range .}}<li><h3>{{.Title}}</h3><p>{{.Body}}</p></li>{{end}}
+  </ol>
+</section>
+{{end}}

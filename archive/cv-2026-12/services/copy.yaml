@@ -1,0 +1,6 @@
+# Copy retired with the services and process sections (build step 2). Same shape as content/cv/copy.yaml `en:`.
+en:
+  nav.services: Services
+  services.title: What I do
+  services.sub: Fixed scope, fixed price, written proposal before any code.
+  process.title: How working together goes
