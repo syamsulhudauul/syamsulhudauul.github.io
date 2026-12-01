@@ -4,6 +4,8 @@
         <div class="svc-grid">
 {{- range seq 4}}{{$t := printf "svc%d.t" .}}{{$b := printf "svc%d.b" .}}{{$l1 := printf "svc%d.l1" .}}{{$l2 := printf "svc%d.l2" .}}{{$l3 := printf "svc%d.l3" .}}
           <article class="svc">
+            <div class="svc-art">{{if eq . 1}}{{template "art1.html"}}{{else if eq . 2}}{{template "art2.html"}}{{else if eq . 3}}{{template "art3.html"}}{{else}}{{template "art4.html"}}{{end}}</div>
+            <div class="svc-body">
             <h3 data-copy="{{$t}}">{{t $t}}</h3>
             <p data-copy="{{$b}}">{{t $b}}</p>
             <p class="svc-covers" data-copy="svc.covers">{{t "svc.covers"}}</p>
@@ -13,6 +15,7 @@
               <li data-copy="{{$l3}}">{{t $l3}}</li>
             </ul>
             <a class="svc-link" href="{{mailtoFor $t}}" data-mailto="{{$t}}" data-copy="svc.link">{{t "svc.link"}}</a>
+            </div>
           </article>
 {{- end}}
         </div>

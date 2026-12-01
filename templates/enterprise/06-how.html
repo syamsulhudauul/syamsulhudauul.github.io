@@ -3,7 +3,7 @@
         <h2 id="how-h2" data-copy="how.h2">{{t "how.h2"}}</h2>
         <ol class="steps">
 {{- range seq 4}}{{$t := printf "how%d.t" .}}{{$b := printf "how%d.b" .}}
-          <li><h3 data-copy="{{$t}}">{{t $t}}</h3><p data-copy="{{$b}}">{{t $b}}</p></li>
+          <li>{{if eq . 1}}{{template "glyph1.html"}}{{else if eq . 2}}{{template "glyph2.html"}}{{else if eq . 3}}{{template "glyph3.html"}}{{else}}{{template "glyph4.html"}}{{end}}<h3 data-copy="{{$t}}">{{t $t}}</h3><p data-copy="{{$b}}">{{t $b}}</p></li>
 {{- end}}
         </ol>
         <p class="bill" data-copy="bill.line">{{t "bill.line"}}</p>

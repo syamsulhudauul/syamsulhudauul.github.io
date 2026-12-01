@@ -6,3 +6,8 @@
 .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font: 400 1.5rem/1 var(--font-mono); color: var(--accent); }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { padding: 0 0 20px; color: var(--muted); max-width: 62ch; }
+/* panel height eases open where the browser can animate to auto; elsewhere it opens instantly */
+:root { interpolate-size: allow-keywords; }
+.faq details::details-content { block-size: 0; overflow: clip; transition: block-size 220ms var(--ease-out), content-visibility 220ms allow-discrete; }
+.faq details[open]::details-content { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .faq details::details-content { transition: none; } }

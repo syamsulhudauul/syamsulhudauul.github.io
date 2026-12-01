@@ -1,8 +1,21 @@
 .how { padding-block: var(--section-y); border-top: 1px solid var(--line); }
-.steps { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; }
-.steps li { counter-increment: step; border-top: 1px solid var(--ink); padding-top: 16px; display: grid; gap: 8px; align-content: start; }
+.steps { list-style: none; padding: 0; margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; counter-reset: step; position: relative; }
+/* the rail: one hairline that draws left to right when the steps enter (the order of the process) */
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); transform-origin: 0 50%; }
+.js .steps::before { transform: scaleX(0); transition: transform 600ms var(--ease-out); }
+.js .steps.is-in::before { transform: scaleX(1); }
+.steps li { counter-increment: step; padding-top: 18px; display: grid; gap: 8px; align-content: start; position: relative; }
+.steps li::after { content: ""; position: absolute; top: -3px; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
 .steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: .8125rem; letter-spacing: .06em; color: var(--kicker); font-weight: 600; }
+.steps .glyph { width: 32px; height: 32px; color: var(--deep); margin-top: 4px; }
 .steps p { color: var(--muted); font-size: .9688rem; }
 .bill { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); font-weight: 600; }
 @media (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) {
+  .steps { grid-template-columns: minmax(0, 1fr); padding-inline-start: 22px; }
+  .steps::before { inset: 0 auto 0 0; width: 1px; height: auto; transform-origin: 50% 0; }
+  .js .steps::before { transform: scaleY(0); }
+  .js .steps.is-in::before { transform: scaleY(1); }
+  .steps li::after { top: 22px; left: -25px; }
+}
+@media (prefers-reduced-motion: reduce) { .js .steps::before, .js .steps.is-in::before { transform: none; transition: none; } }

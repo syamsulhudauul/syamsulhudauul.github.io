@@ -35,3 +35,12 @@
   .contact-cast { min-height: 320px; max-width: 460px; }
 }
 @media (prefers-reduced-motion: reduce) { .zaff.is-live .crop, .uul.is-live img.base, .btn.ring { animation: none; } }
+
+/* phone email bar: appears after the hero, gone at the contact band */
+.mbar { position: fixed; z-index: 40; left: var(--gutter); right: var(--gutter); bottom: 12px; display: none; box-shadow: 0 10px 24px -12px rgba(23, 56, 43, .6); }
+@media (max-width: 760px) {
+  .mbar { display: inline-flex; transform: translateY(calc(100% + 24px)); transition: transform 220ms var(--ease-out); visibility: hidden; }
+  .mbar.is-on { transform: translateY(0); visibility: visible; }
+  .foot { padding-bottom: 84px; }
+}
+@media (prefers-reduced-motion: reduce) { .mbar { transition: none; } }

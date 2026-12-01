@@ -42,11 +42,13 @@
 {{template "08-contact.html" .}}
   </main>
 {{template "09-footer.html" .}}
+  <a class="btn btn-primary mbar" href="{{mailto}}" data-mailto data-copy="hero.cta" tabindex="-1" aria-hidden="true">{{t "hero.cta"}}</a>
   <script type="application/json" id="poses">{{.PosesJSON}}</script>
   <script type="application/json" id="copy-id">{{.IDJSON}}</script>
   <script type="application/json" id="copy-en">{{.ENJSON}}</script>
   <script src="/bisnis/enterprise/js/core.js" defer></script>
   <script src="/bisnis/enterprise/js/mascot.js" defer></script>
+  <script src="/bisnis/enterprise/js/page.js" defer></script>
   <script src="/bisnis/enterprise/js/system-boot.js" defer></script>
 </body>
 </html>
