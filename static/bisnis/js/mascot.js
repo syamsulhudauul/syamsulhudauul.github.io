@@ -116,6 +116,9 @@
 
   // ---- scene mascots (SVG) --------------------------------------------------------------------------
   const FADE = 140; // ms, inside the 90-160 ms crossfade window of the plan
+  const CUT = 80;   // ms, quick opacity swap for pairs whose torsos differ too much to dissolve without ghosting
+  // Only these pairs are close enough renders to crossfade (UUL_ZAFF_ANIMATION_PLAN 5.1); every other swap is a cut.
+  const fadeSafe = (a, b) => (a === 'idle' && b === 'relief') || (a === 'relief' && b === 'idle');
   let poses = null;
   const posesReady = fetch('/bisnis/mascot-poses.json').then(r => r.json()).then(j => { poses = j; return j; }).catch(() => null);
 
@@ -149,8 +152,8 @@
     const show = async name => {
       const img = await ensure(name);
       if (!img || name === current) return;
-      const dur = motionOK.matches ? FADE : 0;
       const prev = layers[current];
+      const dur = motionOK.matches ? (fadeSafe(current, name) ? FADE : CUT) : 0;
       current = name;
       if (name === 'idle') {
         base.style.transitionDuration = dur + 'ms'; base.style.opacity = '1';
