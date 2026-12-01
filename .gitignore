@@ -9,3 +9,4 @@ dist/
 
 node_modules/
 .gstack/
+scripts/counter-scene/check.html

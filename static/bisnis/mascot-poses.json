@@ -1,0 +1,17 @@
+{
+  "_source": "GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses (VERIFY.md and PROVENANCE.md live in that package). Files copied unchanged from its uul/ and zaff/ folders. h is the waist-crop height, fullH the full sprite height (same width). The counter scene places the full sprite with its waist line on the counter edge (the edge slopes on screen, so a flat waist-crop bottom would float) and lets the counter cover the rest. fallback:true marks a state still on a stand-in.",
+  "_package": "googleai-master/2026-12-01-umkm-counter-poses (dist-package/characters)",
+  "uul": {
+    "idle":   { "src": "/static/art/umkm/uul-idle-waist.webp",   "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-idle.webp",   "fallback": false },
+    "blink":  { "src": "/static/art/umkm/uul-closed-waist.webp", "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-closed.webp", "fallback": false },
+    "greet":  { "src": "/static/art/umkm/uul-grin-waist.webp",   "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-grin.webp",   "fallback": false, "note": "grin is the waving pose" },
+    "worry":  { "src": "/static/art/umkm/uul-worry-waist.webp",  "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-worry.webp",  "fallback": false },
+    "relief": { "src": "/static/art/umkm/uul-relief-waist.webp", "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-relief.webp", "fallback": false },
+    "point":  { "src": "/static/art/umkm/uul-point-waist.webp",  "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-point.webp",  "fallback": false, "note": "redone 2026-12-01 (skin dE 3.0), on-model" }
+  },
+  "zaff": {
+    "idle":  { "src": "/static/art/umkm/zaff-idle-waist.webp",  "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-idle.webp",  "fallback": false },
+    "think": { "src": "/static/art/umkm/zaff-think-waist.webp", "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-think.webp", "fallback": false },
+    "cheer": { "src": "/static/art/umkm/zaff-cheer-waist.webp", "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-cheer.webp", "fallback": false, "note": "anchored on the chin line, not the feet: use the waist crop behind the counter" }
+  }
+}

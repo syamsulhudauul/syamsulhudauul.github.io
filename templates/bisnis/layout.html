@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261130-sage-b">
   <link rel="stylesheet" href="/bisnis/css/nav.css">
   <link rel="stylesheet" href="/bisnis/css/hero.css">
+  <link rel="stylesheet" href="/bisnis/css/counter.css">
 </head>
 <body>
 
@@ -19,6 +20,7 @@
 {{template "00-nav.html" .}}
     <main>
 {{template "01-hero.html" .}}
+{{template "02-counter.html" .}}
 {{template "03-layanan.html" .}}
 {{template "06-cta.html" .}}
     </main>
@@ -27,5 +29,6 @@
   <script type="application/json" id="copy-id">{{.IDJSON}}</script>
   <script type="application/json" id="copy-en">{{.ENJSON}}</script>
   <script src="/bisnis/js/core.js" defer></script>
+  <script src="/bisnis/js/counter.js" defer></script>
 </body>
 </html>
