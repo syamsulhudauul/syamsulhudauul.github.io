@@ -2,7 +2,8 @@
 
 Site: https://syamsulhudauul.github.io/ (source today: `templates/index.html`, `templates/base.html`, `templates/case.html`, `static/style.css`, `static/animations.js`, `content/site.yaml`, `content/work/*.md`, `cmd/build/main.go`).
 Plan only. No site file is changed by this document. Written 2026-12-01 from `origin/main` at `8c3dc79`.
-Checked against `anti-slop-web` (rules cited as AS-n). Written in Mode 3 (Autonomous) from the approved concept "Set up my desk".
+Plan only. No site file is changed by this document. Written 2026-12-01 from `origin/main` at `8c3dc79`.
+**Revision 2 (2026-12-01, owner answers applied):** Option A approved (gate kept); hiring mode is **full-time roles and contract work**, copy rewritten for recruiters and hiring managers; a **CV draft** now exists (13.5); experience is an empty list that fills the shelf once supplied; Three.js dropped, English only, p95 reworded as a target, "10M+ users" hidden until cleared, WhatsApp and chat demo hidden, Zaff behind the desk on Uul's left. What is still unanswered is marked `[OWNER TO CONFIRM]` and listed in section 16.
 Companion documents: `plans/umkm/SITE_PLAN.md` (format, budgets, QA lessons, builder pattern) and `plans/mascots/UUL_ZAFF_ANIMATION_PLAN.md` (states, canvases, transitions; "MAP" below).
 
 ---
@@ -15,15 +16,24 @@ Companion documents: `plans/umkm/SITE_PLAN.md` (format, budgets, QA lessons, bui
 3. Zaff is on the CV as a **quiet companion**, never upstaging Uul (MAP 3.5).
 4. Keep reduced motion, offscreen pause, keyboard support, light mobile weight.
 
+### 0.1b Owner answers applied in revision 2 (binding)
+| # | Decision | Where it lands |
+|---|---|---|
+| 1 | **Option A "Isometric Dev Desk" approved**, static-composite gate kept | 7, 13.4 step 4 |
+| 2 | **Hiring mode: full-time roles and contract work.** Hero and copy for recruiters and hiring managers, short "contract work is welcome" line, freelance-only phrasing dropped | 2, 12 |
+| 3 | **CV PDF drafted** from repo facts only; stays out of `dist/` and fails preflight until approved | 13.5, 14.4 |
+| 4 | **Experience** arrives from the owner; the shelf's experience half is driven by an empty list that shows once filled | 5 (S4), 12.3, 13.2 |
+| 5 | **Defaults confirmed:** Three.js dropped (the two unpushed local commits are neither pushed nor restored), English only for v1, p95 worded as a target, "10M+ users" hidden until NDA clearance, WhatsApp and chat demo hidden, Zaff behind the desk on Uul's left | 0.2, 8, 9.2, 12 |
+
 ### 0.2 Findings about the current site (these change the brief)
 - **The live site has no Three.js stage and no language toggle.** `origin/main` ships a static hero image (`static/art/cv-hero.webp`, 69 KB), an inline SVG "signal" figure (`#signalArt`) and 4.4 KB of JS (`static/animations.js`). A grep of `templates/` and `static/` for `three|webgl` finds nothing on the home page. The Three.js stage ("replace SVG mascots with Three.js 3D stage", "Hook 1 copywriting and ID/EN toggle") exists only in two **unpushed** commits on the local `main` branch (`ce10f00`, `d35b5a5`). This plan branches from `origin/main`, so those commits are not in it. See 9.2 for the decision on them.
-- **No "Download CV" exists.** There is no CV file in the repo, no button, and `contact.whatsapp` is empty (the WhatsApp button is hidden by the builder). The only CTAs live today are "Get in touch" (`#contact`), "View selected work", "Email me", GitHub and LinkedIn in the footer, and "Hire me" in the nav. The brief names Download CV as a CTA, so this plan adds it, and it needs a PDF from the owner (open question 1).
-- **The page is written for freelance clients, not recruiters.** Hero badge "Taking on 1–2 freelance projects", services with "fixed scope, fixed price", process "Scope call... Free", CTA "Scope calls are free". Those are owner-written claims and stay out of the recruiter-facing hero unless the owner confirms the hiring mode (open question 2).
-- **There is no experience data in the repo** (no employers, titles, dates). The shelf's "experience" half cannot be drafted from fact; it is a placeholder block until the owner supplies it.
-- Real, usable facts (all verbatim from the repo): role "Applied AI Engineer"; tagline "I ship AI systems that survive production traffic."; proof "10M+ users served by systems I build on", "8+ yrs backend & applied AI", "p95 < 1s typical LLM endpoint target"; stack list (13 items); five case studies; case-study metrics on `conversational-commerce-agent`: **NDCG@10 0.808** (golden-set retrieval relevance), **28–59 ms p50** (hybrid search engine latency), **~73%** (token cut via history summarization). The other four case studies have `metrics: []`, so they show none and nothing is invented for them.
+- **No "Download CV" existed.** There was no CV file, no button, and `contact.whatsapp` is empty (the WhatsApp button stays hidden by the builder, owner-confirmed). The only CTAs live today are "Get in touch" (`#contact`), "View selected work", "Email me", GitHub and LinkedIn in the footer, and "Hire me" in the nav. This plan adds Download CV, and a **draft CV now exists for owner review** (13.5); it does not publish until the owner approves it.
+- **The page was written for freelance clients, not recruiters.** Hero badge "Taking on 1–2 freelance projects", services with "fixed scope, fixed price", process "Scope call... Free", CTA "Scope calls are free". **Owner answer: the hiring mode is both full-time roles and contract work.** The hero status line and every draft below are rewritten for recruiters and hiring managers with one short line that contract work is welcome; the freelance-only phrasing ("fixed scope, fixed price", "Scope calls are free", the four-step process) is dropped from the page and archived.
+- **There is no experience data in the repo** (no employers, titles, dates). **Owner will send it.** Until then `experience:` in `content/cv/copy.yaml` is an empty list: the shelf's experience half and the roles list in beat 2 render only when the list has entries, and the CV draft carries marked `[OWNER TO CONFIRM]` slots.
+- Real, usable facts (all verbatim from the repo): role "Applied AI Engineer"; tagline "I ship AI systems that survive production traffic."; "8+ yrs backend & applied AI"; the "p95 < 1s" line, **now worded as a target** ("target p95 under 1 s"); stack list (13 items); five case studies; case-study metrics on `conversational-commerce-agent`: **NDCG@10 0.808** (golden-set retrieval relevance), **28–59 ms p50** (hybrid search engine latency), **~73%** (token cut via history summarization). The other four case studies have `metrics: []`, so they show none and nothing is invented for them. **"10M+ users served by systems I build on" is hidden until the owner confirms it is cleared under the NDA** (it is live on the site today; hiding it is part of build step 1). For the same reason the phrase "products serving millions of users" is left out of the hero lede and the CV summary until cleared.
 
 ### 0.3 Assumptions made without the owner (can be overturned)
-1. **English first.** The current site, the case studies, the tagline and the audience (hiring managers and recruiters reading a remote, GMT+7 profile) are English. The copy file is built as `id:`/`en:` maps like `/bisnis/`, but v1 ships English only; an Indonesian toggle is an optional later step (build order 9) if the owner has Indonesian recruiters in mind.
+1. **English only for v1 (owner-confirmed).** The current site, the case studies, the tagline and the audience (hiring managers and recruiters reading a remote, GMT+7 profile) are English. The copy file keeps an empty `id:` map so an Indonesian toggle can be added later without a restructure, but it is not planned.
 2. **The desk is a new section system, not a skin over the old one.** The old hero art (`cv-hero.webp`), the SVG signal figure and the freelance-process block leave the page. They are moved to `archive/cv-2026-12/`, not deleted (same practice as UMKM).
 3. **No 3D, no WebGL.** SVG/CSS/WAAPI plus pose sprites (section 9).
 4. **No GSAP in v1.** Native `position: sticky`, IntersectionObserver and the Web Animations API cover every beat (as on `/bisnis/`). GSAP + ScrollTrigger only if a build session proves WAAPI cannot do a specific effect (then lazy, about 40 KB gz, verify at build).
@@ -38,10 +48,10 @@ Companion documents: `plans/umkm/SITE_PLAN.md` (format, budgets, QA lessons, bui
 | Item | Where | Verdict |
 |---|---|---|
 | Role, tagline, intro, availability, base URL | `content/site.yaml` | **Keep** values; move the page-facing strings into `content/cv/copy.yaml` where the desk needs them; `site.yaml` keeps Name/Role/BaseURL/Contact/Proof/Stack so the sitemap and case pages are untouched. |
-| Proof strip (3 items) | `site.yaml:proof` | **Keep verbatim.** Flag: "p95 < 1s typical LLM endpoint target" is a target, not a measurement. Keep the word "target"; do not shorten it. See question 4. |
+| Proof strip (3 items) | `site.yaml:proof` | **Rework.** Hide "10M+ users" (`hidden: true` until the owner confirms NDA clearance). Reword the p95 item as a target: value `Target p95 < 1 s`, label `for typical LLM endpoints`. Keep "8+ yrs". The third slot is the real case-study metric `NDCG@10 0.808` (golden-set retrieval relevance), so the strip still shows three real items. |
 | Five case studies and their frontmatter | `content/work/*.md`, `templates/case.html` | **Keep, unchanged.** Metrics shown only where the file has them. Order by `order`. |
 | Stack list | `site.yaml:stack` | **Keep**, regroup into three shelf boards (12.5). |
-| Services (3), Process (4) | `site.yaml`, `templates/index.html` | **Replace on the page** with a short "what I can own" line in the quick card. Data stays in `site.yaml` (nothing deleted); the freelance process and "fixed price" lines are archived with the old sections until the owner confirms the hiring mode. |
+| Services (3), Process (4) | `site.yaml`, `templates/index.html` | **Replace on the page** with a short "roles I fit" line in the quick card. Data stays in `site.yaml` (nothing deleted); the freelance-only blocks (process, "fixed scope, fixed price", "Scope calls are free") are archived with the old sections and not shown. |
 | Hero image + signal SVG | `static/art/cv-hero.webp`, `#signalArt`, `static/animations.js` | **Replace** by the desk. Move to `archive/cv-2026-12/`. |
 | Topbar nav (Work, Services, Hire me) | `templates/base.html` | **Replace**: Work, Stack, Contact, plus a persistent Download CV button. |
 | Builder: home from `templates/index.html`, cases from `case.html`, sitemap, `copyTree` | `cmd/build/main.go` | **Keep**, add `renderCV()` beside it (section 13). |
@@ -60,10 +70,11 @@ Companion documents: `plans/umkm/SITE_PLAN.md` (format, budgets, QA lessons, bui
 **Hook (hero, in the first screen without scrolling, on a 375 px phone too):**
 - Eyebrow: `Syamsul Huda · Applied AI Engineer`
 - H1: `I ship AI systems that survive production traffic.` (the owner's own line: concrete, no buzzword)
-- Lede: `Backend and applied-AI engineer. RAG pipelines, LLM agents and the Go services under them, for products serving millions of users, not demos.`
-- Proof strip: the three `site.yaml` items, verbatim.
+- Lede: `Backend and applied-AI engineer. RAG pipelines, LLM agents and the Go services under them, for real traffic, not demos.`
+- Proof strip: `8+ yrs` backend and applied AI · `Target p95 < 1 s` for typical LLM endpoints · `NDCG@10 0.808` golden-set retrieval relevance (a real case-study number). `10M+ users` returns here only after the owner confirms NDA clearance.
 - Primary CTA: `Download CV (PDF)`. Secondary: `Email Syamsul`. Tertiary text link: `Skip to the 30-second read`.
-- Status line: `[OWNER TO CONFIRM: hiring mode, e.g. "Open to full-time and contract roles · remote · GMT+7"]`. The current "Taking on 1–2 freelance projects" is the fallback only if the owner says freelance is still the goal.
+- Status line: `Open to full-time roles · contract work welcome · remote · GMT+7` (owner-confirmed hiring mode; the "remote" and "GMT+7" parts come from today's `availability_note`).
+- Contract line under the buttons, small: `Contract work is welcome too.` (no price, no "fixed scope", no "free" claim).
 
 The desk sits beside (desktop) or under (mobile) this text. It adds identity; it never carries information the text does not also carry (AS-3, AS-11).
 
@@ -115,7 +126,7 @@ S7  Footer         © name · role · GitHub · LinkedIn · email (no other site
 │ I ship AI systems that survive                  │ shelf     │ │
 │ production traffic.                             │ (empty)   │ │
 │ Backend and applied-AI engineer…                │  Zaff Uul │ │
-│ [10M+ users] [8+ yrs] [p95 < 1s target]         │ ┌desk───┐ │ │
+│ [8+ yrs] [target p95 < 1 s] [NDCG@10 0.808]     │ ┌desk───┐ │ │
 │ [Download CV (PDF)] [Email Syamsul]             │ └───────┘ │ │
 │ Skip to the 30-second read ↓                    └───────────┘ │
 └──────────────────────────────────────────────────────────────┘
@@ -127,7 +138,7 @@ Desk in its **base state**: floor plate, desk top, chair back, lamp, Uul seated 
 ┌──────────────────────────────────────────────────────────────┐
 │ 30-second read                                               │
 │ Applied AI Engineer · 8+ years · Go, Python, TypeScript      │
-│ [10M+ users…] [NDCG@10 0.808] [~73% token cut]               │
+│ [8+ yrs] [target p95 < 1 s] [NDCG@10 0.808]                  │
 │  1 Conversational shopping agent → NDCG@10 0.808, 28–59 ms p50│
 │  2 gRPC estate as LLM tools, no tool code → …                │
 │  3 Vector DB picked by measuring → …                         │
@@ -207,7 +218,7 @@ Nothing on the desk is a statistic; numbers live only in real text.
 
 All three keep the same IA, copy, anchors and state model; only the drawing language differs.
 
-### Option A: "Isometric Dev Desk" (recommended)
+### Option A: "Isometric Dev Desk" (recommended, **approved by the owner**)
 Anatomy-built isometric desk (MasGem-portfolio style), light paper background, one cool accent (blue-teal) for the lit parts (monitor screen, phone screen), warm lamp glow as the only warm note, mascot cutouts waist-cropped behind the desk. Crisp at any size, real tappable objects, light (about 60 KB gz total), identity of its own.
 ```
    ┌ shelf ──────────┐        wall
@@ -224,9 +235,9 @@ A flat, front-on desk drawn as bold cut-paper SVG (thick outline, flat fills, of
 GOOGLEAI_MASTER renders the whole desk in the same clay style as the mascots as a plate plus cutouts (monitor, shelf pieces, phone). Perfect style match; but every state needs new registered cutouts (the UMKM history records registration drift and matte problems on exactly this), weight grows with every layer (WebP ×15–25), and the credits are out (HTTP 402). Highest cost, lowest crispness, no tappable truth.
 
 ### 7.4 Recommendation and the approval gate
-**Option A.** It is the only one where the desk is a real object the reader can understand (Anatomy's "the object is the explanation": the monitor shows projects, the shelf shows stack, the phone shows contact), it keeps weight low, and it needs no new generations beyond the P0 poses already queued.
+**Option A (approved).** It is the only one where the desk is a real object the reader can understand (Anatomy's "the object is the explanation": the monitor shows projects, the shelf shows stack, the phone shows contact), it keeps weight low, and it needs no new generations beyond the P0 poses already queued.
 
-**Gate (build step 4, before any motion):** a **static composite** is produced: the finished `desk-base.svg` + `desk-props.svg` fully assembled, Uul `idle` and Zaff `idle` waist crops in place, the real hero text beside it, at 1440 and 390 px. The owner approves the look before any beat, state or motion is written. If rejected, switch the drawing to Option C but keep the IA, anchors, state model, copy and budgets (Option B is the cheap fallback if credits stay out).
+**Gate (build step 4, before any motion):** a **static composite** is produced: the finished `desk-base.svg` + `desk-props.svg` fully assembled, Uul `idle` and Zaff `idle` waist crops in place, the real hero text beside it, at 1440 and 390 px. The owner approves the look before any beat, state or motion is written. If rejected, switch the drawing to Option C but keep the IA, anchors, state model, copy and budgets (Option B is the cheap fallback if credits stay out). **Owner answer: Option A approved, with this gate kept.**
 
 ---
 
@@ -294,7 +305,7 @@ The live `origin/main` page has none, so "replace" here means: do not merge the 
 3. **Recruiter conditions.** Corporate laptops, locked-down browsers, battery-saver phones. A Three.js bundle is on the order of hundreds of KB of JS plus a GPU context before any text is useful, against a 0 KB runtime for sprites and SVG; WebGL can be disabled or fail, and then the page must still read, which means the SVG fallback has to exist anyway.
 4. **Skim speed.** The brief's top rule is seconds-to-proof. A canvas that spins up cannot beat static HTML text, and it is the only item here that risks delaying LCP and INP.
 5. **Crispness.** An Anatomy desk is sharp at any DPR and printable; a WebGL canvas needs resolution caps, context-loss handling and pause logic (the Anatomy skill itself caps this at DPR 1.5).
-Keeping it would be right only if the owner wants a 3D showpiece to impress engineers specifically and accepts the weight and the second Uul; then it belongs behind a progressive-enhancement click ("View in 3D") on its own lazy chunk, not as the hero. Not recommended, not planned. The Three.js work stays reachable in git history (`ce10f00`, `d35b5a5`) and `assets/characters/legacy-webgl/` already holds the old art; nothing is deleted.
+**Owner-confirmed: dropped; the two unpushed local commits are neither pushed nor restored.** Keeping it would be right only if the owner wants a 3D showpiece to impress engineers specifically and accepts the weight and the second Uul; then it belongs behind a progressive-enhancement click ("View in 3D") on its own lazy chunk, not as the hero. Not recommended, not planned. The Three.js work stays reachable in git history (`ce10f00`, `d35b5a5`) and `assets/characters/legacy-webgl/` already holds the old art; nothing is deleted.
 
 ---
 
@@ -391,8 +402,9 @@ English only in v1. Anything not real is marked and must not ship. "Case card" t
 | `skip` | Skip the desk, read the 30-second version |
 | `hero.eyebrow` | Syamsul Huda · Applied AI Engineer |
 | `hero.h1` | I ship AI systems that survive production traffic. |
-| `hero.lede` | Backend and applied-AI engineer. RAG pipelines, LLM agents and the Go services under them, for products serving millions of users, not demos. |
-| `hero.status` | `[OWNER TO CONFIRM: hiring mode and availability line]` (fallback: "Taking on 1–2 freelance projects · remote · GMT+7") |
+| `hero.lede` | Backend and applied-AI engineer. RAG pipelines, LLM agents and the Go services under them, for real traffic, not demos. |
+| `hero.status` | Open to full-time roles · contract work welcome · remote · GMT+7 |
+| `hero.contract` | Contract work is welcome too. |
 | `hero.cta.cv` | Download CV (PDF) |
 | `hero.cta.mail` | Email Syamsul |
 | `hero.cta.work` | View selected work |
@@ -405,9 +417,10 @@ English only in v1. Anything not real is marked and must not ship. "Case card" t
 |---|---|
 | `quick.kicker` | 30-second read |
 | `quick.line` | Applied AI Engineer · 8+ years · Go, Python, TypeScript |
-| `quick.proof` | the three `site.yaml` proof items, verbatim |
+| `quick.hiring` | Open to full-time roles. Contract work is welcome too. |
+| `quick.proof` | `8+ yrs`, `Target p95 < 1 s`, `NDCG@10 0.808` (as in the hero strip; `10M+ users` only after NDA clearance) |
 | `quick.best` | the three featured case studies by `order` (1, 2, 3): title, client or "Personal project", real metrics if the file has them, link `Read the case study →` |
-| `quick.own` | I can own: LLM agents and RAG systems · Go backend and API engineering · rescuing AI features that fall over in production (from `site.yaml` services, shortened; no price or "fixed scope" claim) |
+| `quick.own` | Roles I fit: applied AI / LLM engineer (agents, RAG) · Go backend and API engineer · the person who rescues an AI feature that falls over in production (titles from `site.yaml` services, shortened; no price, no "fixed scope", no "free" claim) |
 | `quick.stack` | the stack list, verbatim |
 | `quick.contact` | `Download CV (PDF)` · Email · LinkedIn · GitHub |
 
@@ -419,7 +432,7 @@ English only in v1. Anything not real is marked and must not ship. "Case card" t
 | `beat1.hint` | Hover or focus a card and the matching tile lights up on the monitor. |
 | `beat2.title` | Stack and experience |
 | `beat2.intro` | What I reach for, and where I have used it. |
-| `beat2.roles` | `[OWNER TO CONFIRM: employer, title, dates, one line each]`; section omitted until supplied |
+| `beat2.roles` | rendered from `experience:` in `content/cv/copy.yaml`; **the list is empty today, so the roles half is not rendered at all** and appears once the owner's entries are added (each entry: title, employer, dates, one line) |
 | `beat3.title` | Contact |
 | `beat3.intro` | The CV has the full history. Email is the fastest way to reach me. |
 | `beat3.cv` | Download CV (PDF) |
@@ -433,8 +446,8 @@ English only in v1. Anything not real is marked and must not ship. "Case card" t
 ### 12.4 Closing CTA, footer, aria
 | key | text |
 |---|---|
-| `cta.h2` | Want the full history? |
-| `cta.p` | The CV lists roles, dates and tech. The case studies show how the systems were built and measured. |
+| `cta.h2` | Hiring for an AI or backend role? |
+| `cta.p` | The CV lists roles, dates and tech. The case studies show how the systems were built and measured. Contract work is welcome too. Email is the fastest way to reach me. |
 | `footer` | © 2026 Syamsul Huda · Applied AI Engineer |
 | `stage.aria` | Interactive illustration of a developer's desk. A monitor shows project tiles, a shelf shows the tech stack and a phone stands for contact. All the same information appears as text beside it. |
 
@@ -453,15 +466,17 @@ No "cutting-edge", "seamless", "unlock", "next-level". CTAs are specific actions
 The home page is generated from `content/site.yaml` + `content/work/*.md` + `templates/index.html` by `cmd/build/main.go`; `/bisnis/` uses `content/bisnis/copy.yaml` + `templates/bisnis/*.html` + `renderBisnis()` in its own file `cmd/build/bisnis.go` (Indonesian pre-rendered, both languages embedded as JSON, placeholders checked at build and in preflight).
 
 ### 13.2 Proposal: mirror that pattern for the CV
-- **Copy and scene data:** `content/cv/copy.yaml` with `en:` (and an empty `id:` map reserved for the optional toggle), plus `experience:` (list, empty until supplied), `cv_file:` (path, empty until supplied) and the desk labels. Placeholders are real strings starting `[OWNER TO CONFIRM` or `[INSERT`.
+- **Copy and scene data:** `content/cv/copy.yaml` with `en:` (and an empty `id:` map), plus `experience:` (list, **empty until the owner sends it**), `education:` (empty, same rule), `cv_approved:` (bool, default `false`), `cv_file:` (path, empty until approved) and the desk labels. Placeholders are real strings starting `[OWNER TO CONFIRM` or `[INSERT`.
 - **Generator:** new `cmd/build/cv.go` with `renderCV()`: loads `copy.yaml`, parses `templates/cv/*.html`, renders `dist/index.html` from `site.yaml` + `works` + copy, inlines `desk-base.svg`, and writes the case pages through the existing `case.html` path. **One call site change in `main.go`** (replace the `render(tmpl, "index.html", ...)` call with `renderCV(...)`); everything else, including `/bisnis/` and Enterprise output, stays byte-identical (verify with `scripts/check-identical.sh`).
 - **Merge-conflict note:** the Enterprise worker is editing `cmd/build/main.go` on another branch. Keeping all CV code in `cv.go` and touching `main.go` in exactly one place keeps the conflict to one hunk.
-- **Download CV:** the builder copies `static/cv/files/<name>.pdf` to `dist/static/cv/files/`. If `cv_file` is empty or the file is missing, **the Download CV button is not rendered** (exactly as the WhatsApp button is hidden when `contact.whatsapp` is empty) and preflight fails on a missing CV (14.4), so the site cannot ship a dead CV button.
+- **Download CV:** until `cv_approved: true` **and** the approved PDF exists at `static/cv/files/Syamsul-Huda-CV.pdf`, the Download CV button is **not rendered** (exactly as the WhatsApp button is hidden when `contact.whatsapp` is empty) and **preflight fails** (14.4), so the site can neither ship a dead CV button nor the draft. Full flow in 13.5.
 - **Archive:** `archive/cv-2026-12/` receives `cv-hero.webp`, the `#signalArt` markup and CSS, `animations.js`, the services/process sections and a README (what moved, from where on `8c3dc79`, how to restore). Outside `static/` and `templates/`, so never served or linked.
 
 ### 13.3 File map (one file per section, one copy file)
 ```
-content/cv/copy.yaml                    the one copy/data file (en, empty id, experience, cv_file, desk labels)
+content/cv/copy.yaml                    the one copy/data file (en, empty id, experience[], education[], cv_approved, cv_file, desk labels)
+content/cv/cv.html                      CV source (DRAFT, exists now; 13.5)
+content/cv/Syamsul-Huda-CV.draft.pdf    generated draft PDF (exists now; never copied to dist/)
 content/site.yaml                       kept (Name, Role, BaseURL, Contact, Proof, Stack, Services, Process)
 content/work/*.md                       kept, untouched
 
@@ -488,7 +503,7 @@ static/cv/
   scene/anchors.json                    generated
   fonts/figtree-latin.woff2
   art/                                  Uul and Zaff poses and waist crops, copied from static/art/umkm and the 2026-12-01 packages
-  files/Syamsul-Huda-CV.pdf             [OWNER TO SUPPLY]
+  files/Syamsul-Huda-CV.pdf             approved CV only; created after owner approval (13.5), not before
 
 scripts/desk-scene/                     authoring-time only (Node): build.mjs, kit/ (vendored Anatomy, MIT), README.md
 scripts/qa-cv.mjs                       copy of the qa-bisnis.mjs method (widths, reduced, keyboard, offscreen, phone, frames, skim)
@@ -500,7 +515,7 @@ plans/cv/SITE_PLAN.md                   this file
 `desk.*` JS and CSS load lazily; `core.js`, `mascot.js` and the CSS above the fold are small and `defer`.
 
 ### 13.4 Build order (each step is one reviewable commit; gates marked ★)
-1. **Builder, no visual change.** Add `content/cv/copy.yaml`, `cmd/build/cv.go` and `templates/cv/` reproducing the current home page text. Parity: rendered text equals today's; `scripts/check-identical.sh` shows `/bisnis/` and Enterprise unchanged. Add the CV-file guard (14.4).
+1. **Builder, no visual change.** Add `content/cv/copy.yaml`, `cmd/build/cv.go` and `templates/cv/` reproducing the current home page text. Parity: rendered text equals today's; `scripts/check-identical.sh` shows `/bisnis/` and Enterprise unchanged. Then, as the only intended text changes: hide the `10M+ users` proof item (`hidden: true`), reword the p95 item as a target, drop the freelance-only claims, and add the CV approval gate (14.4, 13.5).
 2. **Archive and remove** `cv-hero.webp`, the signal SVG, `animations.js`, services and process from the page into `archive/cv-2026-12/` (moved, not deleted); the Three.js commits are not touched.
 3. **Hero, top bar and quick card in plain HTML/CSS** with the new tokens and font: the skim path complete, no art yet. Measure the 10-second path (section 4) here, before any desk exists.
 4. ★ **Static desk composite.** Anatomy build produces `desk-base.svg`, `desk-props.svg` and `anchors.json`; place Uul `idle` and Zaff `idle` waist crops; no motion. Owner approves the look (the Option A gate, 7.4); the grouping of the stack (12.5) is approved here too.
@@ -510,6 +525,12 @@ plans/cv/SITE_PLAN.md                   this file
 8. **Swap in P0/P1 poses whenever they arrive** (any time; no code change; the build prints remaining fallbacks).
 9. *Optional:* Indonesian toggle through the `id:` map and the embedded-JSON pattern from `/bisnis/`.
 10. **Motion polish and budgets** against section 14; then ★ **QA and review** (`scripts/qa-cv.mjs`, anti-slop checklist, line check on the SVG, 375/768/1100/1440, reduced-motion emulation, keyboard-only pass). Deploy is the owner's call, not part of the build session.
+
+### 13.5 The CV draft and its approval flow
+- **Source:** `content/cv/cv.html` (one self-contained A4 HTML file with print CSS). **Draft PDF:** `content/cv/Syamsul-Huda-CV.draft.pdf`, built by `scripts/build-cv.mjs` (headless Chrome, no dependencies). Both live under `content/cv/`, which the site builder never copies, so the draft cannot reach `dist/`.
+- **What is in it (all from the repo or the live site):** name, role, email, LinkedIn, GitHub, site URL, "Remote · GMT+7", a short summary with the 8+ years line and "full-time roles; contract work is welcome too", the five case studies as "Selected projects" (client or "Personal project", role, period, summary, tags, and the three real metrics on the commerce agent), and the stack in the same three groups as the shelf.
+- **What is deliberately not in it:** employers, titles, dates, degrees, spoken languages, phone, city, "10M+ users", "products serving millions of users". Experience, education, languages and a location line are highlighted `[OWNER TO CONFIRM ...]` slots, and a "DRAFT" banner sits in the footer.
+- **Approval flow:** (1) owner reviews the draft PDF and sends the facts in section 16; (2) a build session fills the slots (once `experience:` and `education:` exist in `copy.yaml`, `build-cv.mjs` renders those blocks from them so the page and the PDF share one source), removes the banner and every marker; (3) the session builds the final PDF with `node scripts/build-cv.mjs --out static/cv/files/Syamsul-Huda-CV.pdf` and sets `cv_approved: true`; (4) only then does the Download CV button render and preflight pass.
 
 ---
 
@@ -543,10 +564,14 @@ plans/cv/SITE_PLAN.md                   this file
 - Decorative art `aria-hidden`; mascot buttons have names ("Uul, press to read the greeting"). `lang="en"`.
 
 ### 14.3 Anti-slop checklist (for the reviewer)
-AS-1 no buzzwords: checked in 12.6. AS-2 n/a (not UMKM). AS-3 no fake proof: real metrics only, placeholders for roles and hiring mode; the "p95 < 1s" target keeps its "target" label. AS-4 specific CTAs: yes. AS-5 no live-demo CTA: none. AS-6 no purple/blue SaaS gradient, no three glass cards, no generic icon set: flat cool paper, custom Anatomy art, cards are plain white with hairlines. (The accent is blue, flat, used only for action; this is not the gradient the rule bans.) AS-7 own identity, no cross-links: yes; footer lists only GitHub, LinkedIn and email. AS-8 mascots on-model: gate in 8. AS-9 no scroll-jack, particles, parallax everywhere: none. AS-10 each animation has a job: the table's "why" column. AS-11 reduced motion, offscreen pause, keyboard, light mobile: yes per row. AS-12 no WebGL/3D: removed; none added.
+AS-1 no buzzwords: checked in 12.6. AS-2 n/a (not UMKM). AS-3 no fake proof: real metrics only, placeholders for roles, education and the CV; "10M+ users" hidden until cleared; the "p95 < 1s" target keeps its "target" label. AS-4 specific CTAs: yes. Copy has no freelance-only pricing claims. AS-5 no live-demo CTA: none. AS-6 no purple/blue SaaS gradient, no three glass cards, no generic icon set: flat cool paper, custom Anatomy art, cards are plain white with hairlines. (The accent is blue, flat, used only for action; this is not the gradient the rule bans.) AS-7 own identity, no cross-links: yes; footer lists only GitHub, LinkedIn and email. AS-8 mascots on-model: gate in 8. AS-9 no scroll-jack, particles, parallax everywhere: none. AS-10 each animation has a job: the table's "why" column. AS-11 reduced motion, offscreen pause, keyboard, light mobile: yes per row. AS-12 no WebGL/3D: removed; none added.
 
 ### 14.4 Preflight additions
-`scripts/preflight.sh` already fails on `[INSERT`, `[OWNER TO CONFIRM`, secrets, placeholders and local paths. Add: fail if `dist/index.html` contains a Download CV link whose target file is missing from `dist/`; fail if `dist/` contains the text `/bisnis`; fail if any `dist/index.html` reference points to a file that is not in `dist/`.
+`scripts/preflight.sh` already fails on `[INSERT`, `[OWNER TO CONFIRM`, secrets, placeholders and local paths in `dist/`. Add:
+- **CV approval gate (fails until the owner approves):** fail if `cv_approved` is not `true` in `content/cv/copy.yaml`; fail if `content/cv/cv.html` still contains `[OWNER TO CONFIRM` or `[INSERT`; fail if `static/cv/files/Syamsul-Huda-CV.pdf` is missing. Because a PDF is binary and the existing `grep -I` skips it, the marker check must also scan the **source** (`content/cv/cv.html`), not only `dist/`.
+- Fail if any `*.draft.pdf` or `Syamsul-Huda-CV.draft.pdf` exists under `dist/`.
+- Fail if `dist/index.html` contains a Download CV link whose target file is missing from `dist/`; fail if `dist/` contains the text `/bisnis`; fail if any `dist/index.html` reference points to a file that is not in `dist/`.
+- Fail if the proof strip contains `10M+` while `hidden: true` is set on it in `site.yaml` (guards the NDA hold).
 
 ---
 
@@ -557,21 +582,28 @@ AS-1 no buzzwords: checked in 12.6. AS-2 n/a (not UMKM). AS-3 no fake proof: rea
 - Anatomy: `anatomy/SKILL.md`, `references/craft.md`, `examples/desk-computer/` (closest). Build with `node scripts/desk-scene/build.mjs`, audit the geometry, run the line check to zero, zoom to 4× in the light theme (the site needs only light).
 - Verification commands that already exist: `make check` (vet + build), `scripts/preflight.sh`, `scripts/check-identical.sh`. Browser checks with the gstack `/browse` skill (never the Chrome MCP tools). `scripts/qa-cv.mjs` is created from `scripts/qa-bisnis.mjs`; add a `skim` mode: at 390 px and 4× CPU throttle, assert the H1, proof strip, Download CV and Email are visible and clickable within 1 s of first paint and that no text node has an opacity animation.
 - Never ship an `[INSERT ...]` or `[OWNER TO CONFIRM ...]` marker; the builder hides sections that depend on missing facts (experience, CV file) instead of showing them empty.
-- Do not re-add: Three.js, WebGL, the signal SVG, freelance pricing claims, cross-links to the other two sites.
+- Do not re-add: Three.js, WebGL, the signal SVG, freelance-only pricing or process claims, "10M+ users" before NDA clearance, cross-links to the other two sites.
 
 ---
 
-## 16. Open questions for the owner
+## 16. Owner answers and the facts still needed
 
-1. **CV file.** There is no CV PDF in the repo. Please supply `Syamsul-Huda-CV.pdf` (or tell me to generate a first draft from the repo content). The Download CV button stays hidden and preflight fails until it exists.
-2. **Hiring mode.** The site is written for freelance work ("Taking on 1–2 freelance projects", "fixed scope, fixed price", "Scope calls are free"). For recruiters, which is it: full-time roles, contract, or both? This sets the hero status line and whether the services and process blocks come back.
-3. **Experience facts.** Employers, titles and dates for the shelf's "experience" half (or confirm you want the half omitted). Nothing is invented.
-4. **Proof strip.** "p95 < 1s typical LLM endpoint target" is a target, not a measurement. Keep it, reword it ("target p95 under 1 s"), or swap in a measured number such as NDCG@10 0.808? Also confirm "10M+ users served by systems I build on" is cleared to publish under the NDA.
-5. **Three.js stage.** Confirm it is not needed. The live site does not have it; it only exists in two unpushed local commits. This plan drops it (9.2). Say so if you want it back as an opt-in "View in 3D" chunk.
-6. **Language.** English only in v1, with an Indonesian toggle as an optional step 9. Do you want it?
-7. **Zaff.** Waist-crop behind the desk's L-return at about 60% of Uul's height, always on Uul's left. OK, or do you want Zaff on the desk itself (needs a new pose and a scale change)?
-8. **WhatsApp and chat demo.** `contact.whatsapp` and `contact.chat_demo` are empty, so both stay hidden. Provide them, or leave hidden.
-9. **Poses.** GOOGLEAI_MASTER credits are out (HTTP 402); the CV runs on existing poses and fallbacks until P0 (`uul-present`, `zaff-blink`, `zaff-cheer-ground`) arrives. Any change of priority?
+### 16.1 Answered (applied in revision 2)
+Option A approved with the gate · hiring mode full-time and contract · CV draft requested (13.5) · experience will be sent · Three.js dropped, English only, p95 as a target, "10M+ users" hidden, WhatsApp and chat demo hidden, Zaff behind the desk on Uul's left.
+
+### 16.2 Facts still needed from the owner (nothing below is invented; each is a marked slot)
+**Needed to approve the CV and fill the shelf:**
+1. **Experience, one entry per role:** job title, employer, city/country (optional), start and end month and year (or "present"), and 2–4 bullets of what you owned. Use only numbers you can show. Also say **which of the five projects belong to which role**, and whether "Indonesian e-grocery marketplace (under NDA)" is an employer or a client.
+2. **Education:** degree, field, institution, years (or tell me to remove the section).
+3. **Languages spoken and levels** (or remove the section).
+4. **Contact line:** city/country and phone, or leave both out; confirm `syamsulhudauul.dev@gmail.com` is the address recruiters should use.
+5. **NDA clearance:** may "10M+ users served by systems I build on" and the phrase "products serving millions of users" be published? Until yes, both stay out of the site and the CV.
+6. **CV review:** read `content/cv/Syamsul-Huda-CV.draft.pdf` and reply "approved" or send changes (also: is two pages acceptable?). The Download CV button and the preflight gate wait for this.
+
+**Optional, improves the recruiter read:**
+7. Availability for full-time roles: start date or notice period, and whether you want to be remote-only (the hero currently says "remote · GMT+7").
+8. Any measured number for the four case studies that have none (`mcp-grpc-bridge`, `vector-db-evaluation`, `multi-agent-trading-floor`, `arabic-indonesian-rag`), if one can be shown. Until then they show text only.
+9. Poses: GOOGLEAI_MASTER credits are out (HTTP 402); the CV runs on existing poses and fallbacks until P0 (`uul-present`, `zaff-blink`, `zaff-cheer-ground`) arrives. Any change of priority?
 
 ---
 

@@ -1,0 +1,143 @@
+<!doctype html>
+<!--
+  CV source for Syamsul Huda. DRAFT for owner review.
+  Every fact below comes from content/site.yaml, content/work/*.md or the live site.
+  Anything the repo does not contain is a [OWNER TO CONFIRM ...] slot (highlighted).
+  Build the PDF:  node scripts/build-cv.mjs   (see plans/cv/SITE_PLAN.md section 13.5)
+  Draft PDF lives at content/cv/Syamsul-Huda-CV.draft.pdf and is NOT copied to dist/.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Syamsul Huda — Applied AI Engineer — CV</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm 15mm; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #131c2b; margin: 0; }
+  h1 { font-size: 22pt; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  .role { font-size: 12pt; color: #1f5fd1; margin: 2pt 0 6pt; font-weight: 600; }
+  .contact { font-size: 9pt; color: #4a5568; margin: 0 0 10pt; }
+  .contact span + span::before { content: " · "; }
+  h2 { font-size: 9pt; text-transform: uppercase; letter-spacing: 0.1em; color: #1f5fd1; border-bottom: 1px solid #d5dce5; padding-bottom: 2pt; margin: 12pt 0 6pt; }
+  p { margin: 0 0 5pt; }
+  .item { margin: 0 0 8pt; break-inside: avoid; }
+  .item h3 { font-size: 10.5pt; margin: 0; }
+  .meta { font-size: 9pt; color: #4a5568; margin: 0 0 2pt; }
+  .metrics { margin: 2pt 0 0; padding: 0; list-style: none; font-size: 9pt; }
+  .metrics li { display: inline-block; margin-right: 10pt; }
+  .metrics b { color: #131c2b; }
+  .tags { font-size: 8.5pt; color: #4a5568; margin: 2pt 0 0; }
+  .skills { margin: 0; }
+  .skills div { margin: 0 0 3pt; }
+  .skills dt { display: inline; font-weight: 600; }
+  .skills dd { display: inline; margin: 0; }
+  .todo { background: #fff3cd; outline: 1px solid #f0b955; padding: 0 2pt; }
+  .draft-banner { position: fixed; bottom: 0; right: 0; font-size: 7.5pt; color: #8a5a00; }
+  .note { font-size: 8.5pt; color: #4a5568; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Syamsul Huda</h1>
+  <p class="role">Applied AI Engineer</p>
+  <p class="contact">
+    <span>syamsulhudauul.dev@gmail.com</span>
+    <span>linkedin.com/in/syamsulhudauul</span>
+    <span>github.com/syamsulhudauul</span>
+    <span>syamsulhudauul.github.io</span>
+    <span>Remote · GMT+7</span>
+    <span class="todo">[OWNER TO CONFIRM: city/country line and phone, or leave out]</span>
+  </p>
+</header>
+
+<section>
+  <h2>Summary</h2>
+  <p>Backend and applied-AI engineer with 8+ years of experience. I build RAG pipelines, LLM agents and the Go services underneath them, for real traffic, not demos. Open to full-time roles; contract work is welcome too.</p>
+  <p class="note"><span class="todo">[OWNER TO CONFIRM: may the line "products serving millions of users" (live on the site today) be used here? Left out until cleared under the NDA.]</span></p>
+</section>
+
+<section>
+  <h2>Experience</h2>
+  <div class="item">
+    <h3><span class="todo">[OWNER TO CONFIRM: job title]</span> · <span class="todo">[OWNER TO CONFIRM: employer]</span></h3>
+    <p class="meta"><span class="todo">[OWNER TO CONFIRM: start – end dates, location]</span></p>
+    <p><span class="todo">[OWNER TO CONFIRM: 2–4 bullets of what you owned and shipped. Use only numbers you can show.]</span></p>
+  </div>
+  <div class="item">
+    <h3><span class="todo">[OWNER TO CONFIRM: previous role, add as many blocks as needed]</span></h3>
+    <p class="meta"><span class="todo">[OWNER TO CONFIRM: employer, dates]</span></p>
+  </div>
+  <p class="note">The projects below are the work the portfolio already documents; the owner decides which role each belongs to.</p>
+</section>
+
+<section>
+  <h2>Selected projects</h2>
+
+  <div class="item">
+    <h3>A conversational shopping agent wired into live commerce microservices</h3>
+    <p class="meta">Indonesian e-grocery marketplace (under NDA) · Applied AI Engineer, architecture and backend · 2025 – 2026</p>
+    <p>A chat assistant that searches a live product catalogue, manages a real cart, and streams answers token-by-token, built on Go services and MCP tool-calling rather than a chatbot bolted onto a REST API.</p>
+    <ul class="metrics">
+      <li><b>NDCG@10 0.808</b> golden-set retrieval relevance</li>
+      <li><b>28–59 ms p50</b> hybrid search engine latency</li>
+      <li><b>~73%</b> token cut via history summarization</li>
+    </ul>
+    <p class="tags">Go · gRPC · MCP · LLM tool-calling · SSE · Redis · PostgreSQL</p>
+  </div>
+
+  <div class="item">
+    <h3>Turning an entire gRPC estate into LLM tools, without writing tool code</h3>
+    <p class="meta">Indonesian e-grocery marketplace (under NDA) · Applied AI Engineer, sole author · 2025 – 2026</p>
+    <p>A dynamic MCP server that loads protobuf definitions at runtime and exposes gRPC methods as governed, access-controlled LLM tools, so onboarding a new service is configuration, not a code change.</p>
+    <p class="tags">Go · gRPC · protobuf · MCP · JSON Schema · Datadog</p>
+  </div>
+
+  <div class="item">
+    <h3>Picking a vector database by measuring, not by reading benchmarks</h3>
+    <p class="meta">Indonesian e-grocery marketplace (under NDA) · Applied AI Engineer · 2025</p>
+    <p>A head-to-head evaluation of Qdrant, ChromaDB, and PostgreSQL/pgvector on the client's own product catalogue, because vendor benchmarks are run on datasets that are nothing like yours.</p>
+    <p class="tags">Go · Qdrant · pgvector · ChromaDB · embeddings · hybrid search</p>
+  </div>
+
+  <div class="item">
+    <h3>The Trading Floor: five AI analysts that argue before they advise</h3>
+    <p class="meta">Personal project · Sole author, backend, agents, frontend · 2025 · github.com/syamsulhudauul</p>
+    <p>A multi-agent market analysis council where five specialist agents analyse a ticker independently, surface their disagreements, and a chief resolves them into one rated recommendation, streamed live to the browser.</p>
+    <p class="tags">Python · CrewAI · FastAPI · SSE · Next.js · TypeScript · multi-agent</p>
+  </div>
+
+  <div class="item">
+    <h3>RAG over mixed Arabic–Indonesian religious texts</h3>
+    <p class="meta">Majlis Tafsir Al-Qur'an (community organisation) · Sole author, ingestion, retrieval, backend, frontend · 2025</p>
+    <p>An internal knowledge assistant over a corpus that breaks most RAG defaults: right-to-left Arabic interleaved with Indonesian, in PDFs that were never designed to be parsed.</p>
+    <p class="tags">Python · RAG · embeddings · PDF extraction · FastAPI · multilingual</p>
+  </div>
+  <p class="note">Full write-ups: syamsulhudauul.github.io/work/</p>
+</section>
+
+<section>
+  <h2>Skills</h2>
+  <dl class="skills">
+    <div><dt>Languages and frameworks: </dt><dd>Go, Python, TypeScript / Next.js, FastAPI</dd></div>
+    <div><dt>Data and retrieval: </dt><dd>PostgreSQL / pgvector, Elasticsearch, Qdrant, LiteLLM, MCP</dd></div>
+    <div><dt>Platform and ops: </dt><dd>gRPC, Docker, Kubernetes, Datadog</dd></div>
+  </dl>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="item">
+    <h3><span class="todo">[OWNER TO CONFIRM: degree, field]</span> · <span class="todo">[OWNER TO CONFIRM: institution]</span></h3>
+    <p class="meta"><span class="todo">[OWNER TO CONFIRM: years] (or remove this section if you prefer)</span></p>
+  </div>
+</section>
+
+<section>
+  <h2>Languages</h2>
+  <p><span class="todo">[OWNER TO CONFIRM: spoken languages and levels, or remove]</span></p>
+</section>
+
+<div class="draft-banner">DRAFT for owner review. Remove highlighted slots and this banner before publishing.</div>
+</body>
+</html>
