@@ -63,11 +63,12 @@ type workEntry struct {
 }
 
 type enterprisePage struct {
-	Lang   string
-	Proof  []proofEntry
-	Work   []workEntry
-	IDJSON template.JS
-	ENJSON template.JS
+	Lang      string
+	Proof     []proofEntry
+	Work      []workEntry
+	PosesJSON template.JS
+	IDJSON    template.JS
+	ENJSON    template.JS
 }
 
 // renderEnterprise renders /bisnis/enterprise/ from content/bisnis/enterprise/copy.yaml and
@@ -144,7 +145,7 @@ func renderEnterprise() error {
 		return err
 	}
 	var buf bytes.Buffer
-	page := enterprisePage{Lang: c.DefaultLang, Proof: c.Proof, Work: c.Work, IDJSON: template.JS(idJSON), ENJSON: template.JS(enJSON)}
+	page := enterprisePage{Lang: c.DefaultLang, PosesJSON: template.JS(posesJSON()), Proof: c.Proof, Work: c.Work, IDJSON: template.JS(idJSON), ENJSON: template.JS(enJSON)}
 	if err := tmpl.ExecuteTemplate(&buf, "layout.html", page); err != nil {
 		return fmt.Errorf("render enterprise: %w", err)
 	}
@@ -189,6 +190,19 @@ func mailtoURL(email string, text map[string]any, titleKey string) (template.URL
 		subject = strings.ReplaceAll(tpl, "{name}", name)
 	}
 	return template.URL("mailto:" + email + "?subject=" + urlEncode(subject) + "&body=" + urlEncode(body)), nil
+}
+
+// posesJSON returns mascot-poses.json compacted for embedding in the page, or an empty object when it is missing.
+func posesJSON() []byte {
+	b, err := os.ReadFile(enterprisePosesFile)
+	if err != nil {
+		return []byte("{}")
+	}
+	var out bytes.Buffer
+	if json.Compact(&out, b) != nil {
+		return []byte("{}")
+	}
+	return out.Bytes()
 }
 
 // reportEnterprisePoses prints the Enterprise mascot states still on a stand-in (plan 7.3).

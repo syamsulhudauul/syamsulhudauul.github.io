@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js")</script>
   <title>{{t "meta.og"}} | Syamsul Huda</title>
   <meta name="description" content="{{t "meta.description"}}">
   <link rel="canonical" href="https://syamsulhudauul.github.io/bisnis/enterprise/">
@@ -41,8 +42,10 @@
 {{template "08-contact.html" .}}
   </main>
 {{template "09-footer.html" .}}
+  <script type="application/json" id="poses">{{.PosesJSON}}</script>
   <script type="application/json" id="copy-id">{{.IDJSON}}</script>
   <script type="application/json" id="copy-en">{{.ENJSON}}</script>
   <script src="/bisnis/enterprise/js/core.js" defer></script>
+  <script src="/bisnis/enterprise/js/mascot.js" defer></script>
 </body>
 </html>

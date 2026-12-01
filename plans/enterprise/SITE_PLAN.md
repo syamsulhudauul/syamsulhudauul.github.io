@@ -22,6 +22,9 @@ Checked against `anti-slop-web` (rules cited as AS-n), format and lessons taken 
 5. **Engineering work:** left out. `work: []`, S4 is not rendered (the template stays behind `{{ if .Work }}`). The proof list is empty and S5 is hidden. Supersedes 0.2 item 4, 12.4 and 17.3.
 6. **Contact:** email only. Wann's speech bubbles are short and factual (section 6.4 and 12.2 stand). The glass-cube hero image is retired into `archive/bisnis-enterprise-2026-12/` (moved, not deleted). The example request stays "a refund above the auto-approve limit".
 
+7. **Zaff** may appear on the Enterprise site as a cameo with Uul on the cream contact card (S8), never on the deep-green stage. Small, quiet role: idle breath, a cheer on the CTA click. It must not upstage Uul or Wann. Supersedes the casting table's "Zaff: not on this site" and the S8 description below, which now reads: Uul and Zaff on one widened cream card (Zaff waist crop left, bottoms aligned), Wann beside it on the band.
+8. **Pose art:** Wann `block`, `approve`, `rest`, `present` stay on idle stand-ins (no new art soon); the faint grain on `greet`, `point`, `hold` is accepted for launch.
+
 Pose art status: the Wann package `2026-12-01-enterprise-wann-poses` delivered `idle, blink, greet-1, greet-2, point, hold, inspect, mark`. `block, approve, rest, present` are missing until credits return and are flagged `fallback: true` in `mascot-poses.json`.
 
 ### 0.1 Binding owner rules (from the brief)
@@ -292,7 +295,7 @@ The hero shows the assembled cabinet as a **poster** WebP; the scene SVG is fetc
 |---|---|---|---|
 | **Wann** (robot: side antennae with mint ear discs, thick mint collar, mint chest plate with one round button, black-warm visor with **two vertical bar eyes and no mouth**, mint gloves and hover ring, body warm white `#F3EFE4`, no legs) | **The lead and guide.** Greets, narrates the system, reacts to the request, holds the token | S1, S2, S6 (small), S8 | `idle blink greet point inspect hold block approve rest` |
 | **Uul** (navy hoodie `#3F4863`, friendly) | **The consultant.** Appears when the page turns from "how the system works" to "work with me" | S8 (and an optional small peek in S6 step 1) | `idle point relief` (all exist) |
-| Zaff | not on this site | | |
+| **Zaff** (added 2026-12-01 by owner decision) | **Quiet cameo.** Sits on the cream contact card, left of Uul, never on the deep stage where Wann leads, never in the hero or S2. | S8 only | `idle` (slow breath, no blink), `cheer` once when the contact CTA is clicked. Uses the existing waist crops `zaff-idle-waist`, `zaff-cheer-waist` (704x300, subject centred, chin-anchored cheer) from `2026-12-01-umkm-counter-poses/zaff/`; `think` and `greet` exist but are not used. |
 
 On-model rules (AS-8): Wann's identity is silhouette, then face, then palette, then details (from the trio `GUIDE.md`): two side antennae with discs, thick mint collar, button chest plate, bar eyes, **no mouth, no grille, no cat ears**; proportions head ≈ 45%, arms ≈ 25%, ring ≈ 8%. Uul's proportions as UMKM (head ≈ 38%). Reject ghosting, pink or coloured matte, rough cut-outs, jumping proportions, pops between frames.
 

@@ -10,18 +10,28 @@
 .foot { padding-block: 28px; font-size: .9375rem; color: var(--muted); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
-/* contact band: Uul (the consultant) on a cream card, Wann beside it on the deep band holding the gold token */
+/* contact band: Uul and Zaff on a cream card (Uul leads, Zaff small and quiet), Wann beside it on the deep band holding the gold token */
 .contact-in { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .contact-cast { position: relative; min-height: 340px; }
-.uul-card { position: absolute; right: 0; bottom: 0; width: 54%; aspect-ratio: 1 / 1.12; background: var(--cream-ink); border-radius: var(--r-stage); overflow: hidden; }
-.uul-card img { position: absolute; left: 12%; bottom: 0; width: 76%; height: auto; }
-.contact .wann-contact { --wann-w: 52%; left: 0; bottom: 0; }
-.contact .token { position: absolute; z-index: 2; left: 43%; top: 53%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--gold); box-shadow: inset -2px -2px 0 rgba(122, 82, 16, .35); }
-.contact .bubble-uul { right: 6%; top: 8%; color: var(--uul-navy); left: auto; z-index: 4; }
+.uul-card { position: absolute; right: 0; bottom: 0; width: 64%; aspect-ratio: 1.3 / 1; background: var(--cream-ink); border-radius: var(--r-stage); overflow: hidden; }
+.uul-card .uul { position: absolute; right: 5%; bottom: 0; width: 40%; }
+.uul-card .uul img.base { display: block; width: 100%; height: auto; }
+.uul-card .zaff { position: absolute; left: 4%; bottom: 0; width: 44%; aspect-ratio: 310 / 300; overflow: hidden; }
+.zaff .crop { position: absolute; left: calc(-200 / 310 * 100%); top: 0; width: calc(704 / 310 * 100%); aspect-ratio: 704 / 300; }
+.zaff img { display: block; width: 100%; height: auto; }
+.zaff.is-live .crop { animation: breathe 5s var(--ease-inout) infinite; }
+@keyframes breathe { 50% { transform: translateY(-1.5px); } }
+.uul.is-live img.base { animation: breathe 5s var(--ease-inout) infinite -.9s; }
+.contact .wann-contact { --wann-w: 35%; left: 0; bottom: 0; }
+.contact .token { position: absolute; z-index: 2; left: 45.5%; top: 55%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--gold); box-shadow: inset -2px -2px 0 rgba(122, 82, 16, .35); }
+.contact .bubble-uul { right: 3%; top: 8%; color: var(--uul-navy); left: auto; z-index: 4; }
 .contact .bubble-uul::after { right: 22px; bottom: -6px; }
 .contact .contact-cast > .bubble-wann { left: 2%; top: 4%; }
 .contact .contact-cast > .bubble-wann::after { left: 28px; bottom: -6px; }
+.btn.ring { animation: ring 900ms var(--ease-out) 1; }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(245, 211, 139, .9); } 60% { box-shadow: 0 0 0 7px rgba(245, 211, 139, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 211, 139, 0); } }
 @media (max-width: 760px) {
   .contact-in { grid-template-columns: minmax(0, 1fr); }
   .contact-cast { min-height: 320px; max-width: 460px; }
 }
+@media (prefers-reduced-motion: reduce) { .zaff.is-live .crop, .uul.is-live img.base, .btn.ring { animation: none; } }

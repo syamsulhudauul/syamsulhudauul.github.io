@@ -7,6 +7,10 @@
   const key = 'preferred_lang';
   const buttons = document.querySelectorAll('[data-lang]');
 
+  const listeners = [];
+  // Ent: small bridge for the stage scripts: current language text and a hook for language changes
+  window.Ent = { lang: () => document.documentElement.lang, t: k => (copy[document.documentElement.lang] || copy.en)[k], onLang: fn => listeners.push(fn) };
+
   const mailto = (text, titleKey) => {
     const subject = titleKey ? text['svc.link.subject'].replace('{name}', text[titleKey]) : text['brief.subject'];
     return 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text['brief.body']);
@@ -26,6 +30,7 @@
     });
     document.querySelectorAll('[data-mailto]').forEach(a => { a.href = mailto(text, a.dataset.mailto); });
     buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    listeners.forEach(fn => fn(lang));
   }
 
   buttons.forEach(b => b.addEventListener('click', () => {

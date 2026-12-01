@@ -1,24 +1,117 @@
 {
-  "_source": "Wann: GOOGLEAI_MASTER 2026-12-01-enterprise-wann-poses (dist-package/characters/googleai-master), sprites/*.webp copied unchanged. Canvas 480x416, body axis x=240, hover-ring bottom y=398, so one CSS anchor serves every pose. Uul: GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses uul/*.webp (full sprites, 276x320, baseline 313), copied unchanged into static/art/enterprise/uul/. fallback:true marks a state with no real pose yet: block, approve, rest and present wait for image credits; until then the page uses the stand-in named in 'standIn' (plan 7.3).",
+  "_source": "Wann: GOOGLEAI_MASTER 2026-12-01-enterprise-wann-poses (dist-package/characters/googleai-master), sprites/*.webp copied unchanged. Canvas 480x416, body axis x=240, hover-ring bottom y=398, so one CSS anchor serves every pose. Uul: GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses uul/*.webp (full sprites, 276x320, baseline 313), copied unchanged into static/art/enterprise/uul/. fallback:true marks a state with no real pose yet: block, approve, rest and present wait for image credits; until then the page uses the stand-in named in 'standIn' (plan 7.3). Zaff: the same umkm-counter-poses package, zaff/*-waist.webp copied unchanged (704x300 waist crops, subject centred, chin-anchored cheer). Zaff appears only on the cream contact card; think and greet exist in the package but are not used here.",
   "_package": "googleai-master/2026-12-01-enterprise-wann-poses; googleai-master/2026-12-01-umkm-counter-poses",
-  "_canvas": { "wann": { "w": 480, "h": 416, "axisX": 240, "ringBottomY": 398 }, "uul": { "w": 276, "h": 320, "baselineY": 313 } },
+  "_canvas": {
+    "wann": {
+      "w": 480,
+      "h": 416,
+      "axisX": 240,
+      "ringBottomY": 398
+    },
+    "uul": {
+      "w": 276,
+      "h": 320,
+      "baselineY": 313
+    },
+    "zaff": {
+      "w": 704,
+      "h": 300,
+      "cropX": [
+        200,
+        510
+      ]
+    }
+  },
   "wann": {
-    "idle":    { "src": "/static/art/enterprise/wann/wann-idle.webp",    "fallback": false },
-    "blink":   { "src": "/static/art/enterprise/wann/wann-blink.webp",   "fallback": false },
-    "greet-1": { "src": "/static/art/enterprise/wann/wann-greet-1.webp", "fallback": false },
-    "greet-2": { "src": "/static/art/enterprise/wann/wann-greet-2.webp", "fallback": false },
-    "point":   { "src": "/static/art/enterprise/wann/wann-point.webp",   "fallback": false },
-    "hold":    { "src": "/static/art/enterprise/wann/wann-hold.webp",    "fallback": false },
-    "inspect": { "src": "/static/art/enterprise/wann/wann-inspect.webp", "fallback": false, "note": "derived on CPU from idle (rotated 8 deg, bar eyes at 70%), not a rendered pose" },
-    "mark":    { "src": "/static/art/enterprise/wann/wann-mark.webp",    "fallback": false, "w": 192, "h": 192 },
-    "block":   { "src": "/static/art/enterprise/wann/wann-idle.webp",    "fallback": true, "standIn": "idle + stop-bar overlay at the gate" },
-    "approve": { "src": "/static/art/enterprise/wann/wann-idle.webp",    "fallback": true, "standIn": "idle" },
-    "rest":    { "src": "/static/art/enterprise/wann/wann-idle.webp",    "fallback": true, "standIn": "idle" },
-    "present": { "src": "/static/art/enterprise/wann/wann-idle.webp",    "fallback": true, "standIn": "idle" }
+    "idle": {
+      "src": "/static/art/enterprise/wann/wann-idle.webp",
+      "fallback": false
+    },
+    "blink": {
+      "src": "/static/art/enterprise/wann/wann-blink.webp",
+      "fallback": false
+    },
+    "greet-1": {
+      "src": "/static/art/enterprise/wann/wann-greet-1.webp",
+      "fallback": false
+    },
+    "greet-2": {
+      "src": "/static/art/enterprise/wann/wann-greet-2.webp",
+      "fallback": false
+    },
+    "point": {
+      "src": "/static/art/enterprise/wann/wann-point.webp",
+      "fallback": false
+    },
+    "hold": {
+      "src": "/static/art/enterprise/wann/wann-hold.webp",
+      "fallback": false
+    },
+    "inspect": {
+      "src": "/static/art/enterprise/wann/wann-inspect.webp",
+      "fallback": false,
+      "note": "derived on CPU from idle (rotated 8 deg, bar eyes at 70%), not a rendered pose"
+    },
+    "mark": {
+      "src": "/static/art/enterprise/wann/wann-mark.webp",
+      "fallback": false,
+      "w": 192,
+      "h": 192
+    },
+    "block": {
+      "src": "/static/art/enterprise/wann/wann-idle.webp",
+      "fallback": true,
+      "standIn": "idle + a small cream palm bar over the right glove (overlay) and a 2 deg lean"
+    },
+    "approve": {
+      "src": "/static/art/enterprise/wann/wann-idle.webp",
+      "fallback": true,
+      "standIn": "idle + a 2 deg nod (CSS, 140 ms, returns)"
+    },
+    "rest": {
+      "src": "/static/art/enterprise/wann/wann-idle.webp",
+      "fallback": true,
+      "standIn": "idle + 1 deg tilt and 1 px settle (CSS)"
+    },
+    "present": {
+      "src": "/static/art/enterprise/wann/wann-idle.webp",
+      "fallback": true,
+      "standIn": "idle (not used on the page)"
+    }
   },
   "uul": {
-    "idle":   { "src": "/static/art/enterprise/uul/uul-idle.webp",   "w": 276, "h": 320, "fallback": false },
-    "point":  { "src": "/static/art/enterprise/uul/uul-point.webp",  "w": 276, "h": 320, "fallback": false },
-    "relief": { "src": "/static/art/enterprise/uul/uul-relief.webp", "w": 276, "h": 320, "fallback": false }
+    "idle": {
+      "src": "/static/art/enterprise/uul/uul-idle.webp",
+      "w": 276,
+      "h": 320,
+      "fallback": false
+    },
+    "point": {
+      "src": "/static/art/enterprise/uul/uul-point.webp",
+      "w": 276,
+      "h": 320,
+      "fallback": false
+    },
+    "relief": {
+      "src": "/static/art/enterprise/uul/uul-relief.webp",
+      "w": 276,
+      "h": 320,
+      "fallback": false
+    }
+  },
+  "zaff": {
+    "idle": {
+      "src": "/static/art/enterprise/zaff/zaff-idle-waist.webp",
+      "w": 704,
+      "h": 300,
+      "fallback": false
+    },
+    "cheer": {
+      "src": "/static/art/enterprise/zaff/zaff-cheer-waist.webp",
+      "w": 704,
+      "h": 300,
+      "fallback": false,
+      "note": "chin-anchored: swaps over idle on the same crop, never a different scale"
+    }
   }
 }
