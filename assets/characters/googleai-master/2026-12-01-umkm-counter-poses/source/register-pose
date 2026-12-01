@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+"""register-pose — fit a new pose onto the site's sprite canvas and baseline.
+
+  register-pose pose.png --char uul --out out/uul-point.webp
+  register-pose --batch plan.json
+
+Registration is by head width (stable when an arm moves) plus the feet baseline,
+so a pointing arm cannot change the character's apparent size.
+"""
+import argparse
+import json
+import pathlib
+import sys
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+TARGETS = {
+    "uul":  {"canvas": (276, 320), "head": 147.0, "baseline": 313, "cx": 145.5,
+             "waist": 216, "chroma": False},
+    "zaff": {"canvas": (704, 384), "head": 144.4, "baseline": 360, "cx": 351.5,
+             "waist": 300, "chroma": True},
+}
+
+
+def silhouette(im, chroma_only=False):
+    a = np.asarray(im.convert("RGBA")).astype(np.float32)
+    if chroma_only:
+        m = a[..., :3].max(2) - a[..., :3].min(2) > 45
+    else:
+        m = a[..., 3] > 32
+    return ndimage.binary_opening(m, np.ones((3, 3)))
+
+
+def head_width(im, chroma_only):
+    m = silhouette(im, chroma_only)
+    ys, _ = np.where(m)
+    h = ys.max() - ys.min() + 1
+    band = m[ys.min() + int(h * 0.08): ys.min() + int(h * 0.26)]
+    return float(np.percentile(band.sum(1), 80))
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("pose", nargs="?")
+    ap.add_argument("--char", choices=["uul", "zaff"], required=True)
+    ap.add_argument("--name", default=None)
+    ap.add_argument("--outdir", default=".")
+    ap.add_argument("--anchor", choices=["feet", "head"], default="feet")
+    ap.add_argument("--head-bottom", type=int, default=0, help="target y for the chin line when --anchor head")
+    args = ap.parse_args(argv)
+
+    t = TARGETS[args.char]
+    im = Image.open(args.pose).convert("RGBA")
+    s = t["head"] / head_width(im, t["chroma"])
+    im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+
+    m = silhouette(im, t["chroma"])
+    ys, xs = np.where(m)
+    cx = (xs.min() + xs.max()) / 2
+    bottom = ys.max()
+
+    W, H = t["canvas"]
+    canvas = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if args.anchor == "head":
+        ys2, _ = np.where(m)
+        h2 = ys2.max() - ys2.min() + 1
+        headband = m[ys2.min():ys2.min() + int(h2 * 0.30)]
+        hy = np.where(headband.any(1))[0]
+        chin = ys2.min() + hy.max()
+        dy = args.head_bottom - chin
+        canvas.alpha_composite(im, (round(t["cx"] - cx), dy))
+    else:
+        canvas.alpha_composite(im, (round(t["cx"] - cx), round(t["baseline"] - bottom)))
+
+    out = pathlib.Path(args.outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    name = args.name or pathlib.Path(args.pose).stem.replace("-magenta", "")
+    canvas.save(out / f"{args.char}-{name}.webp", quality=92, method=6)
+    canvas.save(out / f"{args.char}-{name}.png", optimize=True)
+
+    # waist-up crop: same width, bottom of the crop is the waist line
+    waist = t["waist"]
+    canvas.crop((0, 0, W, waist)).save(out / f"{args.char}-{name}-waist.webp", quality=92, method=6)
+    canvas.crop((0, 0, W, waist)).save(out / f"{args.char}-{name}-waist.png", optimize=True)
+
+    print(f"{args.char}-{name}: head {head_width(im, t['chroma']):.1f}px "
+          f"(target {t['head']}), baseline {t['baseline']}, canvas {W}x{H}, waist {waist}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))
