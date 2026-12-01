@@ -59,10 +59,13 @@
   load(); // counter-boot.js only loads this file once the stage is within 600 px of the viewport
 
   // ---- geometry: viewBox units -> stage pixels (the svg uses "slice", so it can crop on phones) ------
+  // cached: only the stage's size matters, and it changes only on resize (reading layout per bubble is slow on phones)
+  let geoCache = null;
   const geo = () => {
-    const r = stage.getBoundingClientRect();
-    const s = Math.max(r.width / VB[0], r.height / VB[1]);
-    return { s, ox: (r.width - VB[0] * s) / 2, oy: (r.height - VB[1] * s) / 2, w: r.width, h: r.height };
+    if (geoCache) return geoCache;
+    const w = stage.clientWidth; const h = stage.clientHeight;
+    const s = Math.max(w / VB[0], h / VB[1]);
+    return (geoCache = { s, ox: (w - VB[0] * s) / 2, oy: (h - VB[1] * s) / 2, w, h });
   };
   const px = (x, y) => { const g = geo(); return [g.ox + x * g.s, g.oy + y * g.s]; };
 
@@ -283,7 +286,8 @@
     // desktop: the beat under the middle of the viewport drives the scene (native scroll, nothing intercepted)
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver(entries => {
-        if (phone.matches) return;
+        // a manual tap, key press or tab hands control to the reader until they press Ulang
+        if (phone.matches || touched) return;
         entries.forEach(e => { if (e.isIntersecting) setBeat(+e.target.dataset.beat); });
       }, { rootMargin: '-45% 0px -45% 0px' });
       beatEls.forEach(li => io.observe(li));
@@ -328,9 +332,9 @@
     buildOverlay();
     controls.hidden = false;
     controls.querySelector('[data-act=sort]').addEventListener('click', () => { touched = true; dispatch({ type: 'sort' }); });
-    controls.querySelector('[data-act=reset]').addEventListener('click', () => { touched = true; svg.querySelectorAll('.cs-tab').forEach(t => t.classList.remove('is-filled')); bubbles.forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.hidden = true; b._flying = false; }); setBadge(0); dispatch({ type: 'reset' }); });
+    controls.querySelector('[data-act=reset]').addEventListener('click', () => { touched = false; svg.querySelectorAll('.cs-tab').forEach(t => t.classList.remove('is-filled')); bubbles.forEach(b => { b.getAnimations().forEach(a => a.cancel()); b.hidden = true; b._flying = false; }); setBadge(0); dispatch({ type: 'reset' }); });
     initBeats();
-    new ResizeObserver(layout).observe(stage);
+    new ResizeObserver(() => { geoCache = null; layout(); }).observe(stage);
     Umkm.onLang(() => { layout(); ensureBubbles(); render(false); });
     Umkm.onLive((frame, on) => {
       if (frame !== stage) return;

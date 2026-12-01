@@ -26,7 +26,7 @@ body .container { max-width: 1140px; }
 .site-links a { font-size: .875rem; }
 .site-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .lang-toggle { border-width: 1px; box-shadow: none; }
-.lang-btn { min-height: 36px; }
+.lang-btn { min-height: 44px; }
 .lang-btn + .lang-btn { border-left-width: 1px; }
 .hero { padding: 4px 0 clamp(18px, 3vw, 32px); }
 .shop-hero {

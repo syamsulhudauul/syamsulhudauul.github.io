@@ -78,10 +78,11 @@
 }
 @media (max-width: 840px) {
   .counter-stage-wrap { position: static; }
-  .counter-beats li { display: none; }
-  .counter-beats li.is-active { display: block; }
-  .counter:not(.has-beat) .counter-beats li:first-child { display: block; }
-  .counter:not(.is-tabs) .counter-beats li { display: block; }
+  /* tab mode: the three beats share one grid cell, so swapping them never changes the page height (CLS 0) */
+  .counter.is-tabs .counter-beats { display: grid; }
+  .counter.is-tabs .counter-beats li { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity 150ms ease-out, visibility 0s 150ms; }
+  .counter.is-tabs .counter-beats li.is-active,
+  .counter.is-tabs:not(.has-beat) .counter-beats li:first-child { opacity: 1; visibility: visible; transition-delay: 0s; }
 }
 /* entrance: awning drops, props rise (once, when the stage first comes on screen) */
 @media (prefers-reduced-motion: no-preference) {
