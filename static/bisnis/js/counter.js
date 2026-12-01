@@ -112,27 +112,66 @@
     // dashboard "dobel" chip sits at the third row
     const row = anchors.dashRows[3];
     const [dx, dy] = px(row.x, row.y);
-    dobelEl.style.transform = `translate(${dx + row.w * g.s * 0.3}px, ${dy}px)`;
+    // the label sits just above the laptop lid, where no bubble can cover it
+    const top = px(anchors.dashRows[0].x, anchors.dashRows[0].y);
+    dobelEl.style.transform = `translate(${top[0]}px, ${top[1] - 22 * g.s * 1.4}px)`;
+    // speech bubbles: Uul's sits above his head, Zaff's to the right of hers (away from Uul), never over a face
     ['uul', 'zaff'].forEach(who => {
       const a = anchors[who + 'Stand'];
-      const [sx, sy] = px(a.x + (who === 'zaff' ? a.w * 0.2 : -a.w * 0.12), a.y - a.h * (who === 'zaff' ? 0.8 : 0.95));
-      speechEls[who].style.transform = `translate(${sx}px, ${sy}px)`;
+      const left = who === 'zaff';
+      const [sx, sy] = px(a.x + (left ? a.w * 0.1 : -a.w * 0.1), a.y - a.h * (left ? 0.78 : 1.0));
+      const room = left ? g.w - sx - 6 : Math.min(sx, g.w - sx) * 2 - 12;
+      speechEls[who].style.maxWidth = Math.max(110, Math.min(room, 230)) + 'px';
+      speechEls[who].style.transform = `translate(${Math.max(6, sx)}px, ${Math.max(40, sy)}px)`;
     });
-    stage.style.setProperty('--cs-font', Math.max(10, Math.min(13, g.w / 62)).toFixed(1) + 'px');
+    stage.style.setProperty('--cs-font', Math.max(11, Math.min(13, g.w / 56)).toFixed(1) + 'px');
+    pileCache = null;
     placeBubbles();
   }
 
-  // resting spots of the pile, as fractions of the pile zone (fixed, so the pile looks the same every time)
-  const SPOTS = [[-0.55, 0.2, -4], [-0.1, -0.15, 3], [0.38, 0.28, -2], [0.55, -0.2, 4], [-0.3, 0.75, -3]];
-  function pileXY(i) {
+  // The pile: bubbles are measured, then set in two staggered rows on the counter top, below both mascots'
+  // faces. Neighbours never overlap; the second row tucks under the first by a few pixels at the corners only,
+  // so every bubble's text stays readable and the pile still looks piled. Cached until a resize or a language change.
+  const TILT = [-3, 2.5, -2, 3, -2.5];
+  let pileCache = null;
+  function layoutPile() {
+    if (pileCache) return pileCache;
+    ensureBubbles();
+    const g = geo();
     const zs = anchors.pileZone.corners;
     const xs = zs.map(p => p[0]); const ys = zs.map(p => p[1]);
-    const cx = (Math.min(...xs) + Math.max(...xs)) / 2; const cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-    const w = Math.max(...xs) - Math.min(...xs); const h = Math.max(...ys) - Math.min(...ys);
-    const [fx, fy, rot] = SPOTS[i % SPOTS.length];
-    const [x, y] = px(cx + fx * w * 1.9, cy + fy * h * 1.1 + 18);
-    return { x, y, rot };
+    const [cx, cyTop] = px((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2);
+    // both waist lines: nothing may sit above them or it would cover a face
+    const waist = Math.max(...['uul', 'zaff'].map(w => px(anchors[w + 'Stand'].x, anchors[w + 'Stand'].y)[1]));
+    const size = bubbles.map(b => {
+      const wasHidden = b.hidden;
+      if (wasHidden) { b.style.visibility = 'hidden'; b.hidden = false; }
+      const r = [b.offsetWidth, b.offsetHeight];
+      if (wasHidden) { b.hidden = true; b.style.visibility = ''; }
+      return r;
+    });
+    const rows = [[0, 1, 2], [3, 4]].map(r => r.filter(i => i < bubbles.length));
+    const GAP = 6;
+    // on wide stages the pile stays left of the laptop, so the dashboard and its duplicate mark stay visible
+    const dash = anchors.dashRows[0];
+    const limit = g.w > 520 ? Math.min(g.w - 6, px(dash.x, dash.y)[0] - (dash.w * g.s) / 2 + 14) : g.w - 6;
+    const out = [];
+    let y = Math.max(cyTop - 6, waist + 10);
+    rows.forEach((row, ri) => {
+      const total = row.reduce((n, i) => n + size[i][0], 0) + GAP * (row.length - 1);
+      const rowH = Math.max(...row.map(i => size[i][1]));
+      let x = cx - total / 2 + (ri ? size[row[0]][0] * 0.35 : 0); // row 2 sits off-centre, under the gaps
+      x = Math.max(6, Math.min(x, limit - total));
+      row.forEach((i, k) => {
+        const [w, h] = size[i];
+        out[i] = { x: x + w / 2, y: y + rowH / 2 + (k % 2 ? 4 : -2), rot: TILT[i % TILT.length] };
+        x += w + GAP;
+      });
+      y += rowH - 3; // tuck 3 px under the row above
+    });
+    return (pileCache = out);
   }
+  const pileXY = i => layoutPile()[i];
   function ensureBubbles() {
     const chats = Umkm.raw('sceneChats') || [];
     const overlay = stage.querySelector('.counter-overlay');

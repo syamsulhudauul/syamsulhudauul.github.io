@@ -18,8 +18,18 @@
 }
 @keyframes cta-pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06); } }
 @media (max-width: 840px) {
-  .cta { grid-template-columns: minmax(0, 1fr); }
-  .cta-cast { min-height: 200px; }
+  /* Uul points to his right, so on phones he stands in the same row as the button, on its left: the pointing
+     arm lands on the button. The copy block dissolves into the grid (display: contents) to make that row. */
+  .cta { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "h h" "p p" "cast btn" "note note"; gap: 12px 14px; align-items: center; }
+  .cta-copy { display: contents; }
+  .cta-copy h2 { grid-area: h; margin: 0; }
+  .cta-copy p:not(.cta-note) { grid-area: p; margin: 0; }
+  .cta-copy .btn { grid-area: btn; align-self: center; text-align: center; justify-content: center; }
+  .cta-copy .cta-note { grid-area: note; margin: 4px 0 0; }
+  .cta-cast { grid-area: cast; min-height: 0; width: 118px; justify-content: flex-start; }
+  .cta-uul { width: 100%; }
+  .cta-zaff { left: -22px; right: auto; width: 82%; bottom: -4px; }
+  .cta-uul { position: relative; z-index: 1; }
 }
 .site-foot { padding: 18px 0 32px; text-align: center; font-size: .875rem; color: var(--muted); }
 .site-foot p { margin: 0; }
