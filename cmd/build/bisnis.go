@@ -8,6 +8,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -104,6 +105,8 @@ func renderBisnis() error {
 		return fmt.Errorf("parse bisnis templates: %w", err)
 	}
 
+	reportFallbackPoses()
+
 	// json.Marshal escapes <, > and & as < etc., so the JSON is safe inside <script>.
 	idJSON, err := json.Marshal(c.ID)
 	if err != nil {
@@ -142,4 +145,40 @@ func sameKeys(a, b map[string]any) error {
 		return fmt.Errorf("id and en keys differ, missing: %v", missing)
 	}
 	return nil
+}
+
+// reportFallbackPoses prints the mascot states still standing in for a real pose (plan 7.3), so the
+// owner can see what is outstanding. Nothing fails: a missing or odd file only skips the report.
+func reportFallbackPoses() {
+	b, err := os.ReadFile("static/bisnis/mascot-poses.json")
+	if err != nil {
+		return
+	}
+	var poses map[string]json.RawMessage
+	if json.Unmarshal(b, &poses) != nil {
+		return
+	}
+	var left []string
+	for who, raw := range poses {
+		if strings.HasPrefix(who, "_") {
+			continue
+		}
+		var states map[string]struct {
+			Fallback bool `json:"fallback"`
+		}
+		if json.Unmarshal(raw, &states) != nil {
+			continue
+		}
+		for state, def := range states {
+			if def.Fallback {
+				left = append(left, who+"."+state)
+			}
+		}
+	}
+	sort.Strings(left)
+	if len(left) == 0 {
+		fmt.Println("mascot poses: every state uses a real pose (none on fallback)")
+		return
+	}
+	fmt.Printf("mascot poses still on a fallback: %s\n", strings.Join(left, ", "))
 }
