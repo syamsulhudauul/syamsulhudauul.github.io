@@ -6,6 +6,8 @@ import (
 	"html/template"
 	"os"
 	"path/filepath"
+	"regexp"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -61,6 +63,8 @@ type cvPage struct {
 	Experience  []cvRole
 	Education   []cvDegree
 	StackGroups []stackGroup
+	// Desk is the inlined desk illustration: the base scene with the props laid into its layers (static composite).
+	Desk template.HTML
 	// CVHref is the Download CV target and CVHint its "PDF · 120 KB" label. Empty CVHref means the button is not rendered.
 	CVHref string
 	CVHint string
@@ -130,6 +134,12 @@ func renderCV(home pageData) error {
 		}
 	}
 
+	desk, err := deskScene()
+	if err != nil {
+		return err
+	}
+	page.Desk = desk
+
 	var buf bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&buf, "layout.html", page); err != nil {
 		return fmt.Errorf("render cv home: %w", err)
@@ -169,4 +179,38 @@ func sameStack(flat []string, groups []stackGroup) error {
 		}
 	}
 	return nil
+}
+
+const (
+	deskBaseFile  = "static/cv/scene/desk-base.svg"
+	deskPropsFile = "static/cv/scene/desk-props.svg"
+)
+
+var propsGroups = regexp.MustCompile(`(?s)<g data-layer="back">(.*)</g><g data-layer="front">(.*)</g></svg>\s*$`)
+
+// deskScene returns desk-base.svg with desk-props.svg laid into its back and front layers. The static
+// composite of build step 4 has no motion, so the props are inlined; a later step loads them on idle.
+// Both files come from scripts/desk-scene/build.mjs, which solved one painter's order for the two.
+func deskScene() (template.HTML, error) {
+	base, err := os.ReadFile(deskBaseFile)
+	if err != nil {
+		return "", err
+	}
+	props, err := os.ReadFile(deskPropsFile)
+	if err != nil {
+		return "", err
+	}
+	m := propsGroups.FindSubmatch(props)
+	if m == nil {
+		return "", fmt.Errorf("%s: no back and front groups", deskPropsFile)
+	}
+	svg := string(base)
+	const mascots = `</g><g data-layer="mascots">`
+	const frontEnd = `</g></g></svg>`
+	if strings.Count(svg, mascots) != 1 || !strings.HasSuffix(svg, frontEnd) {
+		return "", fmt.Errorf("%s: layer markers not found", deskBaseFile)
+	}
+	svg = strings.Replace(svg, mascots, string(m[1])+mascots, 1)
+	svg = svg[:len(svg)-len(frontEnd)] + string(m[2]) + frontEnd
+	return template.HTML(svg), nil
 }

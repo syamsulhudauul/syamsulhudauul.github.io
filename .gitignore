@@ -11,3 +11,4 @@ node_modules/
 .gstack/
 scripts/counter-scene/check.html
 scripts/control-scene/check.html
+scripts/desk-scene/check.html

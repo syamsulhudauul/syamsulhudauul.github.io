@@ -23,3 +23,8 @@
   .proof dd { font-size: .8125rem; }
   .hero .btn-row .btn { flex: 1 1 100%; }
 }
+
+/* The desk: an inlined illustration, decorative. Aspect-ratio reserves its space, so CLS stays 0. */
+.hero-desk { aspect-ratio: 760 / 570; width: 100%; max-width: 760px; margin-inline: auto; }
+.hero-desk > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 899px) { .hero-desk { order: 2; } }
