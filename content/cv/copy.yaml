@@ -4,16 +4,14 @@
 
 # CV approval gate (plan 13.5, 14.4). The Download CV button renders only when this is true AND
 # the file named in cv_file exists. preflight.sh fails until both hold.
-cv_approved: false
-cv_file: ""
+cv_approved: true
+cv_file: cv/files/Syamsul-Huda-CV.pdf
 
 # One entry per role: title, employer, place, start, end, summary.
-# Facts come from /Users/syamsulhudauul/job_grind/cv (data/cv.yaml, GLOBAL CV UUL 2025.pdf). The current role is
-# anonymised like the case studies: whether it was an employer or a client is unresolved in the sources, and the
-# owner has not cleared naming the company, so the label carries neither word. Reported to the owner, see the commit.
+# Facts come from the owner's CV material (job_grind/cv), decided and approved by the owner on 2026-12-02.
 experience:
-  - title: Senior AI Engineer (R&D)
-    employer: Indonesian e-grocery marketplace (under NDA)
+  - title: Senior R&D Engineer (AI)
+    employer: Astronauts.id (Astro)
     start: Nov 2025
     end: Present
     summary: >-

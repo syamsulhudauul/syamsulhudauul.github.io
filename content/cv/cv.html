@@ -1,10 +1,10 @@
 <!doctype html>
 <!--
-  CV source for Syamsul Huda. DRAFT for owner review.
+  CV source for Syamsul Huda. Approved by the owner.
   Facts come from content/site.yaml, content/work/*.md, the live site and the owner's CV material
-  (job_grind/cv: data/cv.yaml, GLOBAL CV UUL 2025.pdf). The current role is anonymised like the case studies.
+  (job_grind/cv: data/cv.yaml, GLOBAL CV UUL 2025.pdf).
   Build the PDF:  node scripts/build-cv.mjs   (see plans/cv/SITE_PLAN.md section 13.5)
-  Draft PDF lives at content/cv/Syamsul-Huda-CV.draft.pdf and is NOT copied to dist/.
+  Final PDF: node scripts/build-cv.mjs --out static/cv/files/Syamsul-Huda-CV.pdf
 -->
 <html lang="en">
 <head>
@@ -34,7 +34,6 @@
   .skills dt { display: inline; font-weight: 600; }
   .skills dd { display: inline; margin: 0; }
   .todo { background: #fff3cd; outline: 1px solid #f0b955; padding: 0 2pt; }
-  .draft-banner { position: fixed; bottom: 0; right: 0; font-size: 7.5pt; color: #8a5a00; }
   .note { font-size: 8.5pt; color: #4a5568; }
 </style>
 </head>
@@ -60,7 +59,7 @@
 <section>
   <h2>Experience</h2>
   <div class="item">
-    <h3>Senior AI Engineer (R&amp;D) · Indonesian e-grocery marketplace (under NDA)</h3>
+    <h3>Senior R&amp;D Engineer (AI) · Astronauts.id (Astro)</h3>
     <p class="meta">Nov 2025 – Present</p>
     <ul>
       <li>Built the production conversational shopping assistant: a Go tool-using agent with a ReAct loop, 15+ tools, multi-turn session memory and parallel tool execution.</li>
@@ -173,6 +172,5 @@
   <p>Indonesian (native), English (professional).</p>
 </section>
 
-<div class="draft-banner">DRAFT for owner review. Remove highlighted slots and this banner before publishing.</div>
 </body>
 </html>
