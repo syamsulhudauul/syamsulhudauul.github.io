@@ -58,3 +58,8 @@ section[id] { scroll-margin-top: 72px; }
   .btn:hover, .btn:active { transform: none; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* language swap: text fades 60 ms out and 60 ms in */
+.js [data-copy]:not(.bubble) { transition: opacity 60ms linear; }
+.lang-swap [data-copy]:not(.bubble) { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .js [data-copy] { transition: none; } }

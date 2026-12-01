@@ -1,4 +1,4 @@
-// Loads the S2 scene only when the band is within 600 px of the viewport: the drawing, its anchors and system.js.
+// Loads the S2 scene only when the band is within 600 px of the viewport (none on phones, so nothing is fetched before the band shows): the drawing, its anchors and system.js.
 // Until then the stage is an empty deep surface with real text beside it, so nothing blocks the first paint.
 (() => {
   const stage = document.querySelector('.sys-stage');
@@ -20,5 +20,5 @@
       stage.classList.add('is-static'); // the chips, cards and text still work without the drawing
     }
   };
-  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '600px 0px' }).observe(document.querySelector('#system'));
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: matchMedia('(max-width: 760px)').matches ? '0px' : '600px 0px' }).observe(document.querySelector('#system'));
 })();

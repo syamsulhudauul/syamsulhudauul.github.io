@@ -7,6 +7,11 @@ export function mount({ stage, box, anchors }) {
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 760px)');
   const svg = box.querySelector('svg.control-scene');
+  // seven tier groups (0 plinth, 1-5 tiers, 6 roof): the page moves these directly, so a frame rewrites seven
+  // transforms and never invalidates the drawing's 1,500 elements through an inherited custom property
+  const tiers = {};
+  svg.querySelectorAll(':scope > g').forEach(g => { tiers[+g.getAttribute('class').slice(4)] = g; });
+  const lift = [0, 0, 0, 0, 0, 0, 0], liftT = [0, 0, 0, 0, 0, 0, 0];
   const text = stage.closest('.sys-in').querySelector('.sys-text');
   const track = stage.closest('.sys-track');
   const chips = [...stage.querySelectorAll('.chip')];
@@ -27,6 +32,7 @@ export function mount({ stage, box, anchors }) {
   // ---- state ---------------------------------------------------------------------------------------------
   let ex = 1, exT = 1;                 // explode shown and target
   let zoom = 1, zT = 1, tx = 0, txT = 0, ty = 0, tyT = 0; // phone framing
+  let manualP = 0;
   let focus = null, trace = null, runId = 0, inView = false, touched = false, autoRan = false, manual = false, beat = 1;
   let raf = 0, last = 0;
 
@@ -52,7 +58,11 @@ export function mount({ stage, box, anchors }) {
     const a = assembledFrame(), p = apartFrame();
     zT = a.zoom + (p.zoom - a.zoom) * exT; txT = a.tx + (p.tx - a.tx) * exT; tyT = a.ty + (p.ty - a.ty) * exT;
   }
+  // chips ride the tiers with a transform, never with layout: --kpx is one viewBox unit in pixels
+  const sizeObs = new ResizeObserver(() => stage.style.setProperty('--kpx', (box.offsetHeight / VB[3]).toFixed(4) + 'px'));
+  sizeObs.observe(box);
   function apply() {
+    for (let t = 1; t <= 6; t++) if (tiers[t]) tiers[t].style.transform = `translateY(${(-(OFF[t] || 0) * ex + lift[t]).toFixed(2)}px)`;
     stage.style.setProperty('--ex', ex.toFixed(4));
     stage.style.setProperty('--zoom', zoom.toFixed(4));
     stage.style.setProperty('--tx', tx.toFixed(2));
@@ -63,15 +73,18 @@ export function mount({ stage, box, anchors }) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     ex = follow(ex, exT, dt); zoom = follow(zoom, zT, dt, 0.2); tx = follow(tx, txT, dt, 0.2); ty = follow(ty, tyT, dt, 0.2);
-    const done = Math.abs(ex - exT) < 0.001 && Math.abs(zoom - zT) < 0.002 && Math.abs(tx - txT) < 0.05 && Math.abs(ty - tyT) < 0.05;
+    let liftDone = true;
+    for (let t = 1; t <= 5; t++) { lift[t] = follow(lift[t], liftT[t], dt, 0.08); if (Math.abs(lift[t] - liftT[t]) < 0.05) lift[t] = liftT[t]; else liftDone = false; }
+    const done = liftDone && Math.abs(ex - exT) < 0.001 && Math.abs(zoom - zT) < 0.002 && Math.abs(tx - txT) < 0.05 && Math.abs(ty - tyT) < 0.05;
     if (done) { ex = exT; zoom = zT; tx = txT; ty = tyT; }
     apply();
     if (!done) raf = requestAnimationFrame(tick);
+    else stage.classList.remove('is-moving');
   }
   function kick() {
     retarget();
-    if (rm.matches) { ex = exT; zoom = zT; tx = txT; ty = tyT; apply(); return; }
-    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    if (rm.matches) { ex = exT; zoom = zT; tx = txT; ty = tyT; for (let t = 1; t <= 5; t++) lift[t] = liftT[t]; apply(); return; }
+    if (!raf) { last = performance.now(); stage.classList.add('is-moving'); raf = requestAnimationFrame(tick); }
   }
   const settled = id => new Promise(res => { const w = () => (id !== runId ? res(false) : ex > 0.97 || rm.matches ? res(true) : requestAnimationFrame(w)); w(); });
 
@@ -103,7 +116,7 @@ export function mount({ stage, box, anchors }) {
   // ---- explode -------------------------------------------------------------------------------------------
   function setExplode(v, byUser) {
     exT = clamp(v);
-    if (byUser) manual = true;
+    if (byUser) { manual = true; if (scrub()) { const r = track.getBoundingClientRect(); manualP = progressFor(r.top, r.height, innerHeight, 72); } }
     if (exT < 0.9 && trace) clearTrace();
     setToggleLabel();
     refreshWann();
@@ -115,8 +128,11 @@ export function mount({ stage, box, anchors }) {
     if (!inView || !scrub()) return;
     const r = track.getBoundingClientRect();
     const p = progressFor(r.top, r.height, innerHeight, 72);
-    manual = false;
     setBeat(beatAt(p));
+    if (trace && !trace.done) return; // a running trace is not interrupted by a scroll
+    // a button the visitor pressed holds the pose until the scroll position really moves on (focus jumps do not count)
+    if (manual && Math.abs(p - manualP) < 0.04) return;
+    manual = false;
     const target = explodeFor(p);
     if (Math.abs(target - exT) > 0.002) setExplode(target);
     if (beatAt(p) === 3 && !autoRan && !touched) { autoRan = true; run('ok'); }
@@ -129,7 +145,7 @@ export function mount({ stage, box, anchors }) {
     stage.dataset.focus = focus || '';
     chips.forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.layer === focus)));
     cards.forEach(c => c.classList.toggle('is-on', +c.dataset.layer === focus));
-    for (let t = 1; t <= 5; t++) svg.style.setProperty('--lift' + t, t === focus ? '-6px' : '0px');
+    for (let t = 1; t <= 5; t++) liftT[t] = t === focus ? -6 : 0;
     if (focus && exT < 0.9) setExplode(1, true);
     kick();
     refreshWann();
@@ -256,5 +272,6 @@ export function mount({ stage, box, anchors }) {
   rm.addEventListener('change', mode);
   mode();
   refreshWann();
+  apply();
   box.classList.add('is-ready');
 }

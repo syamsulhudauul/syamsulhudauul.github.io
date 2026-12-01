@@ -50,20 +50,31 @@
 
   // preload the poses a stage can use when it first comes near the viewport
   const warmed = new Set();
-  const warm = who => {
-    if (warmed.has(who)) return;
-    warmed.add(who);
-    Object.values(poses[who] || {}).forEach(d => { if (d && d.src && !d.fallback) { const i = new Image(); i.src = d.src; } });
-  };
+  const warm = (who, names) => names.forEach(n => {
+    const d = (poses[who] || {})[n];
+    if (!d || !d.src || d.fallback || warmed.has(d.src)) return;
+    warmed.add(d.src);
+    const i = new Image(); i.src = d.src;
+  });
+  // only the poses a stage can ask for, and only when it is near: the hero wave, the stage gestures, the blink at idle
+  const NEEDS = { hero: ['greet-1', 'greet-2'], sys: ['point', 'inspect', 'hold'], contact: ['hold'] };
+  const stageOf = el => (el.closest('.hero-stage') ? 'hero' : el.closest('.sys-stage') ? 'sys' : 'contact');
 
   // visibility: a stage is live when at least 20% shows; loops and timers stop otherwise
   const live = new IntersectionObserver(es => es.forEach(e => {
     const sp = sprites.get(e.target);
     sp.visible = e.isIntersecting;
     e.target.classList.toggle('is-live', e.isIntersecting && !document.hidden);
-    if (e.isIntersecting) warm(sp.who);
-  }), { threshold: [0, 0.2], rootMargin: '200px 0px' });
-  sprites.forEach((_, el) => live.observe(el));
+  }), { threshold: 0 });
+  const near = new IntersectionObserver(es => es.forEach(e => {
+    const sp = sprites.get(e.target);
+    if (e.isIntersecting && sp.who === 'wann') warm('wann', NEEDS[stageOf(e.target)] || []);
+    if (e.isIntersecting && sp.who === 'zaff') warm('zaff', ['cheer']);
+    if (e.isIntersecting && sp.who === 'uul') warm('uul', ['point']);
+  }), { rootMargin: '200px 0px' });
+  sprites.forEach((_, el) => { live.observe(el); near.observe(el); });
+  // the blink frame follows once the page is idle
+  (window.requestIdleCallback || (f => setTimeout(f, 2500)))(() => setTimeout(() => warm('wann', ['blink']), 5000));
   document.addEventListener('visibilitychange', () => sprites.forEach((sp, el) => el.classList.toggle('is-live', sp.visible && !document.hidden)));
 
   // blink: a short close every 4 to 7 s while idle, in view, motion allowed
@@ -90,7 +101,6 @@
     if (rm.matches) bubble(b, true);
     else {
       sleep(800).then(async () => {
-        warm('wann');
         await w.play(['greet-1', 'greet-2', 'greet-1', 'greet-2', 'greet-1', 'idle'], 220);
       });
       sleep(1200).then(() => { bubble(b, true); sleep(4000).then(() => { if (!rm.matches) bubble(b, false); }); });

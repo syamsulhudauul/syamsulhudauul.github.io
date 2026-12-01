@@ -374,7 +374,11 @@ dashboard();
 people();
 
 A.settle(R, P);
-R.items.sort((a, b) => a.key - b.key);
+// one group per tier, bottom to top: the page moves seven groups, not 164. Within a tier the settled order stands;
+// the audit below proves that tier-major order is still a valid painter's order at rest and in every explode frame.
+const tierOf = (it) => (it.piece === "base" ? 0 : +it.piece.slice(1));
+R.items.sort((a, b) => tierOf(a) - tierOf(b) || a.key - b.key);
+R.items.forEach((it, i) => { it.key = i; });
 
 // anchors: viewBox units, assembled positions; add explodeOffset[k] (screen units) for the apart state
 const bounds = (pts) => {
@@ -457,7 +461,7 @@ ${colorCss}
 ${dyCss}
 @media (prefers-reduced-motion:reduce){.control-scene *{transition:none!important}}
 `;
-const body = R.items.map((i) => `<g class="tier${i.piece === "base" ? 0 : i.piece.slice(1)}" data-part="${i.name}">${i.svg}</g>`).join("");
+const body = ALL.concat(0).sort((a, b) => a - b).map((t) => `<g class="tier${t}">${R.items.filter((i) => tierOf(i) === t).map((i) => `<g data-part="${i.name}">${i.svg}</g>`).join("")}</g>`).join("");
 const label =
   "An illustrated five-tier equipment cabinet: data sources at the bottom, then the integration layer with a gateway, automation and AI, a dashboard, and people at the top, with one conduit running through every tier.";
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="control-scene iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><defs><style>${CSS}</style></defs>${body}</svg>`;

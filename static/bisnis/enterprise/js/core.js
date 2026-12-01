@@ -34,8 +34,13 @@
   }
 
   buttons.forEach(b => b.addEventListener('click', () => {
-    apply(b.dataset.lang);
-    try { localStorage.setItem(key, b.dataset.lang); } catch {}
+    const lang = b.dataset.lang;
+    try { localStorage.setItem(key, lang); } catch {}
+    if (lang === document.documentElement.lang) return;
+    // changed nodes fade out and in (120 ms in all); reduced motion swaps at once. Sizes never change, so CLS stays 0.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(lang);
+    document.documentElement.classList.add('lang-swap');
+    setTimeout(() => { apply(lang); requestAnimationFrame(() => document.documentElement.classList.remove('lang-swap')); }, 60);
   }));
 
   let stored = null;
