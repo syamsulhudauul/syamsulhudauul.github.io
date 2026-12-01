@@ -22,6 +22,7 @@
           </div>
           <div class="stage sys-stage" role="group" aria-label="{{t "sys.aria"}}" data-attr="aria-label:sys.aria">
             <div class="scene-box" data-scene="/bisnis/enterprise/scene/control-room.svg" data-anchors="/bisnis/enterprise/scene/anchors.json">
+              <div class="ui">
               <svg class="leaders" viewBox="0 0 720 900" aria-hidden="true">
 {{- range layers}}
                 <g class="lead" style="--off:{{.Off}}"><line x1="{{.EdgeX}}" y1="{{.EdgeY}}" x2="{{.LabelX}}" y2="{{.LabelY}}"/><circle cx="{{.EdgeX}}" cy="{{.EdgeY}}" r="3.4"/></g>
@@ -30,6 +31,7 @@
 {{- range layers}}{{$t := printf "layer%d.t" .N}}
               <button type="button" class="chip" data-layer="{{.N}}" aria-pressed="false" style="--lx:{{.LabelX}};--ly:{{.LabelY}};--off:{{.Off}}"><span class="chip-n">{{.N}}</span><span class="chip-t" data-copy="{{$t}}">{{t $t}}</span></button>
 {{- end}}
+              </div>
             </div>
             <div class="wann wann-sys" data-mascot="wann" data-pose="idle" data-blink aria-hidden="true"><span class="floor"></span><div class="float"><div class="sprite"><img class="base" src="/static/art/enterprise/wann/wann-idle.webp" width="480" height="416" alt=""><img class="over a" alt="" width="480" height="416"><img class="over b" alt="" width="480" height="416"><span class="palm"></span></div></div></div>
             <p class="bubble bubble-wann" data-copy="wann.apart">{{t "wann.apart"}}</p>

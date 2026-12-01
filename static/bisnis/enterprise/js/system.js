@@ -7,6 +7,7 @@ export function mount({ stage, box, anchors }) {
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const phone = matchMedia('(max-width: 760px)');
   const svg = box.querySelector('svg.control-scene');
+  const ui = box.querySelector('.ui'); // chips, leaders, pins, token: the only subtree that reads the live variables
   // seven tier groups (0 plinth, 1-5 tiers, 6 roof): the page moves these directly, so a frame rewrites seven
   // transforms and never invalidates the drawing's 1,500 elements through an inherited custom property
   const tiers = {};
@@ -59,14 +60,14 @@ export function mount({ stage, box, anchors }) {
     zT = a.zoom + (p.zoom - a.zoom) * exT; txT = a.tx + (p.tx - a.tx) * exT; tyT = a.ty + (p.ty - a.ty) * exT;
   }
   // chips ride the tiers with a transform, never with layout: --kpx is one viewBox unit in pixels
-  const sizeObs = new ResizeObserver(() => stage.style.setProperty('--kpx', (box.offsetHeight / VB[3]).toFixed(4) + 'px'));
+  const sizeObs = new ResizeObserver(() => ui.style.setProperty('--kpx', (box.offsetHeight / VB[3]).toFixed(4) + 'px'));
   sizeObs.observe(box);
   function apply() {
     for (let t = 1; t <= 6; t++) if (tiers[t]) tiers[t].style.transform = `translateY(${(-(OFF[t] || 0) * ex + lift[t]).toFixed(2)}px)`;
-    stage.style.setProperty('--ex', ex.toFixed(4));
-    stage.style.setProperty('--zoom', zoom.toFixed(4));
-    stage.style.setProperty('--tx', tx.toFixed(2));
-    stage.style.setProperty('--ty', ty.toFixed(2));
+    ui.style.setProperty('--ex', ex.toFixed(4));
+    ui.style.setProperty('--zoom', zoom.toFixed(4));
+    // the box transform is written directly: a custom property here would be inherited by the whole drawing
+    box.style.transform = phone.matches ? `translateX(-50%) translate(${(tx / 7.2).toFixed(3)}%, ${(ty / 9).toFixed(3)}%) scale(${zoom.toFixed(4)})` : '';
   }
   function tick(now) {
     raf = 0;
@@ -119,6 +120,7 @@ export function mount({ stage, box, anchors }) {
     if (byUser) { manual = true; if (scrub()) { const r = track.getBoundingClientRect(); manualP = progressFor(r.top, r.height, innerHeight, 72); } }
     if (exT < 0.9 && trace) clearTrace();
     setToggleLabel();
+    stage.toggleAttribute('data-assembled', exT < 0.15);
     refreshWann();
     kick();
   }
@@ -183,7 +185,7 @@ export function mount({ stage, box, anchors }) {
     if (!trace) return;
     log.querySelectorAll('li').forEach(li => { li.textContent = T(li.dataset.key); });
   }
-  function mk(cls) { const el = document.createElement('span'); el.className = cls; box.appendChild(el); return el; }
+  function mk(cls) { const el = document.createElement('span'); el.className = cls; ui.appendChild(el); return el; }
 
   async function run(variant) {
     touched = true;
@@ -272,6 +274,7 @@ export function mount({ stage, box, anchors }) {
   rm.addEventListener('change', mode);
   mode();
   refreshWann();
+  stage.toggleAttribute('data-assembled', exT < 0.15);
   apply();
   box.classList.add('is-ready');
 }

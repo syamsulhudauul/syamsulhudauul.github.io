@@ -854,3 +854,24 @@ New art is needed only for mascots. Everything else (cabinet, token, chips, card
 | 13 | Uul `present` and `listen` (on the registered `276x320`, baseline 313 canvas) | Optional: Uul with one open palm toward a diagram; Uul with a hand at the chin (the guide's "tekun" pose). The build runs without them on the existing `idle`, `point`, `relief`. |
 
 **Acceptance (by the builder, not by GOOGLEAI_MASTER):** every sprite read at 1x and 2x on both the deep stage colour `#17382B` and a cream card, no fringe or ghosting visible, no jump between consecutive poses when crossfaded in place, `verify-identity` thresholds met.
+
+---
+
+## 19. Build record (2026-12-01)
+
+What the build did differently from the plan, and what is still open. Section 15 steps 1 to 9 are done locally; nothing is pushed.
+
+**Deviations (all small, none changes the creative direction)**
+- OG image is `scene/og.jpg` (the repo ignores `*.png`).
+- The scene camera is elevation 27 / azimuth 36 and the roof is lifted as its own tier 6; plates use a dark ramp so the equipment reads (6.1 said ~120 solids, the drawing has 164, 53 KB gz). Audit passed, line check 0.
+- Scene items are grouped into seven tier groups (tier-major order, re-audited) so the page moves seven transforms per frame.
+- The script file for S3 and the phone bar is `js/page.js` (the plan named `cards.js`). The stage scripts are `system-boot.js`, `system.js`, `system.model.js` as planned.
+- Phones: the S2 stage is 5:8 with the drawing wider than the stage, an assembled framing that opens to the whole cabinet, and a tier zoom on focus. Labels hide while the cabinet is assembled. The scene is not fetched on phones until the band shows.
+- Pose crossfade is 80 ms, not 140 ms: two arm positions blended longer read as a ghost (same finding as the UMKM page, commit 8c3dc79).
+- Step 7 (swap in real poses) had nothing to swap: `block`, `approve`, `rest`, `present` are still on idle stand-ins (CSS palm bar and lean, nod, settle). `think` and `greet` Zaff poses exist and are unused.
+- Pending list and rate line removed per owner decisions; `sys.btn.reset` (Replay) removed because the two trace buttons replay.
+
+**Still open**
+- The four FAQ answers, the rate line and the language-neutral brief templates are owner-confirmed drafts, not placeholders; the owner reviews them at the review batch.
+- No client, proof or engineering-work content exists; both sections are templates behind empty lists.
+- `qa-enterprise.mjs` runs locally only; deploy is the owner's call.

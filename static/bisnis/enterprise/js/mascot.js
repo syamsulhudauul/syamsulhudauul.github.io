@@ -9,7 +9,7 @@
   try { poses = JSON.parse(document.getElementById('poses').textContent); } catch {}
   const rm = matchMedia('(prefers-reduced-motion: reduce)');
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const FADE = 140;
+  const FADE = 80; // a short cut, not a long fade: two arm positions blended for 140 ms read as a ghost (the UMKM page found the same)
 
   const sprites = new Map();
   class Sprite {
