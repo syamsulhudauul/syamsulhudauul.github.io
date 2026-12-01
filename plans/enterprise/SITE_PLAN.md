@@ -8,6 +8,22 @@ Checked against `anti-slop-web` (rules cited as AS-n), format and lessons taken 
 
 ## 0. Decisions and assumptions (read first)
 
+### 0.0 Owner decisions, 2026-12-01 (these override anything below that disagrees)
+
+1. **Look:** Option A "Control room, dark stage" is approved, still subject to the static-composite gate (section 15, step 3). If the composite is rejected, fall back to Option B.
+2. **Rate:** the page says "Rate on request, billed per hour." (ID: "Tarif sesuai permintaan, dihitung per jam."). No number, no minimum, no free session. `pricing.rate` and the `bill.rate` line are removed; the rate placeholder is gone. Supersedes 12.8 and 17.1 item 1.
+3. **Language:** English first, Indonesian through the toggle, exactly as section 5.
+4. **FAQ facts** (owner reviews them at the review batch; they are not marked as placeholders). Four answers are added to the FAQ, EN and ID, with natural Indonesian ("Anda"):
+   - *Where does our data go?* "Your data stays in systems you control wherever possible. We choose model providers and settings together, preferring options that do not train on your data, and follow your retention rules. Working copies I hold are deleted when the project ends, and I confirm when that's done."
+   - *Can you sign an NDA?* "Yes. I'm happy to sign your NDA before seeing any data or internal documents."
+   - *How long does a first pilot take?* "A first pilot workflow usually takes 2–4 weeks. We agree on scope and a firm timeline after the discovery session."
+   - *How do you work?* "Remote-first from Indonesia, overlapping with Asia-Pacific working hours. On-site sessions can be arranged."
+   The FAQ therefore has ten items (the six in 12.7 plus these four). The `pending:` list shrinks to nothing and is removed; 12.10 is superseded, except that the proof list stays empty.
+5. **Engineering work:** left out. `work: []`, S4 is not rendered (the template stays behind `{{ if .Work }}`). The proof list is empty and S5 is hidden. Supersedes 0.2 item 4, 12.4 and 17.3.
+6. **Contact:** email only. Wann's speech bubbles are short and factual (section 6.4 and 12.2 stand). The glass-cube hero image is retired into `archive/bisnis-enterprise-2026-12/` (moved, not deleted). The example request stays "a refund above the auto-approve limit".
+
+Pose art status: the Wann package `2026-12-01-enterprise-wann-poses` delivered `idle, blink, greet-1, greet-2, point, hold, inspect, mark`. `block, approve, rest, present` are missing until credits return and are flagged `fallback: true` in `mascot-poses.json`.
+
 ### 0.1 Binding owner rules (from the brief)
 
 | # | Rule | Where it lands |
