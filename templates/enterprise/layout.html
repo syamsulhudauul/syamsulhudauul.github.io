@@ -3,20 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{t "meta.og"}} | Syamsul Huda</title>
+  <meta name="description" content="{{t "meta.description"}}">
   <link rel="canonical" href="https://syamsulhudauul.github.io/bisnis/enterprise/">
-  <title>{{t "title"}} | Syamsul Huda</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Syamsul Huda">
+  <meta property="og:url" content="https://syamsulhudauul.github.io/bisnis/enterprise/">
+  <meta property="og:title" content="{{t "meta.og"}}">
+  <meta property="og:description" content="{{t "meta.description"}}">
+  <meta property="og:image" content="https://syamsulhudauul.github.io/bisnis/enterprise/scene/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/static/art/enterprise/wann/wann-mark.webp" type="image/webp">
+  <link rel="preload" href="/bisnis/enterprise/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/bisnis/enterprise/css/tokens.css">
   <link rel="stylesheet" href="/bisnis/enterprise/css/base.css">
-  <link rel="stylesheet" href="/bisnis/enterprise/css/page.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/nav.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/hero.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/system.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/services.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/how.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/faq.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/contact.css">
 </head>
-<body class="enterprise-page" id="top">
+<body id="top">
+  <a class="skip" href="#main" data-copy="skip">{{t "skip"}}</a>
 {{template "00-nav.html" .}}
-  <main>
+  <main id="main">
 {{template "01-hero.html" .}}
+{{template "02-system.html" .}}
 {{template "03-services.html" .}}
 {{template "04-work.html" .}}
 {{template "05-proof.html" .}}
+{{template "06-how.html" .}}
+{{template "07-faq.html" .}}
 {{template "08-contact.html" .}}
   </main>
+{{template "09-footer.html" .}}
   <script type="application/json" id="copy-id">{{.IDJSON}}</script>
   <script type="application/json" id="copy-en">{{.ENJSON}}</script>
   <script src="/bisnis/enterprise/js/core.js" defer></script>

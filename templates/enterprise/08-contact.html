@@ -1,5 +1,15 @@
-    <section class="enterprise-contact" id="contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading" data-copy="contactTitle">{{t "contactTitle"}}</h2>
-      <p data-copy="contactBody">{{t "contactBody"}}</p>
-      <a class="btn" href="{{plainMailto}}" data-copy="email">{{t "email"}}</a>
+    <section class="contact" id="contact" aria-labelledby="contact-h2">
+      <div class="wrap">
+        <div class="contact-copy">
+          <h2 id="contact-h2" data-copy="contact.h2">{{t "contact.h2"}}</h2>
+          <p data-copy="contact.p">{{t "contact.p"}}</p>
+          <ul>
+{{- range seq 4}}{{$l := printf "contact.l%d" .}}
+            <li data-copy="{{$l}}">{{t $l}}</li>
+{{- end}}
+          </ul>
+          <a class="btn btn-gold" href="{{mailto}}" data-mailto data-copy="contact.btn">{{t "contact.btn"}}</a>
+          <p class="addr">{{email}}</p>
+        </div>
+      </div>
     </section>

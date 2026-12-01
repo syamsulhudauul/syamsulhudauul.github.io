@@ -1,0 +1,11 @@
+    <section class="how" id="how" aria-labelledby="how-h2">
+      <div class="wrap">
+        <h2 id="how-h2" data-copy="how.h2">{{t "how.h2"}}</h2>
+        <ol class="steps">
+{{- range seq 4}}{{$t := printf "how%d.t" .}}{{$b := printf "how%d.b" .}}
+          <li><h3 data-copy="{{$t}}">{{t $t}}</h3><p data-copy="{{$b}}">{{t $b}}</p></li>
+{{- end}}
+        </ol>
+        <p class="bill" data-copy="bill.line">{{t "bill.line"}}</p>
+      </div>
+    </section>

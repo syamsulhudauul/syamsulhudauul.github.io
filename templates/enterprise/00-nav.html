@@ -1,10 +1,19 @@
-  <header class="topbar">
-    <a class="mark" href="#top">Syamsul Huda (Uul)</a>
-    <nav aria-label="Navigasi utama">
-      <a href="#scope" data-copy="navScope">{{t "navScope"}}</a> <a href="#case-studies" data-copy="navWork">{{t "navWork"}}</a> <a href="#contact" class="nav-cta" data-copy="navContact">{{t "navContact"}}</a>
-    </nav>
-    <div class="locale" role="group" aria-label="Bahasa / Language">
-      <button type="button" lang="id" data-lang="id" aria-pressed="true">ID</button>
-      <button type="button" lang="en" data-lang="en" aria-pressed="false">EN</button>
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="#top">
+        <span class="brand-mark"><img src="/static/art/enterprise/wann/wann-mark.webp" alt="" width="32" height="32"></span>
+        <span class="brand-name">Syamsul Huda</span>
+      </a>
+      <nav class="nav-links" aria-label="{{t "nav.label"}}" data-attr="aria-label:nav.label">
+        <a href="#system" data-copy="nav.system">{{t "nav.system"}}</a>
+        <a href="#services" data-copy="nav.services">{{t "nav.services"}}</a>
+        <a href="#how" data-copy="nav.how">{{t "nav.how"}}</a>
+        <a href="#faq" data-copy="nav.faq">{{t "nav.faq"}}</a>
+      </nav>
+      <div class="lang" role="group" aria-label="{{t "lang.label"}}" data-attr="aria-label:lang.label">
+        <button type="button" lang="en" data-lang="en" aria-pressed="{{if eq .Lang "en"}}true{{else}}false{{end}}">EN</button>
+        <button type="button" lang="id" data-lang="id" aria-pressed="{{if eq .Lang "id"}}true{{else}}false{{end}}">ID</button>
+      </div>
+      <a class="pill" href="{{mailto}}" data-mailto data-copy="nav.cta">{{t "nav.cta"}}</a>
     </div>
   </header>

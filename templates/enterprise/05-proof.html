@@ -1,7 +1,9 @@
 {{- if .Proof}}
-    <section id="proof" aria-label="Proof">
-      {{- range .Proof}}
-      <p>{{.Value}} {{.LabelEN}}</p>
-      {{- end}}
+    <section class="proof" id="proof" aria-label="Proof">
+      <div class="wrap">
+        {{- range .Proof}}
+        <p>{{.Value}} {{.LabelEN}}</p>
+        {{- end}}
+      </div>
     </section>
 {{- end}}

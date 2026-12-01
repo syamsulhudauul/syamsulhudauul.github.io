@@ -26,14 +26,25 @@ type enterpriseCopy struct {
 		Email string `yaml:"email"`
 	} `yaml:"contact"`
 	// Proof lists real testimonials and metrics. Empty: the proof section is not rendered.
-	Proof []proofEntry   `yaml:"proof"`
-	ID    map[string]any `yaml:"id"`
-	EN    map[string]any `yaml:"en"`
+	Proof []proofEntry `yaml:"proof"`
+	// Work lists engineering-work cards. Empty: the section is not rendered.
+	Work []workEntry    `yaml:"work"`
+	ID   map[string]any `yaml:"id"`
+	EN   map[string]any `yaml:"en"`
+}
+
+type workEntry struct {
+	TitleEN string   `yaml:"title_en"`
+	TitleID string   `yaml:"title_id"`
+	BodyEN  string   `yaml:"body_en"`
+	BodyID  string   `yaml:"body_id"`
+	Tags    []string `yaml:"tags"`
 }
 
 type enterprisePage struct {
 	Lang   string
 	Proof  []proofEntry
+	Work   []workEntry
 	IDJSON template.JS
 	ENJSON template.JS
 }
@@ -75,28 +86,18 @@ func renderEnterprise() error {
 			s, err := str(key)
 			return template.HTML(s), err
 		},
-		"list": func(key string) []string {
-			rows, _ := shown[key].([]any)
-			out := make([]string, 0, len(rows))
-			for _, r := range rows {
-				out = append(out, fmt.Sprint(r))
+		"seq": func(n int) []int {
+			out := make([]int, n)
+			for i := range out {
+				out[i] = i + 1
 			}
 			return out
 		},
 		"email": func() string { return c.Contact.Email },
-		// mailto builds the prefilled brief link from two copy keys (subject, body).
-		"mailto": func(subjectKey, bodyKey string) (template.URL, error) {
-			subject, err := str(subjectKey)
-			if err != nil {
-				return "", err
-			}
-			body, err := str(bodyKey)
-			if err != nil {
-				return "", err
-			}
-			return template.URL("mailto:" + c.Contact.Email + "?subject=" + urlEncode(subject) + "&body=" + urlEncode(body)), nil
-		},
-		"plainMailto": func() template.URL { return template.URL("mailto:" + c.Contact.Email) },
+		// mailto builds the prefilled brief link (brief.subject, brief.body).
+		"mailto": func() (template.URL, error) { return mailtoURL(c.Contact.Email, shown, "") },
+		// mailtoFor is the same link for one service card: the subject names the service.
+		"mailtoFor": func(titleKey string) (template.URL, error) { return mailtoURL(c.Contact.Email, shown, titleKey) },
 	}
 	tmpl, err := template.New("").Funcs(fm).ParseGlob(filepath.Join(enterpriseTmplDir, "*.html"))
 	if err != nil {
@@ -115,7 +116,7 @@ func renderEnterprise() error {
 		return err
 	}
 	var buf bytes.Buffer
-	page := enterprisePage{Lang: c.DefaultLang, Proof: c.Proof, IDJSON: template.JS(idJSON), ENJSON: template.JS(enJSON)}
+	page := enterprisePage{Lang: c.DefaultLang, Proof: c.Proof, Work: c.Work, IDJSON: template.JS(idJSON), ENJSON: template.JS(enJSON)}
 	if err := tmpl.ExecuteTemplate(&buf, "layout.html", page); err != nil {
 		return fmt.Errorf("render enterprise: %w", err)
 	}
@@ -124,6 +125,21 @@ func renderEnterprise() error {
 		return err
 	}
 	return os.WriteFile(dst, buf.Bytes(), 0o644)
+}
+
+// mailtoURL builds a mailto: link from the copy maps. core.js rebuilds the same link when the language changes.
+func mailtoURL(email string, text map[string]any, titleKey string) (template.URL, error) {
+	subject, ok1 := text["brief.subject"].(string)
+	body, ok2 := text["brief.body"].(string)
+	if !ok1 || !ok2 {
+		return "", fmt.Errorf("enterprise copy: brief.subject or brief.body is missing")
+	}
+	if titleKey != "" {
+		tpl, _ := text["svc.link.subject"].(string)
+		name, _ := text[titleKey].(string)
+		subject = strings.ReplaceAll(tpl, "{name}", name)
+	}
+	return template.URL("mailto:" + email + "?subject=" + urlEncode(subject) + "&body=" + urlEncode(body)), nil
 }
 
 // reportEnterprisePoses prints the Enterprise mascot states still on a stand-in (plan 7.3).

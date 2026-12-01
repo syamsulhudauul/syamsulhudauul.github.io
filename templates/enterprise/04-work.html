@@ -1,8 +1,10 @@
-    <section id="case-studies" aria-labelledby="case-heading">
-      <h2 id="case-heading" data-copy="works">{{t "works"}}</h2>
-      <div class="enterprise-grid">
-        <article><h3 data-copy="commerce">{{t "commerce"}}</h3><p data-copy="commerceDesc">{{t "commerceDesc"}}</p></article>
-        <article><h3 data-copy="bridge">{{t "bridge"}}</h3><p data-copy="bridgeDesc">{{t "bridgeDesc"}}</p></article>
-        <article><h3 data-copy="vector">{{t "vector"}}</h3><p data-copy="vectorDesc">{{t "vectorDesc"}}</p></article>
+{{- if .Work}}
+    <section class="work" id="work" aria-labelledby="work-h2">
+      <div class="wrap">
+        <h2 id="work-h2" data-copy="work.h2">{{t "work.h2"}}</h2>
+        {{- range .Work}}
+        <article class="svc"><h3>{{.TitleEN}}</h3><p>{{.BodyEN}}</p></article>
+        {{- end}}
       </div>
     </section>
+{{- end}}

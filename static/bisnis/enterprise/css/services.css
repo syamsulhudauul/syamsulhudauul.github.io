@@ -1,0 +1,15 @@
+.services { padding-block: var(--section-y); border-top: 1px solid var(--line); }
+.svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+.svc {
+  display: flex; flex-direction: column; gap: 12px; padding: 24px;
+  background: linear-gradient(155deg, var(--card), var(--paper-2));
+  border: 1px solid var(--line); border-radius: var(--r-card);
+}
+.svc p { color: var(--muted); }
+.svc .svc-covers { margin-top: 4px; font-family: var(--font-mono); font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--kicker); }
+.svc ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.svc li { padding-inline-start: 18px; position: relative; font-size: .9375rem; }
+.svc li::before { content: ""; position: absolute; inset: .62em auto auto 0; width: 8px; height: 1px; background: var(--accent); }
+.svc-link { margin-top: auto; padding-top: 8px; font-weight: 600; text-decoration: none; color: var(--accent); min-height: 44px; display: inline-flex; align-items: center; }
+.svc-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }

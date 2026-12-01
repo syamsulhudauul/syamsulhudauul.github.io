@@ -1,21 +1,40 @@
-// Language toggle for /bisnis/enterprise/. Both languages are embedded as JSON; nodes carry data-copy keys.
+// Language and brief links for /bisnis/enterprise/. English is pre-rendered; both languages ship as JSON.
+// Initial language: a stored choice wins; with none, a browser language starting with "id" selects Indonesian.
 (() => {
   const read = id => { try { return JSON.parse(document.getElementById(id).textContent); } catch { return {}; } };
   const copy = { id: read('copy-id'), en: read('copy-en') };
+  const email = (document.querySelector('.addr') || {}).textContent || '';
   const key = 'preferred_lang';
   const buttons = document.querySelectorAll('[data-lang]');
+
+  const mailto = (text, titleKey) => {
+    const subject = titleKey ? text['svc.link.subject'].replace('{name}', text[titleKey]) : text['brief.subject'];
+    return 'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text['brief.body']);
+  };
+
   function apply(lang) {
     const text = copy[lang];
+    if (!text || document.documentElement.lang === lang) return;
     document.documentElement.lang = lang;
-    document.title = text.title + ' | Syamsul Huda';
-    document.querySelector('.topbar nav').setAttribute('aria-label', lang === 'en' ? 'Main navigation' : 'Navigasi utama');
+    document.title = text['meta.og'] + ' | Syamsul Huda';
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.content = text['meta.description'];
     document.querySelectorAll('[data-copy]').forEach(el => { el.textContent = text[el.dataset.copy]; });
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === lang)));
+    document.querySelectorAll('[data-attr]').forEach(el => {
+      const [attr, k] = el.dataset.attr.split(':');
+      el.setAttribute(attr, text[k]);
+    });
+    document.querySelectorAll('[data-mailto]').forEach(a => { a.href = mailto(text, a.dataset.mailto); });
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   }
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const lang = button.dataset.lang;
-    apply(lang);
-    try { localStorage.setItem(key, lang); } catch {}
+
+  buttons.forEach(b => b.addEventListener('click', () => {
+    apply(b.dataset.lang);
+    try { localStorage.setItem(key, b.dataset.lang); } catch {}
   }));
-  try { if (localStorage.getItem(key) === 'en') apply('en'); } catch {}
+
+  let stored = null;
+  try { stored = localStorage.getItem(key); } catch {}
+  const wanted = stored === 'id' || stored === 'en' ? stored : (/^id\b/i.test(navigator.language || '') ? 'id' : 'en');
+  apply(wanted);
 })();

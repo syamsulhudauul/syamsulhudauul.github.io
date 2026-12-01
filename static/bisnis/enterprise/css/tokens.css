@@ -1,0 +1,52 @@
+/* Enterprise tokens (plan section 10). Paper cream for reading, one deep-green stage, gold as the single signal. */
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/bisnis/enterprise/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #fbf8ef;
+  --paper-2: #f0f4e8;
+  --card: #fffdf5;
+  --line: #d9ded1;
+  --ink: #15362f;
+  --muted: #435d55;
+  --accent: #25644f;
+  --kicker: #116b48;
+  --focus: #ad7225;
+  --deep: #17382b;
+  --deep-2: #214a3a;
+  --deep-3: #2c5c49;
+  --cream-ink: #fbf8ef;
+  --gold: #f5d38b;
+  --gold-ink: #7a5210;
+  --mint: #a2d5b3;
+  --uul-navy: #3f4863;
+
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --r-btn: 8px;
+  --r-card: 12px;
+  --r-stage: 16px;
+  --r-chip: 6px;
+  --shadow: 0 12px 28px -22px #17382b;
+
+  --maxw: 1120px;
+  --gutter: 16px;
+  --section-y: clamp(56px, 9vw, 120px);
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-inout: cubic-bezier(.45, 0, .55, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --ease-precise: cubic-bezier(.2, 0, 0, 1);
+  --dur-tap: 150ms;
+  --dur-step: 320ms;
+  --dur-tier: 700ms;
+  --dur-trace: 1600ms;
+}
+@media (min-width: 761px) { :root { --gutter: 24px; } }

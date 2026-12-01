@@ -1,0 +1,11 @@
+.contact { background: var(--deep); color: var(--cream-ink); padding-block: var(--section-y); }
+.contact h2 { color: var(--cream-ink); }
+.contact-copy { max-width: 620px; display: grid; gap: 18px; justify-items: start; }
+.contact-copy p { color: rgba(251, 248, 239, .86); }
+.contact ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.contact li { padding-inline-start: 18px; position: relative; }
+.contact li::before { content: ""; position: absolute; inset: .7em auto auto 0; width: 8px; height: 1px; background: var(--gold); }
+.contact .addr { color: var(--cream-ink); }
+.contact :where(a, button):focus-visible { outline-color: var(--gold); }
+.foot { padding-block: 28px; font-size: .9375rem; color: var(--muted); }
+.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }

@@ -1,20 +1,14 @@
-    <section class="enterprise-hero" aria-labelledby="hero-heading">
-      <div>
-        <p class="enterprise-kicker" data-copy="enterprise">{{t "enterprise"}}</p>
-        <h1 id="hero-heading" data-copy="title">{{t "title"}}</h1>
-        <p class="lede" data-copy="lead">{{t "lead"}}</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="#contact" data-copy="contact">{{t "contact"}}</a>
-          <a class="btn" href="#case-studies" data-copy="evidence">{{t "evidence"}}</a>
+    <section class="hero" aria-labelledby="hero-h1">
+      <div class="hero-in">
+        <div class="hero-copy">
+          <p class="kicker" data-copy="hero.kicker">{{t "hero.kicker"}}</p>
+          <h1 id="hero-h1" data-copy="hero.h1">{{t "hero.h1"}}</h1>
+          <p class="sub" data-copy="hero.sub">{{t "hero.sub"}}</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="{{mailto}}" data-mailto data-copy="hero.cta">{{t "hero.cta"}}</a>
+            <a class="btn btn-quiet" href="#system" data-copy="hero.cta2">{{t "hero.cta2"}}</a>
+          </div>
+          <p class="note" data-copy="hero.note">{{t "hero.note"}}</p>
         </div>
       </div>
-      <figure class="architecture">
-        <figcaption data-copy="archTitle">{{t "archTitle"}}</figcaption>
-        <ol>
-          <li data-copy="archQuery">{{t "archQuery"}}</li>
-          <li data-copy="archAccess">{{t "archAccess"}}</li>
-          <li data-copy="archTool">{{t "archTool"}}</li>
-          <li data-copy="archReview">{{t "archReview"}}</li>
-        </ol>
-      </figure>
     </section>
