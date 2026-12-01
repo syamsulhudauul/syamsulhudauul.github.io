@@ -2,3 +2,13 @@
 .hero h1, .card-title, .final-cta h2 { font-family: var(--font-display); font-weight: 800; }
 .hero h1 { letter-spacing: -.035em; }
 .hero-actions .btn { min-height: 48px; }
+.btn:active { transform: scale(.98); }
+/* scroll cue: the arrow bobs once, 2.5 s after load (guides the eye to the counter) */
+.cue { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .cue { animation: cue-bob 400ms var(--spring-fallback) 2.5s 1; }
+  /* language swap: a 120 ms fade on the text (60 out, 60 in), see core.js */
+  main, .site-foot, .nav-brand + .site-links { transition: opacity 60ms linear; }
+  .lang-swap main, .lang-swap .site-foot, .lang-swap .site-links { opacity: 0; }
+}
+@keyframes cue-bob { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(4px); } }

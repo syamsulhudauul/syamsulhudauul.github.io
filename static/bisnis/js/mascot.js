@@ -12,27 +12,10 @@
   // Pose sequencer for Zaff and Uul. Frames are separate registered poses, crossfaded with
   // opacity only. Layers are created only while a frame is live and motion is allowed.
   const SEQ = {
-    uul: {
-      cycle: 6800, phase: 900, hideBase: true,
-      poses: { grin: '/static/art/seq/uul-grin.webp', blink: '/static/art/seq/uul-closed.webp', waveMid: '/static/art/seq/uul-wave-mid.webp', waveUp: '/static/art/seq/uul-wave-up.webp' },
-      steps: [
-        [900, 'grin', 0, 'tilt'], [1640, null, 0, '-tilt'], [2120, null, 0, 'nod'],
-        [2940, 'waveMid', 0], [3090, 'waveUp', 0], [3240, 'waveMid', 0], [3390, 'waveUp', 0], [3540, 'waveMid', 0], [3690, 'waveUp', 0], [3840, 'waveMid', 0],
-        [4080, null, 0], [5600, 'blink', 0], [5710, null, 0]
-      ]
-    },
     heroZaff: {
       cycle: 1820, phase: 0, hideBase: true,
       poses: { closed: '/static/art/hero/couple/zaff-pet-blink.webp' },
       steps: [[1700, 'closed', 0]]
-    },
-    zaff: {
-      cycle: 7500, phase: 2400,
-      poses: { greet: '/static/art/seq/zaff-greet.webp', chin: '/static/art/seq/zaff-chin.webp', chinClosed: '/static/art/seq/zaff-chin-closed.webp', closed: '/static/art/seq/zaff-closed.webp' },
-      steps: [
-        [0, 'greet', 240], [1120, null, 300], [3920, 'chin', 300, 'tilt dots'], [4240, 'chinClosed', 80],
-        [5580, 'chin', 80], [5700, null, 300, '-tilt -dots'], [6800, 'closed', 100], [6910, null, 120]
-      ]
     }
   };
   const seqState = new WeakMap();

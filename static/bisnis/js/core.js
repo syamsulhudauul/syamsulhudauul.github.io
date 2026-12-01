@@ -89,8 +89,8 @@
     if (next === lang) return;
     lang = next;
     try { localStorage.setItem(KEY, lang); } catch (e) {}
-    apply();
-    langHandlers.forEach(fn => fn(lang));
+    const swap = () => { apply(); langHandlers.forEach(fn => fn(lang)); html.classList.remove('lang-swap'); };
+    if (motionOK.matches) { html.classList.add('lang-swap'); setTimeout(swap, 60); } else swap();
   }
   document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
   apply();

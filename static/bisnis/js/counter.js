@@ -1,4 +1,4 @@
-// S2 counter scene. Loads the Anatomy-built SVG when the stage is within 600 px of the viewport, then
+// S2 counter scene. Loaded lazily by counter-boot.js (stage within 600 px of the viewport); fetches the Anatomy-built SVG, then
 // wires the interaction contract of plan section 4 / 11: real buttons over the phone, notebook and
 // packing table, chat bubbles that pop out and fly onto the ticket rail, mascot reactions, beats
 // (scroll on desktop, tabs on phones). State lives in counter.model.js; this file only draws it.
@@ -56,14 +56,7 @@
       init();
     }).catch(() => { started = false; });
   };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(entries => {
-      if (entries.some(e => e.isIntersecting)) { io.disconnect(); load(); }
-    }, { rootMargin: '600px 0px' });
-    io.observe(stage);
-  } else {
-    load();
-  }
+  load(); // counter-boot.js only loads this file once the stage is within 600 px of the viewport
 
   // ---- geometry: viewBox units -> stage pixels (the svg uses "slice", so it can crop on phones) ------
   const geo = () => {

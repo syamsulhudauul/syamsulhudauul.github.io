@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Text parity between the legacy /bisnis/ page and the generated one.
 //
-//   node scripts/check-bisnis-parity.mjs [--ref 2bcaf94] [--dist dist/bisnis/index.html] [--changed key,key]
+//   node scripts/check-bisnis-parity.mjs [--ref 2bcaf94] [--dist dist/bisnis/index.html] [--changed key,key] [--report-changed]
+//   --report-changed lists the keys whose copy differs from the legacy page instead of failing on them
 //
 // The legacy page filled every data-i18n node from an inline I18N object in JS. The generated
 // page pre-renders Indonesian into the HTML. For every data-i18n / data-i18n-alt /
@@ -10,6 +11,8 @@
 // With no flags it proves the step-1 refactor changed no text. After the archive step, keys that
 // moved to archive/bisnis-umkm-2026-12/*/copy.yaml may be absent, and --changed lists keys whose
 // copy was rewritten on purpose; every other key must still equal the legacy string.
+// NOTE: this was the proof for steps 1-2 (run it at adeb247 or a355587). From step 3 on the copy changes on
+// purpose, so on a later commit it reports differences; --report-changed lists them.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { readdirSync } from 'node:fs';
@@ -18,6 +21,7 @@ import vm from 'node:vm';
 const arg = (name, d) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : d; };
 const ref = arg('--ref', '2bcaf94');
 const distFile = arg('--dist', 'dist/bisnis/index.html');
+const auto = process.argv.includes('--report-changed');
 const changed = new Set(arg('--changed', '').split(',').filter(Boolean));
 const ARCH = 'archive/bisnis-umkm-2026-12';
 // keys retired into the archive: the 2-space-indented keys in each item's copy.yaml
@@ -34,7 +38,8 @@ const decode = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).r
 
 let checked = 0;
 const fail = [];
-const eq = (what, got, want, key) => { if (key && changed.has(key)) return; checked++; if (got !== want) fail.push(`${what}\n    got : ${JSON.stringify(got)}\n    want: ${JSON.stringify(want)}`); };
+const rewritten = new Set();
+const eq = (what, got, want, key) => { if (key && changed.has(key)) return; checked++; if (auto && key && got !== want) { rewritten.add(key); checked--; return; } if (got !== want) fail.push(`${what}\n    got : ${JSON.stringify(got)}\n    want: ${JSON.stringify(want)}`); };
 
 // text nodes: <tag ... data-i18n="k" [data-html]>inner</tag>
 const keysLegacy = new Set([...legacy.matchAll(/data-i18n(?:-alt|-aria)?="(\w+)"/g)].map(m => m[1]));
@@ -83,5 +88,6 @@ const same = (what, got, want) => { checked++; const keep = k => !changed.has(k)
 same('copy-id json', json('copy-id'), I18N.id);
 same('copy-en json', json('copy-en'), I18N.en);
 
+if (auto) console.log(`copy rewritten on purpose since ${ref} (${rewritten.size} keys): ${[...rewritten].sort().join(', ')}`);
 if (fail.length) { console.error(`PARITY FAIL (${fail.length} of ${checked})\n` + fail.map(f => '  ' + f).join('\n')); process.exit(1); }
 console.log(`parity ok: ${checked} checks, ${keysDist.size} i18n keys, ID text + both JSON maps equal ${ref}`);
