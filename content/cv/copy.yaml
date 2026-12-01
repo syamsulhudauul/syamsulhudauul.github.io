@@ -7,10 +7,50 @@
 cv_approved: false
 cv_file: ""
 
-# One entry per role, supplied by the owner: title, employer, place, start, end, summary.
-experience: []
+# One entry per role: title, employer, place, start, end, summary.
+# Facts come from /Users/syamsulhudauul/job_grind/cv (data/cv.yaml, GLOBAL CV UUL 2025.pdf). The current role is
+# anonymised like the case studies: whether it was an employer or a client is unresolved in the sources, and the
+# owner has not cleared naming the company, so the label carries neither word. Reported to the owner, see the commit.
+experience:
+  - title: Senior AI Engineer (R&D)
+    employer: Indonesian e-grocery marketplace (under NDA)
+    start: Nov 2025
+    end: Present
+    summary: >-
+      Built the production conversational shopping assistant: a Go tool-using agent with a ReAct loop, 15+ tools and
+      multi-turn memory. Ran the search bake-off and shipped hybrid retrieval (BM25 plus vectors, NDCG@10 0.808) with a
+      zero-downtime cutover. Moved all LLM traffic behind one LiteLLM gateway and built the eval harness that gates releases.
+  - title: Software Engineer
+    employer: ByteDance
+    start: Feb 2024
+    end: Nov 2025
+    summary: >-
+      Led the backend integration of a unified chat proxy, migrating 495 million records to a central platform.
+      Optimised shop search and autocomplete for a 16% GMV increase. Cut service costs by 50% by moving Redis Cluster to Redis Sentinel.
+  - title: Senior Software Engineer
+    employer: Tokopedia
+    start: Jul 2021
+    end: Jan 2024
+    summary: >-
+      Kept the Product Detail Page available and fast under high traffic through cross-cloud migrations (AWS, Alibaba Cloud, GCP).
+      Shipped personalised page layouts and ran A/B tests to validate product changes.
+  - title: Software Engineer
+    employer: Tokopedia
+    start: Oct 2018
+    end: Jul 2021
+    summary: >-
+      Built and launched Official Store services in Go for sellers and their buyers, and led features that improved seller performance.
+  - title: Junior Software Developer
+    employer: PT Epicentrum Mahadaya Komunika
+    start: Feb 2018
+    end: Jul 2018
+    summary: >-
+      Built the Go back end of an online travel agent platform and maintained Laravel news sites.
 # One entry per degree: degree, institution, years.
-education: []
+education:
+  - degree: B.Sc. Computational and Data Science (GPA 3.89 / 4.00)
+    institution: Telkom University
+    years: 2014 – 2018
 
 # Reserved for an Indonesian toggle later (plan 0.3.1). Not planned for v1.
 id: {}

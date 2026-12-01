@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
   CV source for Syamsul Huda. DRAFT for owner review.
-  Every fact below comes from content/site.yaml, content/work/*.md or the live site.
-  Anything the repo does not contain is a [OWNER TO CONFIRM ...] slot (highlighted).
+  Facts come from content/site.yaml, content/work/*.md, the live site and the owner's CV material
+  (job_grind/cv: data/cv.yaml, GLOBAL CV UUL 2025.pdf). The current role is anonymised like the case studies.
   Build the PDF:  node scripts/build-cv.mjs   (see plans/cv/SITE_PLAN.md section 13.5)
   Draft PDF lives at content/cv/Syamsul-Huda-CV.draft.pdf and is NOT copied to dist/.
 -->
@@ -23,6 +23,8 @@
   .item { margin: 0 0 8pt; break-inside: avoid; }
   .item h3 { font-size: 10.5pt; margin: 0; }
   .meta { font-size: 9pt; color: #4a5568; margin: 0 0 2pt; }
+  .item ul { margin: 2pt 0 0; padding-left: 14pt; }
+  .item li { margin: 0 0 1.5pt; }
   .metrics { margin: 2pt 0 0; padding: 0; list-style: none; font-size: 9pt; }
   .metrics li { display: inline-block; margin-right: 10pt; }
   .metrics b { color: #131c2b; }
@@ -46,8 +48,7 @@
     <span>linkedin.com/in/syamsulhudauul</span>
     <span>github.com/syamsulhudauul</span>
     <span>syamsulhudauul.github.io</span>
-    <span>Remote · GMT+7</span>
-    <span class="todo">[OWNER TO CONFIRM: city/country line and phone, or leave out]</span>
+    <span>Indonesia (GMT+7), remote</span>
   </p>
 </header>
 
@@ -59,15 +60,50 @@
 <section>
   <h2>Experience</h2>
   <div class="item">
-    <h3><span class="todo">[OWNER TO CONFIRM: job title]</span> · <span class="todo">[OWNER TO CONFIRM: employer]</span></h3>
-    <p class="meta"><span class="todo">[OWNER TO CONFIRM: start – end dates, location]</span></p>
-    <p><span class="todo">[OWNER TO CONFIRM: 2–4 bullets of what you owned and shipped. Use only numbers you can show.]</span></p>
+    <h3>Senior AI Engineer (R&amp;D) · Indonesian e-grocery marketplace (under NDA)</h3>
+    <p class="meta">Nov 2025 – Present</p>
+    <ul>
+      <li>Built the production conversational shopping assistant: a Go tool-using agent with a ReAct loop, 15+ tools, multi-turn session memory and parallel tool execution.</li>
+      <li>Ran a documented search-engine bake-off, then shipped hybrid retrieval (BM25 plus dense vectors fused with RRF) with a zero-downtime alias swap. Golden-set relevance: NDCG@10 0.808, MRR@10 0.883, Recall@10 0.850.</li>
+      <li>Consolidated all LLM traffic behind a single LiteLLM gateway, making per-model spend measurable, and settled the default model lineup with a judge-scored A/B across five candidates.</li>
+      <li>Built the evaluation harness (CSV-driven suites, tool assertions, LLM-as-judge) and a CI regression gate that blocks a release below threshold.</li>
+    </ul>
   </div>
   <div class="item">
-    <h3><span class="todo">[OWNER TO CONFIRM: previous role, add as many blocks as needed]</span></h3>
-    <p class="meta"><span class="todo">[OWNER TO CONFIRM: employer, dates]</span></p>
+    <h3>Software Engineer · ByteDance</h3>
+    <p class="meta">Feb 2024 – Nov 2025</p>
+    <ul>
+      <li>Led the backend integration of a unified chat proxy, migrating 495 million records to a central platform.</li>
+      <li>Optimised shop search and autocomplete for a 16% GMV increase.</li>
+      <li>Integrated a dynamic ad slot API with the search service: TopAds revenue up 10.98%, overall ad revenue up 5.3%.</li>
+      <li>Cut service costs by 50% by migrating from Redis Cluster to Redis Sentinel.</li>
+    </ul>
   </div>
-  <p class="note">The projects below are the work the portfolio already documents; the owner decides which role each belongs to.</p>
+  <div class="item">
+    <h3>Senior Software Engineer · Tokopedia</h3>
+    <p class="meta">Jul 2021 – Jan 2024</p>
+    <ul>
+      <li>Kept the Product Detail Page available, scalable and reliable under high traffic, through cross-cloud migrations (AWS, Alibaba Cloud, GCP).</li>
+      <li>Implemented personalised page layouts based on user behaviour and preferences.</li>
+      <li>Led user-driven product development cycles with A/B tests to validate features.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <h3>Software Engineer · Tokopedia</h3>
+    <p class="meta">Oct 2018 – Jul 2021</p>
+    <ul>
+      <li>Built and launched Official Store services in Go for official sellers and their buyers.</li>
+      <li>Led features that improved operational efficiency and seller performance.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <h3>Junior Software Developer · PT Epicentrum Mahadaya Komunika</h3>
+    <p class="meta">Feb 2018 – Jul 2018</p>
+    <ul>
+      <li>Built the Go back end of an online travel agent (OTA) platform.</li>
+      <li>Maintained and optimised news sites built with Laravel.</li>
+    </ul>
+  </div>
 </section>
 
 <section>
@@ -127,14 +163,14 @@
 <section>
   <h2>Education</h2>
   <div class="item">
-    <h3><span class="todo">[OWNER TO CONFIRM: degree, field]</span> · <span class="todo">[OWNER TO CONFIRM: institution]</span></h3>
-    <p class="meta"><span class="todo">[OWNER TO CONFIRM: years] (or remove this section if you prefer)</span></p>
+    <h3>B.Sc. Computational and Data Science · Telkom University</h3>
+    <p class="meta">2014 – 2018 · GPA 3.89 / 4.00</p>
   </div>
 </section>
 
 <section>
   <h2>Languages</h2>
-  <p><span class="todo">[OWNER TO CONFIRM: spoken languages and levels, or remove]</span></p>
+  <p>Indonesian (native), English (professional).</p>
 </section>
 
 <div class="draft-banner">DRAFT for owner review. Remove highlighted slots and this banner before publishing.</div>
