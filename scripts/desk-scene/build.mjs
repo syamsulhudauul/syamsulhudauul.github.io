@@ -26,10 +26,10 @@ const AZ = 56;
 const ELEV = 30;
 const TOP = 74; // desk top surface
 const WALL_Y = -148; // front face of the back wall
-const UUL_X = -62;
+const UUL_X = -70;
 const LAMP = { x: 244, y: -34 };
 const GRO = { x: 190, y: -52, w: 14, d: 9 };
-const ZAFF_X = -178;
+const ZAFF_X = -176;
 
 // ---- world -------------------------------------------------------------------------------------
 const PLATE = { x: -300, y: -160, w: 600, d: 330, r: 14 };
@@ -59,8 +59,13 @@ const COLORS = {
   paper: "#eef2f7",
   wall: "#e6ebf3",
   floor: "#dde4ee",
-  rug: "#cdd8e6",
-  top: "#f4f6fa", // desk top, white laminate
+  rug: "#e3d0b8", // warm rug
+  top: "#ead6b4", // desk top, light oak
+  sand: "#efe0cb", // warm colour block on the wall
+  clay: "#d98e6b",
+  cork: "#d9bc92",
+  notecoral: "#f2a58f",
+  notemint: "#bfe0d0",
   body: "#dfe5ee", // desk carcass
   steel: "#aab5c4",
   graphite: "#3a4458",
@@ -110,7 +115,7 @@ ${colorCss}
 .dk-tile-glow{fill:#e6eefb;stroke:var(--anatomy-lit);stroke-width:1px;vector-effect:non-scaling-stroke;opacity:0}
 .dk-accent{fill:var(--anatomy-lit)}.dk-accent2{fill:#6fa7ad}.dk-accent3{fill:#9fb9e0}.dk-accent4{fill:#566277}.dk-accent5{fill:#2c3a5c}
 .dk-ao{fill:none;stroke:#1c2a45;stroke-width:7px;stroke-linecap:butt;opacity:.16;filter:blur(4px);transform:translateY(-3px)}
-.dk-glow-lamp{fill:#f0b955;opacity:.3;filter:blur(10px)}
+.dk-glow-lamp{fill:#f0b955;opacity:.42;filter:blur(10px)}
 .dk-cord{fill:none;stroke:var(--anatomy-hi);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .dk-grain{mix-blend-mode:multiply;opacity:.04;pointer-events:none}
 .dk-phone-lit{fill:#e6eefb;opacity:0}
@@ -195,6 +200,17 @@ function floor() {
 function wall() {
   layer("base", "back");
   box("wall", { x: -292, y: -156, w: 584, d: 8, r: 1 }, 0, 256, { tone: "lo", color: "wall", steps: 2 });
+  // warm colour block behind the two mascots, and a cork board with pinned sheets and notes
+  box("wall.block", { x: -184, y: WALL_Y, w: 246, d: 0.8, r: 8 }, 64, 150, { tone: "lo", color: "sand", steps: 6, crease: "none" });
+  const bf = WALL_Y + 0.8;
+  box("wall.cork", { x: -150, y: bf, w: 86, d: 1.2, r: 1.4 }, 134, 62, { tone: "lo", color: "cork", steps: 3, bevel: 0.3 });
+  const cf = bf + 1.2;
+  const paper = (name, x, z, w, h, sketch) => box(name, { x, y: cf, w, d: 0.5, r: 0.3 }, z, h, { tone: "lo", color: "white", steps: 2, crease: "none", extra: `<g transform="${faceY(cf + 0.5)}">${sketch}</g>` });
+  paper("wall.sheet0", -144, 140, 26, 36, `<path class="iso-line" data-tone="mid" d="${rectFlat(-140, 160, -132, 170, 1)}M-132 ${-165}H-128${rectFlat(-128, 160, -122, 170, 1)}"/>`);
+  paper("wall.sheet1", -112, 150, 28, 38, L("M-108 -182H-88M-108 -177H-92M-108 -172H-90", { tone: "faint", free: true }));
+  box("wall.note0", { x: -80, y: cf, w: 11, d: 0.4, r: 0.4 }, 168, 11, { tone: "lo", color: "note", steps: 2, crease: "none" });
+  box("wall.note1", { x: -84, y: cf, w: 11, d: 0.4, r: 0.4 }, 150, 11, { tone: "lo", color: "notecoral", steps: 2, crease: "none" });
+  box("wall.note2", { x: -144, y: cf, w: 10, d: 0.4, r: 0.4 }, 179, 10, { tone: "lo", color: "notemint", steps: 2, crease: "none" });
   // panel seams: each runs the full height from the skirting top to the wall top, edge to edge
   const seams = [-195, -98, -1, 96, 193].map((x) => seg([x, WALL_Y, 10], [x, WALL_Y, 256])).join("");
   attach("wall", `<g>${L(seams, { tone: "faint" })}</g>`);
@@ -286,14 +302,14 @@ function desk() {
   // grommet cap (the leads end on its sides)
   box("desk.grommet", { x: gro.x - 1.5, y: gro.y - 1.5, w: gro.w + 3, d: gro.d + 3, r: 4.5 }, TOP, 2.4, { tone: "lo", color: "graphite", steps: 5, crease: "none", extra: L(k.planOutline(gro, TOP + 2.4, P, 5), { tone: "lo" }) });
   // desk mat under the keyboard and mouse
-  box("desk.mat", { x: 22, y: 4, w: 140, d: 44, r: 4 }, TOP, 0.7, { tone: "lo", color: "graphite", steps: 5, crease: "none", extra: L(k.planOutline(k.insetPlan({ x: 22, y: 4, w: 140, d: 44, r: 4 }, 2.4), TOP + 0.7, P, 5), { tone: "faint" }) });
+  box("desk.mat", { x: 34, y: 4, w: 130, d: 44, r: 4 }, TOP, 0.7, { tone: "lo", color: "graphite", steps: 5, crease: "none", extra: L(k.planOutline(k.insetPlan({ x: 34, y: 4, w: 130, d: 44, r: 4 }, 2.4), TOP + 0.7, P, 5), { tone: "faint" }) });
 }
 
 // ---- PROPS / FRONT: monitor, keyboard, mouse, desk set, phone, lamp ------------------------------
 const ANCH = {};
 function monitor() {
   layer("props", "front");
-  const cx = 80;
+  const cx = 92;
   box("monitor.foot", { x: cx - 24, y: -38, w: 48, d: 24, r: 5 }, TOP, 2.4, { tone: "lo", color: "graphite", steps: 5, bevel: 0.4 });
   box("monitor.neck", { x: cx - 5, y: -30, w: 10, d: 7, r: 1.4 }, TOP + 2.4, 20, { tone: "lo", color: "steel", steps: 3 });
   const pz = TOP + 22.4;
@@ -336,7 +352,7 @@ function monitor() {
 }
 function keyboard() {
   layer("props", "front");
-  const KB = { x: 34, y: 15, w: 96, d: 30, r: 3 };
+  const KB = { x: 46, y: 15, w: 96, d: 30, r: 3 };
   const kz = TOP + 0.7;
   box("keyboard.case", KB, kz, 2.4, { tone: "lo", color: "white", steps: 4, bevel: 0.4 });
   const deck = k.insetPlan(KB, 2.6);
@@ -355,25 +371,40 @@ function keyboard() {
   attach("keyboard.case", L(k.planOutline(deck, zt, P, 3), { tone: "lo" }) + L(lines.join(""), { tone: "faint" }));
   box("keyboard.foot0", { x: KB.x + 6, y: KB.y + KB.d, w: 10, d: 1.4, r: 0.5 }, kz, 1.4, { tone: "lo", color: "steel", steps: 2, crease: "none" });
   box("keyboard.foot1", { x: KB.x + KB.w - 16, y: KB.y + KB.d, w: 10, d: 1.4, r: 0.5 }, kz, 1.4, { tone: "lo", color: "steel", steps: 2, crease: "none" });
-  const mouse = { x: 138, y: 22, w: 10, d: 16, r: 4.4 };
+  const mouse = { x: 150, y: 22, w: 10, d: 16, r: 4.4 };
   box("mouse", mouse, kz, 4.4, { tone: "lo", color: "white", steps: 6, bevel: 0.6, extra: L(k.lineOnTop([mouse.x + 5, mouse.y + 1.2], [mouse.x + 5, mouse.y + 8], kz + 4.4, P) + k.lineOnTop([mouse.x + 1.2, mouse.y + 8], [mouse.x + 8.8, mouse.y + 8], kz + 4.4, P), { tone: "lo" }) });
 }
 function deskSet() {
   layer("props", "front");
   // mug on a coaster, left of the keyboard (Uul's side)
   cyl("coaster", -60, 30, 8, TOP, 0.8, { tone: "lo", color: "steel", steps: 20 });
-  cyl("mug", -60, 30, 5.6, TOP + 0.8, 9.4, { tone: "lo", color: "white", steps: 20, bevel: 0.5, extra: L(k.ring(-60, 30, 4.4, TOP + 10.2, P, 16), { tone: "mid" }) + L(k.sideArc(-60, 30, 5.6, TOP + 4.5, P, 18), { tone: "faint" }) });
-  box("mug.handle", { x: -54.6, y: 28.4, w: 4.6, d: 3.2, r: 1.4 }, TOP + 3.4, 4.8, { tone: "lo", color: "white", steps: 4, crease: "none" });
+  cyl("mug", -60, 30, 5.6, TOP + 0.8, 9.4, { tone: "lo", color: "clay", steps: 20, bevel: 0.5, extra: L(k.ring(-60, 30, 4.4, TOP + 10.2, P, 16), { tone: "mid" }) + L(k.sideArc(-60, 30, 5.6, TOP + 4.5, P, 18), { tone: "faint" }) });
+  box("mug.handle", { x: -54.6, y: 28.4, w: 4.6, d: 3.2, r: 1.4 }, TOP + 3.4, 4.8, { tone: "lo", color: "clay", steps: 4, crease: "none" });
   // pen pot and three pens on the return
-  const pot = { x: -150, y: 82 };
+  const pot = { x: -154, y: 68 };
   cyl("pot", pot.x, pot.y, 5, TOP, 10, { tone: "lo", color: "teal", steps: 18, bevel: 0.4, extra: L(k.ring(pot.x, pot.y, 3.8, TOP + 10, P, 14), { tone: "lo" }) });
   [[-2, -1, 12, "navy"], [1.4, 1.6, 15, "blue"], [-0.4, 2.2, 10, "note"]].forEach(([dx, dy, hh, col], i) => cyl(`pot.pen${i}`, pot.x + dx, pot.y + dy, 0.9, TOP + 10, hh, { tone: "lo", color: col, steps: 8 }));
   // notebook with a ribbon on the return
-  const nb = { x: -168, y: 100, w: 44, d: 32, r: 2 };
+  const nb = { x: -209, y: 92, w: 44, d: 34, r: 2 };
   box("notebook.cover", nb, TOP, 2.6, { tone: "lo", color: "navy", steps: 4, bevel: 0.4, extra: L(k.planOutline(k.insetPlan(nb, 4), TOP + 2.6, P, 3), { tone: "faint" }) });
   box("notebook.block", { x: nb.x + 2, y: nb.y + 2, w: nb.w - 4, d: nb.d - 4, r: 1.4 }, TOP + 2.6, 2.4, { tone: "lo", color: "white", steps: 3 });
   box("notebook.ribbon", { x: nb.x + 30, y: nb.y + nb.d - 10, w: 2.4, d: 14, r: 0.4 }, TOP + 5, 0.5, { tone: "lo", color: "note", steps: 2, crease: "none" });
-  attach("notebook.block", L([5, 11, 17, 23].map((dy) => k.lineOnTop([nb.x + 6, nb.y + 2 + dy * 0.8], [nb.x + 26, nb.y + 2 + dy * 0.8], TOP + 5, P)).join(""), { tone: "faint", free: true }));
+  // left page: a few lines of notes; right page: a sketch of two boxes joined by a line, each box on its own page edge
+  const zp = TOP + 5;
+  const pg = (x0) => ({ x: x0, y: nb.y + 5, w: 17, d: 24 });
+  const lp = pg(nb.x + 5);
+  const rp = pg(nb.x + 23);
+  attach("notebook.block", L([6, 11, 16, 21].map((dy) => k.lineOnTop([lp.x + 2, nb.y + dy], [lp.x + 14, nb.y + dy], zp, P)).join(""), { tone: "faint", free: true }) +
+    L(k.planOutline({ x: rp.x + 1, y: rp.y + 2, w: 6, d: 5, r: 0.8 }, zp, P, 3) + k.planOutline({ x: rp.x + 10, y: rp.y + 2, w: 6, d: 5, r: 0.8 }, zp, P, 3) + k.planOutline({ x: rp.x + 5, y: rp.y + 13, w: 7, d: 6, r: 1.2 }, zp, P, 3) +
+      k.lineOnTop([rp.x + 7, rp.y + 4.5], [rp.x + 10, rp.y + 4.5], zp, P) + k.lineOnTop([rp.x + 4, rp.y + 7], [rp.x + 8.5, rp.y + 13], zp, P) + k.lineOnTop([rp.x + 13, rp.y + 7], [rp.x + 8.5, rp.y + 13], zp, P), { tone: "mid" }));
+  // sticky notes beside the mug, and a small succulent on the main run between the monitor and the lamp
+  box("sticky0", { x: -98, y: 22, w: 9, d: 9, r: 0.5 }, TOP, 0.6, { tone: "lo", color: "note", steps: 2, crease: "none" });
+  box("sticky1", { x: -96, y: 34, w: 9, d: 9, r: 0.5 }, TOP, 0.6, { tone: "lo", color: "notecoral", steps: 2, crease: "none" });
+  cyl("succulent.pot", 158, -40, 6, TOP, 7, { tone: "lo", color: "clay", steps: 16, bevel: 0.4, owner: "succulent" });
+  const s0 = [158, -40, TOP + 7 + 5];
+  ball("succulent.leaves0", s0, 5, "leaf", "succulent");
+  ball("succulent.leaves1", against(s0, 5, [-0.8, 0.3, 0.5], 3.6), 3.6, "leaf", "succulent");
+  ball("succulent.leaves2", against(s0, 5, [0.8, 0.2, 0.55], 3.2), 3.2, "leaf", "succulent");
   // headphones on a stand, right end of the desk behind the lamp
   const hp = { x: 236, y: 30 };
   cyl("headphones.base", hp.x, hp.y, 7, TOP, 1.6, { tone: "lo", color: "graphite", steps: 18 });
@@ -470,6 +501,8 @@ function shelf() {
   const l0 = [x0 + 98, y + 8, zb(0) + 11 + 6.6];
   ball("plant.leaves0", l0, 6.6, "leaf", "plant");
   ball("plant.leaves1", against(l0, 6.6, [-0.35, 0.1, 0.93], 4.6), 4.6, "leaf", "plant");
+  ball("plant.leaves2", against(l0, 6.6, [0.9, 0.1, 0.35], 4.2), 4.2, "leaf", "plant");
+  ball("plant.leaves3", against(l0, 6.6, [-0.9, 0.2, 0.3], 3.8), 3.8, "leaf", "plant");
   box("books.stack", { x: x0 + 58, y: y + 2, w: 26, d: 13, r: 0.8 }, zb(0), 5, { tone: "lo", color: "sky", steps: 2 });
   box("books.stack2", { x: x0 + 61, y: y + 3, w: 21, d: 11, r: 0.8 }, zb(0) + 5, 4, { tone: "lo", color: "teal", steps: 2 });
   // board 1: three storage boxes with blank label plates, a small server-rack toy
@@ -532,10 +565,10 @@ function mascots() {
     const bottom = Math.max(edgeY(wx + ((b0 - pose.w / 2) * s) / px), edgeY(wx + ((b1 - pose.w / 2) * s) / px), edgeY(wx)) + 5;
     return { who, s, w, h, x: left, y: bottom - h, cx: sx, bottom };
   };
-  const uul = place("uul", UUL_X, 72);
-  const zaff = place("zaff", ZAFF_X, 0.6 * 72, POSES.zaff.idle.body); // Zaff's head is 0.6 x Uul's width (plan 8.1)
+  const uul = place("uul", UUL_X, 100);
+  const zaff = place("zaff", ZAFF_X, 0.6 * 100, POSES.zaff.idle.body); // Zaff's head is 0.6 x Uul's width (plan 8.1)
   const out = [];
-  for (const m of [uul, zaff]) {
+  for (const m of [zaff, uul]) { // Zaff first: Uul stands in front of him
     const p = POSES[m.who].idle;
     ANCH[`${m.who}Stand`] = { x: r1(m.cx), y: r1(m.bottom), w: r1(m.w), h: r1(m.h), left: r1(m.x), top: r1(m.y) };
     out.push(`<g data-slot="${m.who}"><image data-pose="idle" href="${p.src}" x="${m.x.toFixed(1)}" y="${m.y.toFixed(1)}" width="${m.w.toFixed(1)}" height="${m.h.toFixed(1)}" preserveAspectRatio="none"/></g>`);
