@@ -49,6 +49,7 @@ li { list-style: none; }
 
 /* Proof strip: three real numbers. tabular-nums keeps them aligned. */
 .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.proof[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .proof > div { padding: var(--s4) var(--s4); border-left: 1px solid var(--line); min-width: 0; }
 .proof > div:first-child { border-left: 0; }
 .proof dt { font: 800 clamp(1.05rem, .85rem + 1vw, 1.6rem)/1.15 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; text-wrap: balance; }

@@ -61,10 +61,9 @@ stack:
 # Shown under the hero as hard proof. Keep to 3 visible items — more reads as noise.
 # hidden: true holds an item back until the owner clears it (the builder skips it).
 proof:
-  # Hidden until the owner confirms it is cleared under the NDA.
+  # Cleared under the NDA by the owner (2026-12-01).
   - value: "10M+"
     label: users served by systems I build on
-    hidden: true
   - value: "8+ yrs"
     label: backend & applied AI
   - value: "Target p95 < 1 s"

@@ -16,6 +16,6 @@
   </div>
 </section>{{end}}
 
-{{define "proof"}}{{with .Proof}}<dl class="proof">
+{{define "proof"}}{{with .Proof}}<dl class="proof" data-n="{{len .}}">
   {{range .}}<div><dt>{{.Value}}</dt><dd>{{.Label}}</dd></div>{{end}}
 </dl>{{end}}{{end}}

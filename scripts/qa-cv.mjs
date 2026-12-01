@@ -168,7 +168,7 @@ async function skim(s) {
     if (k === 'cv' && !v.found) { console.log('  --   cv button not rendered (CV gate closed), expected until the owner approves'); continue; }
     check(r, `${k}: present, inside the first viewport, visible and clickable`, v.found && v.inView && v.clickable && v.opacity === '1' && v.visibility === 'visible', JSON.stringify(v));
   }
-  check(r, 'proof strip shows exactly the three real items', probe.proofItems.length === 3, probe.proofItems.join(' | '));
+  check(r, 'proof strip shows exactly the real items from site.yaml (4: 10M+, 8+ yrs, p95 target, NDCG@10)', probe.proofItems.length === 4, probe.proofItems.join(' | '));
   check(r, 'no animation on a text node touches opacity', probe.textAnims === 0 && probe.textTransitions === 0, `animations ${probe.textAnims}, transitions on opacity ${probe.textTransitions}`);
   check(r, 'LCP under 2.0 s (mid-range phone profile)', probe.lcp < 2000, `${Math.round(probe.lcp)} ms on <${probe.lcpEl}>`);
   // plan 14.1 wants the H1 as the LCP element. The static composite inlines the desk with two eager mascot images, which can

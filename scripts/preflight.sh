@@ -129,7 +129,7 @@ if grep -lE '/bisnis' dist/index.html dist/404.html dist/work/*/index.html 2>/de
 else
   pass "no /bisnis reference on the CV pages"
 fi
-# NDA hold: "10M+ users" and "millions of users" stay out until the owner confirms clearance.
+# NDA hold: cleared by the owner on 2026-12-01; the guard only bites if an item is set hidden: true again.
 if grep -qE '^[[:space:]]*hidden:[[:space:]]*true' content/site.yaml && grep -rqE '10M(\+|&#43;)|millions of users' dist/index.html dist/work; then
   fail "10M+ / millions-of-users text reached the CV pages while hidden: true is set"
 else
