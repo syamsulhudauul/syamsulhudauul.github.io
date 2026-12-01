@@ -178,8 +178,7 @@
     document.querySelector('.lang-toggle').setAttribute('aria-label', t.langAria);
     document.getElementById('umkm-brand').setAttribute('aria-label', t.brandAria);
     document.querySelector('.site-links').setAttribute('aria-label', t.mainNav);
-    const cta = document.getElementById('ctaBtn');
-    if (cta) cta.href = cta.dataset.wa + '?text=' + encodeURIComponent(t.waText);
+    document.querySelectorAll('a[data-wa]').forEach(a => { a.href = a.dataset.wa + '?text=' + encodeURIComponent(t.waText); });
     document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   }
   function setLang(next) {

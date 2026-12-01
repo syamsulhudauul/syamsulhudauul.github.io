@@ -1,0 +1,21 @@
+/* S0 nav: sticky 56 px bar, hairline border, a compact WhatsApp pill on phones. */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: 56px;
+  margin-bottom: 8px;
+  background: var(--bg);
+}
+html { scroll-padding-top: 72px; }
+section[id], #layanan, #contact { scroll-margin-top: 72px; }
+.nav-wa { display: none; min-height: 44px; padding: 8px 16px; font-size: .875rem; border-radius: 999px; }
+@media (max-width: 600px) {
+  /* line 1: brand + WhatsApp pill; line 2: page links + language toggle */
+  .nav { gap: 2px 8px; padding: 6px 0; }
+  .nav-right { display: contents; }
+  .nav-brand { order: 1; flex: 1 1 200px; min-width: 200px; }
+  .nav-wa { order: 2; display: inline-flex; }
+  .site-links { order: 3; flex: 1 1 auto; }
+  .lang-toggle { order: 4; }
+}

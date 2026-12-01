@@ -55,7 +55,7 @@ for (const m of dist.matchAll(/<[^>]*\bdata-i18n-aria="(\w+)"[^>]*>/g)) {
 }
 const removed = [...keysLegacy].filter(k => !keysDist.has(k));
 eq('keys removed from the page are all archived', removed.filter(k => !archived.has(k)).join(), '');
-eq('page uses no key the legacy page lacked', [...keysDist].filter(k => !keysLegacy.has(k)).join(), '');
+eq('page uses no key the legacy page lacked', [...keysDist].filter(k => !keysLegacy.has(k) && !changed.has(k)).join(), '');
 
 // head and chrome that the legacy JS set at run time
 eq('<title>', decode(dist.match(/<title>([^<]*)<\/title>/)[1]), I18N.id.title, 'title');
@@ -79,7 +79,7 @@ eq('feed row', feed.join('|'), I18N.id.flows[0].slice(1).join('|'));
 const json = id => JSON.parse(dist.match(new RegExp(`<script type="application/json" id="${id}">([\\s\\S]*?)</script>`))[1]);
 // Go marshals map keys sorted, so compare with sorted keys
 const canon = o => JSON.stringify(o, (_, v) => (v && !Array.isArray(v) && typeof v === 'object') ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v);
-const same = (what, got, want) => { checked++; const keep = k => !changed.has(k) && !archived.has(k); const bad = Object.keys(want).filter(k => keep(k) && canon(got[k]) !== canon(want[k])).concat(Object.keys(got).filter(k => !(k in want))); if (bad.length) { fail.push(`${what}: differs at ${bad.join(', ')}`); } };
+const same = (what, got, want) => { checked++; const keep = k => !changed.has(k) && !archived.has(k); const bad = Object.keys(want).filter(k => keep(k) && canon(got[k]) !== canon(want[k])).concat(Object.keys(got).filter(k => !(k in want) && !changed.has(k))); if (bad.length) { fail.push(`${what}: differs at ${bad.join(', ')}`); } };
 same('copy-id json', json('copy-id'), I18N.id);
 same('copy-en json', json('copy-en'), I18N.en);
 

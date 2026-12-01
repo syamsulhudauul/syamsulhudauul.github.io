@@ -1,0 +1,41 @@
+/* Design tokens for /bisnis/ (plan section 10). Loaded first; base.css and umkm-design.css
+   still redeclare the older names until the cut-over, with the same values. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/bisnis/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --bg: #faf7ef;
+  --cream: #fffdf7;
+  --sage: #e7eee1;
+  --sage-line: #bac8b7;
+  --sand: #f8e5bd;
+  --sand-line: #e2d4b9;
+  --forest: #254e3b;
+  --forest-deep: #173b2b;
+  --ink: #20372f;
+  --muted: #45594e;
+  --wa: #1fa855;
+  --wa-soft: #d9f5e3;
+  --chaos: #e8735a;
+  --zaff: #f3c95f;
+  --uul-navy: #3f4863;
+
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-inout: cubic-bezier(.45, 0, .55, 1);
+  --ease-in: cubic-bezier(.4, 0, 1, 1);
+  --spring-fallback: cubic-bezier(.34, 1.56, .64, 1);
+  --spring: var(--spring-fallback);
+  --dur-tap: 180ms; --dur-pop: 320ms; --dur-fly: 520ms; --dur-card: 400ms;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --spring: linear(0, .075, .25, .464, .674, .851, .984, 1.07, 1.114, 1.126, 1.117, 1.094,
+                     1.067, 1.041, 1.018, 1.002, .991, .986, .984, .985, .988, .992, .995, .998, 1);
+  }
+}

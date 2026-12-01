@@ -1,0 +1,4 @@
+/* S1 hero: display face on the headline. The B scene art and its anchors stay in umkm-design.css. */
+.hero h1, .card-title, .final-cta h2 { font-family: var(--font-display); font-weight: 800; }
+.hero h1 { letter-spacing: -.035em; }
+.hero-actions .btn { min-height: 48px; }
