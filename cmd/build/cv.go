@@ -152,7 +152,7 @@ func renderCV(home pageData) error {
 	if page.Hits, err = deskHits(c.EN); err != nil {
 		return err
 	}
-	if page.PosesJSON, err = posesJSON(); err != nil {
+	if page.PosesJSON, err = deskPosesJSON(); err != nil {
 		return err
 	}
 	lines := map[string]string{}
@@ -252,8 +252,8 @@ func deskHits(en map[string]string) ([]deskHit, error) {
 
 type stand struct{ X, Y, W, H, Left, Top float64 }
 
-// posesJSON inlines the pose map and prints the states still on a fallback (plan 8.3).
-func posesJSON() (template.JS, error) {
+// deskPosesJSON inlines the pose map and prints the states still on a fallback (plan 8.3).
+func deskPosesJSON() (template.JS, error) {
 	b, err := os.ReadFile(posesFile)
 	if err != nil {
 		return "", err
