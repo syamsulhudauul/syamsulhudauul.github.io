@@ -33,6 +33,16 @@ else
   pass "no placeholders"
 fi
 
+echo "== unconfirmed copy"
+# [INSERT ...] and [OWNER TO CONFIRM ...] mark facts the owner has not supplied. They may live in
+# content/bisnis/copy.yaml while drafting, but must never reach the rendered site.
+if grep -rIEq '\[(INSERT|OWNER TO CONFIRM)' dist; then
+  fail "unconfirmed-copy marker reached dist/ (supply the fact or remove the line)"
+  grep -rIEno '\[(INSERT|OWNER TO CONFIRM)[^]]*' dist | head -5
+else
+  pass "no [INSERT ...] / [OWNER TO CONFIRM ...] markers"
+fi
+
 echo "== local leakage"
 if grep -rIEq '(localhost:[0-9]+|127\.0\.0\.1|/Users/[a-z._-]+/|/home/[a-z._-]+/)' dist; then
   fail "localhost or local filesystem path in output"

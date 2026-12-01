@@ -185,6 +185,10 @@ func build() error {
 	if err := copyTree(filepath.Join(staticDir, "bisnis"), filepath.Join(outDir, "bisnis")); err != nil {
 		return err
 	}
+	// /bisnis/index.html is generated from content/bisnis and templates/bisnis, after the static copy.
+	if err := renderBisnis(); err != nil {
+		return err
+	}
 	if err := writeSitemap(site, works); err != nil {
 		return err
 	}

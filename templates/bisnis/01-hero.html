@@ -1,0 +1,29 @@
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="umkm-title">
+      <div class="shop-hero">
+        <div class="shop-hero-copy">
+          <p class="hero-badge" data-i18n="heroBadge">{{t "heroBadge"}}</p>
+          <h1 id="umkm-title" data-i18n="h1" data-html>{{th "h1"}}</h1>
+          <p class="hero-desc" data-i18n="sub">{{t "sub"}}</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact" data-i18n="heroContact">{{t "heroContact"}}</a>
+            <a class="btn btn-secondary" href="#layanan" data-i18n="heroWork">{{t "heroWork"}}</a>
+          </div>
+        </div>
+        <div class="shop-hero-media mascot-stage" data-live>
+          <div class="mascot-frame">
+            <!-- Approved B scene, positioned on the 1408 × 768 canvas in couple-scene.json. -->
+            <img class="shop-hero-art" src="/static/art/hero/couple/plate-couple.webp" alt="{{t "heroAlt"}}" data-i18n-alt="heroAlt" width="1408" height="768" fetchpriority="high">
+            <div class="hero-cast" aria-hidden="true">
+              <span class="hero-actor hero-wann" style="left:10.72%;top:49.87%;width:16.48%"><img src="/static/art/hero/wann.webp?v=scene2" alt="" width="234" height="307" decoding="async"></span>
+              <span class="hero-actor hero-uul" style="left:28.62%;top:36.98%;width:26.70%"><img src="/static/art/hero/couple/uul-couple-wave.webp" alt="" width="376" height="430" decoding="async"></span>
+              <span class="hero-actor hero-zaff" data-seq="heroZaff" style="left:54.33%;top:68.49%;width:12.22%"><span class="sprite"><img src="/static/art/hero/couple/zaff-pet-idle.webp" alt="" width="172" height="238" decoding="async"></span></span>
+            </div>
+            <button type="button" class="mascot-hit" data-mascot="wann" data-i18n-aria="wannBtn" aria-label="{{t "wannBtn"}}" style="left:10.72%;top:49.87%;width:16.48%;height:39.58%"></button>
+            <button type="button" class="mascot-hit" data-mascot="uul" data-i18n-aria="uulBtn" aria-label="{{t "uulBtn"}}" style="left:28.62%;top:36.98%;width:25.57%;height:55.99%"></button>
+            <button type="button" class="mascot-hit" data-mascot="zaff" data-i18n-aria="zaffBtn" aria-label="{{t "zaffBtn"}}" style="left:54.33%;top:68.49%;width:12.22%;height:30.99%"></button>
+          </div>
+          <p class="mascot-bubble" role="status"></p>
+        </div>
+      </div>
+    </section>

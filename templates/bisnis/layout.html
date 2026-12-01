@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://syamsulhudauul.github.io/bisnis/">
+  <title>{{t "title"}}</title>
+  <link rel="icon" href="/static/art/uul-mark.png" type="image/png">
+  <link rel="stylesheet" href="/bisnis/css/base.css">
+  <link rel="stylesheet" href="/bisnis/umkm-design.css?v=20261130-sage-b">
+</head>
+<body>
+
+  <div class="container" id="top">
+{{template "00-nav.html" .}}
+    <main>
+{{template "01-hero.html" .}}
+{{template "03-layanan.html" .}}
+{{template "06-cta.html" .}}
+    </main>
+  </div>
+
+  <script type="application/json" id="copy-id">{{.IDJSON}}</script>
+  <script type="application/json" id="copy-en">{{.ENJSON}}</script>
+  <script src="/bisnis/js/core.js" defer></script>
+</body>
+</html>
