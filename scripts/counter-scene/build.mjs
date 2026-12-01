@@ -102,6 +102,40 @@ ${colorCss}
 .cs-shadow{fill:#4b3a1c;opacity:.22;filter:blur(7px)}
 .cs-bulb{--anatomy-shade-0:#f0d79a;--anatomy-shade-1:#f4dfa8;--anatomy-shade-2:#f8e7bb;--anatomy-shade-3:#fcefcf;--anatomy-top:#fff8e4}
 .cs-grain{mix-blend-mode:multiply;opacity:.04;pointer-events:none}
+/* scene states: the page toggles s-chats, s-book, s-pack and s-sorted on the svg (counter.model.js) */
+.cs-mess-book,.cs-mess-pack,.cs-clean-book,.cs-clean-pack{opacity:0;transition:opacity 200ms ease-out}
+.s-book .cs-mess-book,.s-pack .cs-mess-pack{opacity:1}
+.s-sorted .cs-mess-book,.s-sorted .cs-mess-pack{opacity:0}
+.s-sorted .cs-clean-book,.s-sorted .cs-clean-pack{opacity:1}
+.cs-row{transition:transform 400ms var(--ease-out,ease-out)}
+.s-book .cs-row{transform:translateX(var(--jx))}
+.s-sorted .cs-row{transform:none}
+.cs-tickmark{fill:none;stroke:#3b5a49;stroke-width:1px;stroke-linecap:round;opacity:0;transition:opacity 200ms;vector-effect:non-scaling-stroke}
+.s-sorted .cs-tickmark{opacity:1}
+.cs-tab{fill:#e2d4b9;transition:fill 180ms ease-out}
+.cs-tab.is-filled{fill:#3b5a49}
+.cs-phone-lit{fill:#d9f5e3;opacity:0;transition:opacity 200ms}
+.s-chats .cs-phone-lit{opacity:.5}
+.cs-badge-dot{opacity:0;transition:opacity 160ms}
+.s-chats .cs-badge-dot{opacity:1}
+.cs-light{fill:#c9d8c0;transition:fill 200ms}
+.s-pack .cs-light{fill:#e8735a;animation:cs-blink 1s steps(1,end) infinite}
+.s-sorted .cs-light{fill:#1fa855;animation:none}
+.cs-label{fill:#fffdf7;stroke:#c4b99f;stroke-width:.6px;vector-effect:non-scaling-stroke}
+.counter-scene .cs-strike.iso-line{stroke:#e8735a}
+.counter-scene .cs-tick-line.iso-line{stroke:#3b5a49}
+[data-part="phone-body"]{transform-box:fill-box;transform-origin:50% 100%}
+.cs-wiggle{animation:cs-wig 450ms cubic-bezier(.34,1.56,.64,1) 1}
+.cs-pose{transition-property:opacity;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+[data-slot]{transform-box:fill-box;transform-origin:50% 100%}
+@keyframes cs-blink{50%{opacity:.25}}
+@keyframes cs-wig{0%,100%{rotate:0deg}25%{rotate:-3deg}60%{rotate:3deg}}
+@keyframes cs-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+.is-live [data-slot]{animation:cs-breathe 3s cubic-bezier(.45,0,.55,1) infinite}
+.is-live [data-slot=zaff]{animation-delay:-2.4s}
+.is-live [data-slot=uul]{animation-delay:-.9s}
+:not(.is-live)>.counter-scene *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.counter-scene *{animation:none!important;transition:none!important}}
 `;
 
 // ---- drawing helpers ---------------------------------------------------------------------------
@@ -262,8 +296,8 @@ function mascots() {
     const shadow = `<ellipse class="cs-shadow" cx="${sx.toFixed(1)}" cy="${(sy - 4).toFixed(1)}" rx="${(w * 0.42).toFixed(1)}" ry="${(w * 0.07).toFixed(1)}"/>`;
     out.push(`<g data-slot="${who}">${shadow}<image data-pose="idle" href="${pose.full}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${hFull.toFixed(1)}" preserveAspectRatio="none"/></g>`);
   };
-  place("uul", -158, -6, 128, "uul"); // Uul behind the notebook and ticket rail
-  place("zaff", 58, -4, 250, "zaff"); // Zaff beside the laptop; its 704-wide canvas holds a narrow body
+  place("uul", -165, -6, 128, "uul"); // Uul behind the notebook and ticket rail
+  place("zaff", -15, -4, 250, "zaff"); // Zaff beside the laptop; its 704-wide canvas holds a narrow body
   return out.join("");
 }
 
@@ -278,70 +312,87 @@ function counter() {
   prismL(FRONT_LAYER, "counter.top", L_TOP, 78, 6, { tone: "lo", color: "wood", extra: L(k.onTop(inset(L_TOP, 5), TOP, P, true), { tone: "faint" }) });
 }
 
+// screen-space bounding box of a world box, in viewBox units
+function hot(plan, z0, z1) {
+  const pts = k.boxCorners(plan, z0, z1).map((p) => at(p));
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  return { x: +Math.min(...xs).toFixed(1), y: +Math.min(...ys).toFixed(1), w: +(Math.max(...xs) - Math.min(...xs)).toFixed(1), h: +(Math.max(...ys) - Math.min(...ys)).toFixed(1) };
+}
+
 function notebook() {
   const L1 = FRONT_LAYER;
-  const x = -184;
-  box(L1, "book.cover", { x, y: 8, w: 62, d: 46, r: 3 }, TOP, 3, { tone: "lo", color: "forest", steps: 5, bevel: 0.5 });
-  box(L1, "book.block", { x: x + 2, y: 10, w: 58, d: 42, r: 2 }, TOP + 3, 3, { tone: "lo", color: "cream", steps: 4 });
-  const spread = (name, sx) => box(L1, name, { x: sx, y: 12, w: 27, d: 38, r: 1.6 }, TOP + 6, 0.8, { tone: "lo", color: "cream", steps: 4, crease: "none" });
-  spread("book.page-l", x + 3.5);
-  spread("book.page-r", x + 31.5);
+  const x = -190;
+  box(L1, "book.cover", { x, y: 8, w: 50, d: 46, r: 3 }, TOP, 3, { tone: "lo", color: "forest", steps: 5, bevel: 0.5 });
+  box(L1, "book.block", { x: x + 2, y: 10, w: 46, d: 42, r: 2 }, TOP + 3, 3, { tone: "lo", color: "cream", steps: 4 });
+  const spread = (name, sx) => box(L1, name, { x: sx, y: 12, w: 21, d: 38, r: 1.6 }, TOP + 6, 0.8, { tone: "lo", color: "cream", steps: 4, crease: "none" });
+  spread("book.page-l", x + 3);
+  spread("book.page-r", x + 26);
   const zb = TOP + 6.8;
   const ruleSet = (x0, lens) => [0, 1, 2, 3, 4].map((i) => L(k.lineOnTop([x0, 18 + i * 6.4], [x0 + lens[i % lens.length], 18 + i * 6.4], zb, P), { tone: "lo", free: true })).join("");
-  attach("book.page-l", ruleSet(x + 7, [21, 17, 21, 17, 19]));
-  attach("book.page-r", ruleSet(x + 35, [19, 14, 19, 19, 14]) + L(k.lineOnTop([x + 30.5, 12], [x + 30.5, 50], zb, P), { tone: "mid" }));
-  box(L1, "book.pen", { x: x + 66, y: 14, w: 3.4, d: 36, r: 1.7 }, TOP, 3.4, { tone: "lo", color: "ink", steps: 6 });
+  const strike = (x0, lens, from, to) => [...Array(to - from).keys()].map((n) => n + from).map((i) => L(k.lineOnTop([x0 - 1, 18 + i * 6.4 + 2.2], [x0 + lens[i % lens.length] + 1, 18 + i * 6.4 - 2.2], zb, P), { tone: "lo", className: "cs-strike", free: true })).join("");
+  const check = (x0, from, to) => [...Array(to - from).keys()].map((n) => n + from).map((i) => L(k.lineOnTop([x0, 18 + i * 6.4 - 0.4], [x0 + 1.1, 18 + i * 6.4 + 0.8], zb, P) + k.lineOnTop([x0 + 1.1, 18 + i * 6.4 + 0.8], [x0 + 2.8, 18 + i * 6.4 - 2], zb, P), { tone: "lo", className: "cs-tick-line", free: true })).join("");
+  const lensL = [15, 12, 15, 12, 14];
+  const lensR = [14, 10, 14, 14, 10];
+  attach("book.page-l", ruleSet(x + 6.5, lensL) + `<g class="cs-mess-book">${strike(x + 6.5, lensL, 0, 2)}${strike(x + 6.5, lensL, 3, 4)}</g><g class="cs-clean-book">${check(x + 4, 0, 5)}</g>`);
+  attach("book.page-r", ruleSet(x + 29, lensR) + L(k.lineOnTop([x + 24.5, 12], [x + 24.5, 50], zb, P), { tone: "mid" }) + `<g class="cs-mess-book">${strike(x + 29, lensR, 1, 3)}${L(k.lineOnTop([x + 29, 18 + 4 * 6.4 + 2.6], [x + 29 + 14, 18 + 4 * 6.4 + 2.6], zb, P), { tone: "lo", className: "cs-strike", free: true })}</g><g class="cs-clean-book">${check(x + 27, 0, 5)}</g>`);
+  box(L1, "book.pen", { x: x + 53, y: 14, w: 3.4, d: 36, r: 1.7 }, TOP, 3.4, { tone: "lo", color: "ink", steps: 6 });
   attach("book.cover", L(k.ring(x + 8, 49, 3.2, TOP + 3, P, 18), { tone: "faint" }));
-  box(L1, "book.pen-clip", { x: x + 66.6, y: 18, w: 2.2, d: 10, r: 0.8 }, TOP + 3.4, 0.8, { tone: "lo", color: "kraft", steps: 3, crease: "none" });
-  box(L1, "book.note-yellow", { x: x + 4, y: 38, w: 12, d: 12, r: 0.6 }, TOP + 6.8, 0.6, { tone: "lo", color: "yellow", steps: 2, crease: "none" });
-  box(L1, "book.note-coral", { x: x + 45, y: 38, w: 12, d: 12, r: 0.6 }, TOP + 6.8, 0.6, { tone: "lo", color: "coral", steps: 2, crease: "none" });
-  box(L1, "book.note-sage", { x: x + 46, y: 13, w: 11, d: 11, r: 0.6 }, TOP + 6.8, 0.6, { tone: "lo", color: "sage", steps: 2, crease: "none" });
-  ANCH.bookSpread = { x: +at([x + 31, 31, zb])[0].toFixed(1), y: +at([x + 31, 31, zb])[1].toFixed(1), corners: [[x + 3.5, 12], [x + 58.5, 12], [x + 58.5, 50], [x + 3.5, 50]].map(([a, b]) => at([a, b, zb]).map((v) => +v.toFixed(1))) };
+  box(L1, "book.pen-clip", { x: x + 53.6, y: 18, w: 2.2, d: 10, r: 0.8 }, TOP + 3.4, 0.8, { tone: "lo", color: "kraft", steps: 3, crease: "none" });
+  box(L1, "book.note-yellow", { x: x + 4, y: 38, w: 10, d: 10, r: 0.6 }, TOP + 6.8, 0.6, { tone: "lo", color: "yellow", steps: 2, crease: "none", extra: `<g class="cs-mess-book" data-lift="2">${L(k.lineOnTop([x + 5.5, 41], [x + 12.5, 41], TOP + 7.4, P), { tone: "lo", free: true })}</g>` });
+  box(L1, "book.note-coral", { x: x + 36, y: 38, w: 10, d: 10, r: 0.6 }, TOP + 6.8, 0.6, { tone: "lo", color: "coral", steps: 2, crease: "none" });
+  box(L1, "book.note-sage", { x: x + 37, y: 13, w: 9, d: 9, r: 0.6 }, TOP + 6.8, 0.6, { tone: "lo", color: "sage", steps: 2, crease: "none" });
+  ANCH.bookSpread = { x: +at([x + 25, 31, zb])[0].toFixed(1), y: +at([x + 25, 31, zb])[1].toFixed(1), corners: [[x + 3, 12], [x + 47, 12], [x + 47, 50], [x + 3, 50]].map(([a, b]) => at([a, b, zb]).map((v) => +v.toFixed(1))) };
+  ANCH.hot = { ...(ANCH.hot || {}), book: hot({ x: x - 2, y: 6, w: 62, d: 50 }, TOP, TOP + 10) };
 }
 
 function rail() {
   const L1 = FRONT_LAYER;
-  const x0 = -112;
-  const x1 = -6;
+  const x0 = -134;
+  const x1 = x0 + 86;
   const y = 8;
   const barZ = TOP + 24;
   for (const [i, bx] of [x0, x1 - 5].entries()) box(L1, `rail.bracket${i}`, { x: bx, y, w: 5, d: 5, r: 1 }, TOP, 24, { tone: "lo", color: "forest", steps: 3 });
   box(L1, "rail.bar", { x: x0, y: y + 0.5, w: x1 - x0, d: 4, r: 1.5 }, barZ, 4, { tone: "lo", color: "wood", steps: 4 });
   const slots = [];
   for (let i = 0; i < 8; i++) {
-    const sx = x0 + 8 + i * 11.4;
-    const tally = Array.from({ length: i + 1 }, (_, t) => `M${(sx + 1.4 + t * 0.95).toFixed(1)} ${(-(TOP + 8)).toFixed(1)}V${(-(TOP + 13)).toFixed(1)}`).join("");
-    box(L1, `rail.slip${i}`, { x: sx, y: y + 1.5, w: 9, d: 1.2, r: 0.4 }, TOP + 4, 20, { tone: "lo", color: "cream", steps: 2, extra: `<g transform="${faceY(y + 2.7)}">${L(tally, { tone: "lo", free: true })}</g>` });
-    box(L1, `rail.clip${i}`, { x: sx + 2.6, y: y + 0.6, w: 3.8, d: 3.8, r: 0.8 }, barZ + 4, 2, { tone: "lo", color: "kraft", steps: 3, crease: "none" });
-    const [sx2, sy2] = at([sx + 4.5, y + 2.7, TOP + 14]);
+    const sx = x0 + 7 + i * 9.2;
+    const tally = Array.from({ length: i + 1 }, (_, t) => `M${(sx + 1.2 + t * 0.8).toFixed(1)} ${(-(TOP + 8)).toFixed(1)}V${(-(TOP + 13)).toFixed(1)}`).join("");
+    const tab = `<path class="cs-tab" data-slip="${i}" d="${rectFlat(sx + 1, TOP + 15.5, sx + 6.6, TOP + 19.2, 0.6)}"/>`;
+    box(L1, `rail.slip${i}`, { x: sx, y: y + 1.5, w: 7.6, d: 1.2, r: 0.4 }, TOP + 4, 20, { tone: "lo", color: "cream", steps: 2, extra: `<g transform="${faceY(y + 2.7)}">${tab}${L(tally, { tone: "lo", free: true })}</g>` });
+    box(L1, `rail.clip${i}`, { x: sx + 2, y: y + 0.6, w: 3.6, d: 3.6, r: 0.8 }, barZ + 4, 2, { tone: "lo", color: "kraft", steps: 3, crease: "none" });
+    const [sx2, sy2] = at([sx + 3.8, y + 2.7, TOP + 14]);
     slots.push({ i, x: +sx2.toFixed(1), y: +sy2.toFixed(1) });
   }
   ANCH.railSlot = slots;
-  cyl(L1, "rail.spike-base", x1 + 1, y + 16, 4.4, TOP, 2, { tone: "lo", color: "forest", steps: 14 });
-  cyl(L1, "rail.spike", x1 + 1, y + 16, 1, TOP + 2, 16, { tone: "lo", color: "kraft", steps: 8 });
+  cyl(L1, "rail.spike-base", x1 + 6, y + 16, 4.4, TOP, 2, { tone: "lo", color: "forest", steps: 14 });
+  cyl(L1, "rail.spike", x1 + 6, y + 16, 1, TOP + 2, 16, { tone: "lo", color: "kraft", steps: 8 });
 }
 
 function laptop() {
   const L1 = FRONT_LAYER;
-  const x = 44;
+  const x = 54;
   const y = 18;
-  box(L1, "laptop.base", { x, y: y + 2, w: 62, d: 38, r: 3 }, TOP, 3, { tone: "lo", color: "glass", steps: 5, bevel: 0.4 });
-  box(L1, "laptop.keys", { x: x + 5, y: y + 6, w: 52, d: 16, r: 1.2 }, TOP + 3, 0.7, { tone: "lo", color: "sand", steps: 3, crease: "none", extra: L(Array.from({ length: 3 }, (_, i) => k.lineOnTop([x + 6.5, y + 10 + i * 4.4], [x + 55.5, y + 10 + i * 4.4], TOP + 3.7, P)).join(""), { tone: "faint", free: true }) });
-  box(L1, "laptop.trackpad", { x: x + 21, y: y + 27, w: 20, d: 9, r: 1.6 }, TOP + 3, 0.5, { tone: "lo", color: "sand", steps: 4, crease: "none" });
-  box(L1, "laptop.hinge", { x: x + 3, y: y + 2, w: 56, d: 3.6, r: 1.6 }, TOP + 3, 3, { tone: "lo", color: "forest", steps: 4 });
+  box(L1, "laptop.base", { x, y: y + 2, w: 50, d: 38, r: 3 }, TOP, 3, { tone: "lo", color: "glass", steps: 5, bevel: 0.4 });
+  box(L1, "laptop.keys", { x: x + 4, y: y + 6, w: 42, d: 16, r: 1.2 }, TOP + 3, 0.7, { tone: "lo", color: "sand", steps: 3, crease: "none", extra: L(Array.from({ length: 3 }, (_, i) => k.lineOnTop([x + 5.5, y + 10 + i * 4.4], [x + 44.5, y + 10 + i * 4.4], TOP + 3.7, P)).join(""), { tone: "faint", free: true }) });
+  box(L1, "laptop.trackpad", { x: x + 17, y: y + 27, w: 16, d: 9, r: 1.6 }, TOP + 3, 0.5, { tone: "lo", color: "sand", steps: 4, crease: "none" });
+  box(L1, "laptop.hinge", { x: x + 3, y: y + 2, w: 44, d: 3.6, r: 1.6 }, TOP + 3, 3, { tone: "lo", color: "forest", steps: 4 });
   // lid with the order dashboard drawn in its front face
-  const lid = { x: x + 1, y: y, w: 60, d: 3, r: 1.2 };
+  const lid = { x: x + 1, y: y, w: 48, d: 3, r: 1.2 };
   const lz = TOP + 6;
   const faceYpos = lid.y + lid.d;
-  const sc = { x0: x + 5, x1: x + 57, z0: lz + 5, z1: lz + 34 };
+  const sc = { x0: x + 4, x1: x + 45, z0: lz + 5, z1: lz + 34 };
+  const JX = [0, 2.6, -2, 3.2, -2.6, 1.8];
   const rows = Array.from({ length: 6 }, (_, i) => {
     const z = sc.z1 - 9 - i * 3.9;
-    return `<path class="cs-bar" d="M${sc.x0 + 3} ${-z}H${sc.x0 + 14}M${sc.x0 + 18} ${-z}H${sc.x0 + 31}M${sc.x0 + 35} ${-z}H${sc.x0 + 40}"/><circle class="cs-soft" cx="${sc.x1 - 5}" cy="${-z}" r="1.3"/>`;
+    return `<g class="cs-row" style="--jx:${JX[i]}px"><path class="cs-bar" d="M${sc.x0 + 3} ${-z}H${sc.x0 + 10}M${sc.x0 + 14} ${-z}H${sc.x0 + 25}M${sc.x0 + 28} ${-z}H${sc.x0 + 31}"/><circle class="cs-soft cs-tickc" cx="${sc.x1 - 4}" cy="${-z}" r="1.3"/><path class="cs-tickmark" d="M${sc.x1 - 5} ${-z}l.8 .9l1.7 -1.9"/></g>`;
   }).join("");
-  const dash = `<g transform="${faceY(faceYpos)}"><path class="cs-screen" d="${rectFlat(sc.x0, sc.z0, sc.x1, sc.z1, 1.6)}"/><path class="cs-screen-dark" d="${rectFlat(sc.x0, sc.z1 - 5, sc.x1, sc.z1, 1.2)}"/>${rows}<path class="iso-line" data-tone="lo" d="${rectFlat(sc.x0, sc.z0, sc.x1, sc.z1, 1.6)}"/><path class="cs-soft" d="M${sc.x1 - 12} ${-(sc.z0 + 2)}h8"/></g>`;
+  const dobelZ = sc.z1 - 9 - 3 * 3.9;
+  const dobel = `<g class="cs-mess-book"><path class="cs-chaos" d="${rectFlat(sc.x0 + 24, dobelZ - 1.6, sc.x1 - 8, dobelZ + 1.6, 0.8)}"/></g>`;
+  const dash = `<g transform="${faceY(faceYpos)}"><path class="cs-screen" d="${rectFlat(sc.x0, sc.z0, sc.x1, sc.z1, 1.6)}"/><path class="cs-screen-dark" d="${rectFlat(sc.x0, sc.z1 - 5, sc.x1, sc.z1, 1.2)}"/>${rows}${dobel}<path class="iso-line" data-tone="lo" d="${rectFlat(sc.x0, sc.z0, sc.x1, sc.z1, 1.6)}"/><path class="cs-soft" d="M${sc.x1 - 12} ${-(sc.z0 + 2)}h8"/></g>`;
   box(L1, "laptop.lid", lid, lz, 38, { tone: "lo", color: "glass", steps: 4, bevel: 0.4, extra: dash });
-  attach("laptop.lid", D([at([x + 31, faceYpos, lz + 36])], { size: 0.5, tone: "lo" }));
-  box(L1, "laptop.stand", { x: x + 8, y: y + 40, w: 46, d: 2, r: 0.8 }, TOP, 1.4, { tone: "lo", color: "forest", steps: 3, crease: "none" });
+  attach("laptop.lid", D([at([x + 25, faceYpos, lz + 36])], { size: 0.5, tone: "lo" }));
+  box(L1, "laptop.stand", { x: x + 6, y: y + 40, w: 36, d: 2, r: 0.8 }, TOP, 1.4, { tone: "lo", color: "forest", steps: 3, crease: "none" });
   ANCH.dashRows = Array.from({ length: 6 }, (_, i) => {
     const [ax, ay] = at([(sc.x0 + sc.x1) / 2, faceYpos, sc.z1 - 9 - i * 3.9]);
     return { i, x: +ax.toFixed(1), y: +ay.toFixed(1), w: +((sc.x1 - sc.x0) * px * 0.92).toFixed(1) };
@@ -350,7 +401,7 @@ function laptop() {
 
 function phone() {
   const L1 = FRONT_LAYER;
-  const x = 8;
+  const x = 18;
   const y = 28;
   box(L1, "phone.stand", { x: x - 4, y, w: 30, d: 16, r: 3 }, TOP, 4, { tone: "lo", color: "forest", steps: 5, bevel: 0.4 });
   const body = { x, y: y + 4, w: 22, d: 3.6, r: 3 };
@@ -361,7 +412,7 @@ function phone() {
   const sz0 = bz + 4;
   const sz1 = bz + 41;
   const msgs = [[sx0 + 2, sz1 - 14, 11], [sx1 - 10, sz1 - 22, 8], [sx0 + 2, sz1 - 29, 12]].map(([mx, mz, mw], i) => `<path class="${i === 1 ? "cs-wa" : "cs-bubble"}" d="${rectFlat(mx, mz, mx + mw, mz + 5.4, 2)}"/><path class="cs-bar" d="M${mx + 1.8} ${-(mz + 2.7)}H${mx + mw - 1.8}" style="stroke:${i === 1 ? "#d9f5e3" : "#93a08a"}"/>`).join("");
-  const screen = `<g transform="${faceY(fy)}"><path class="cs-screen" d="${rectFlat(sx0, sz0, sx1, sz1, 2.2)}"/><path class="cs-wa" d="${rectFlat(sx0, sz1 - 8, sx1, sz1, 1.6)}"/>${msgs}<path class="iso-line" data-tone="lo" d="${rectFlat(sx0, sz0, sx1, sz1, 2.2)}"/><circle class="cs-chaos" cx="${sx1 + 0.4}" cy="${-(sz1 + 0.4)}" r="3.4"/><path class="cs-bar" d="M${x + 8} ${-(bz + 2)}h6"/><circle class="iso-wire-end" cx="${x + 11}" cy="${-(bz + 42.6)}" r="0.7"/></g>`;
+  const screen = `<g transform="${faceY(fy)}"><path class="cs-screen" d="${rectFlat(sx0, sz0, sx1, sz1, 2.2)}"/><path class="cs-wa" d="${rectFlat(sx0, sz1 - 8, sx1, sz1, 1.6)}"/>${msgs}<path class="cs-phone-lit" d="${rectFlat(sx0, sz0, sx1, sz1, 2.2)}"/><path class="iso-line" data-tone="lo" d="${rectFlat(sx0, sz0, sx1, sz1, 2.2)}"/><circle class="cs-chaos cs-badge-dot" cx="${sx1 + 0.4}" cy="${-(sz1 + 0.4)}" r="3.4"/><path class="cs-bar" d="M${x + 8} ${-(bz + 2)}h6"/><circle class="iso-wire-end" cx="${x + 11}" cy="${-(bz + 42.6)}" r="0.7"/></g>`;
   box(L1, "phone.body", body, bz, 43, { tone: "lo", color: "forest", steps: 5, bevel: 0.4, extra: screen });
   const cab = k.pathOf([at([x + 11, y + 6, TOP + 4]), at([x + 12, y + 14, TOP + 0.6]), at([x + 20, y + 22, TOP]), at([x + 30, y + 22, TOP])]);
   attach("phone.body", `<path class="iso-line" data-tone="mid" d="${cab}"/>` + D([at([x + 30, y + 22, TOP])], { size: 1.1, tone: "mid" }));
@@ -369,8 +420,9 @@ function phone() {
   ANCH.phoneScreen = { x: +ax.toFixed(1), y: +ay.toFixed(1), corners: [[sx0, sz1], [sx1, sz1], [sx1, sz0], [sx0, sz0]].map(([a, z]) => at([a, fy, z]).map((v) => +v.toFixed(1))) };
   const [bx, by] = at([sx1 + 0.4, fy, sz1 + 0.4]);
   ANCH.badge = { x: +bx.toFixed(1), y: +by.toFixed(1), r: +(3.4 * px).toFixed(1) };
-  const pile = [[-92, 26], [-6, 54]].map(([a, b]) => at([a, b, TOP]).map((v) => +v.toFixed(1)));
-  ANCH.pileZone = { corners: [at([-96, 24, TOP]), at([-14, 24, TOP]), at([-14, 56, TOP]), at([-96, 56, TOP])].map((p) => p.map((v) => +v.toFixed(1))), centre: [(pile[0][0] + pile[1][0]) / 2, (pile[0][1] + pile[1][1]) / 2].map((v) => +v.toFixed(1)) };
+  const pile = [[-128, 26], [-32, 54]].map(([a, b]) => at([a, b, TOP]).map((v) => +v.toFixed(1)));
+  ANCH.pileZone = { corners: [at([-132, 24, TOP]), at([-30, 24, TOP]), at([-30, 56, TOP]), at([-132, 56, TOP])].map((p) => p.map((v) => +v.toFixed(1))), centre: [(pile[0][0] + pile[1][0]) / 2, (pile[0][1] + pile[1][1]) / 2].map((v) => +v.toFixed(1)) };
+  ANCH.hot = { ...(ANCH.hot || {}), phone: hot({ x: x - 4, y: 26, w: 30, d: 18 }, TOP, TOP + 48) };
 }
 
 function packing() {
@@ -398,12 +450,19 @@ function packing() {
   // label printer (the status light is the one coral dot)
   const pr = { x: 140, y: 6, w: 34, d: 44, r: 4 };
   const fy = pr.y + pr.d;
-  const slot = `<g transform="${faceY(fy)}"><path class="iso-line" data-tone="lo" d="${rectFlat(pr.x + 6, TOP + 5, pr.x + 28, TOP + 8.4, 1.6)}"/><circle class="cs-chaos" cx="${pr.x + 29}" cy="${-(TOP + 14)}" r="1.5"/><path class="iso-line" data-tone="faint" d="${rectFlat(pr.x + 5, TOP + 11, pr.x + 20, TOP + 15, 1.2)}"/></g>`;
+  const slot = `<g transform="${faceY(fy)}"><path class="iso-line" data-tone="lo" d="${rectFlat(pr.x + 6, TOP + 5, pr.x + 28, TOP + 8.4, 1.6)}"/><circle class="cs-light" cx="${pr.x + 29}" cy="${-(TOP + 14)}" r="1.5"/><path class="iso-line" data-tone="faint" d="${rectFlat(pr.x + 5, TOP + 11, pr.x + 20, TOP + 15, 1.2)}"/></g>`;
   box(L1, "pack.printer", pr, TOP, 18, { tone: "lo", color: "mint", steps: 5, bevel: 0.6, extra: slot });
   box(L1, "pack.printer-roller", { x: pr.x + 4, y: pr.y + 6, w: 26, d: 8, r: 3 }, TOP + 18, 4, { tone: "lo", color: "forest", steps: 6 });
   box(L1, "pack.label-strip", { x: pr.x + 8, y: fy, w: 16, d: 11, r: 0.5 }, TOP, 0.6, { tone: "lo", color: "cream", steps: 2, crease: "none", extra: L(k.lineOnTop([pr.x + 10, fy + 3.5], [pr.x + 20, fy + 3.5], TOP + 0.6, P), { tone: "lo", free: true }) });
   const [lx, ly] = at([pr.x + 16, fy + 4, TOP + 0.6]);
   ANCH.printerSlot = { x: +lx.toFixed(1), y: +ly.toFixed(1) };
+  // unlabelled parcels (sticky notes) while it is a mess, shipping labels once it is sorted
+  const sticky = (plan, z) => `<path class="cs-chaos" d="${k.onTop(k.roundedPlan(plan, 1), z, P, true)}"/>`;
+  attach("pack.box2", `<g class="cs-mess-pack">${sticky({ x: 130, y: -76, w: 10, d: 8, r: 0.5 }, TOP + 50.2)}</g>`);
+  attach("pack.openbox", `<g class="cs-mess-pack">${sticky({ x: 140, y: -34, w: 9, d: 8, r: 0.5 }, TOP + 15.2)}</g>`);
+  attach("pack.parcel", `<g class="cs-mess-pack">${sticky({ x: 158, y: -6, w: 9, d: 7, r: 0.5 }, TOP + 16.2)}</g>` + `<g class="cs-clean-pack"><path class="cs-label" d="${k.onTop(k.roundedPlan({ x: 156, y: -17, w: 12, d: 6, r: 0.5 }, 1), TOP + 16.3, P, true)}"/></g>`);
+  attach("pack.box0", `<g class="cs-clean-pack" transform="">${`<g transform="${faceY(-56)}"><path class="cs-label" d="${rectFlat(128, TOP + 5, 150, TOP + 15, 0.8)}"/><path class="cs-bar" d="M131 ${-(TOP + 12)}H146M131 ${-(TOP + 8.5)}H141"/></g>`}</g>`);
+  ANCH.hot = { ...(ANCH.hot || {}), pack: hot({ x: 114, y: -92, w: 62, d: 146 }, TOP, TOP + 52) };
 }
 
 // ---- assemble ------------------------------------------------------------------------------------
@@ -421,6 +480,8 @@ packing();
 
 A.settle(R, P);
 const sortLayer = (name) => R.items.filter((i) => i.layer === name).sort((a, b) => a.key - b.key);
+// grouping wrappers for motion: the awning drops in as one, the phone wiggles as one
+const svgOf = (i) => (i.name.startsWith("awning.") ? `<g class="cs-awn">${i.svg}</g>` : i.name === "phone.body" ? `<g data-part="phone-body">${i.svg}</g>` : i.svg);
 const back = sortLayer(BACK);
 const front = sortLayer(FRONT_LAYER);
 
@@ -436,9 +497,9 @@ const label =
   "An illustrated selling counter: a phone, a laptop with an order table, an order notebook and a ticket rail on the desk, a packing end with boxes and a label printer, and a shelf of local-brand goods under a striped awning. Uul and Zaff stand behind it.";
 const svgInner = [
   `<defs><style>${CSS}</style></defs>`,
-  `<g data-layer="back">${back.map((i) => i.svg).join("")}</g>`,
+  `<g data-layer="back">${back.map(svgOf).join("")}</g>`,
   `<g data-layer="mascots">${mascotMarkup}</g>`,
-  `<g data-layer="front">${front.map((i) => i.svg).join("")}</g>`,
+  `<g data-layer="front">${front.map(svgOf).join("")}</g>`,
   grain,
 ].join("");
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" class="counter-scene iso-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}" preserveAspectRatio="xMidYMid slice">${svgInner}</svg>`;

@@ -25,3 +25,73 @@
   .counter-grid { grid-template-columns: minmax(0, 1fr); }
   .counter-stage { aspect-ratio: 1 / 1; max-width: none; border-radius: 20px 20px 36px 20px; }
 }
+
+/* ---- interactive layer ---- */
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.counter-stage-wrap { min-width: 0; }
+.counter-stage svg { position: absolute; inset: 0; }
+.counter-overlay, .counter-hotspots { position: absolute; inset: 0; }
+.counter-overlay { pointer-events: none; overflow: hidden; }
+.counter-hotspots { pointer-events: none; }
+.counter-hot { position: absolute; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+.counter-hot:hover { box-shadow: 0 0 0 2px rgba(31, 168, 85, .35); }
+.counter-hot:focus-visible { outline: 3px solid var(--wa); outline-offset: 2px; }
+.counter-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 12px; }
+.counter-controls[hidden], .counter-tabs[hidden] { display: none; }
+.counter-hint { margin: 0; font-size: .9375rem; color: var(--muted); }
+.counter-buttons { display: flex; gap: 8px; }
+.counter-buttons .btn { min-height: 44px; padding: 8px 20px; }
+.counter-buttons .btn:disabled { opacity: .5; cursor: default; transform: none; box-shadow: none; }
+.counter-bubble {
+  position: absolute; left: 0; top: 0; display: grid; gap: 1px; max-width: 10.5em; padding: .45em .7em .5em;
+  border-radius: 18px 18px 18px 4px; background: var(--wa-soft); color: var(--ink);
+  font-size: calc(var(--cs-font, 12px) * .86); line-height: 1.22; box-shadow: 0 6px 14px -8px rgba(32, 55, 47, .5); will-change: transform;
+}
+.counter-bubble[hidden] { display: none; }
+.cb-src { font-size: .78em; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
+.cb-text { overflow-wrap: anywhere; }
+.counter-badge, .counter-dobel { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 160ms ease-out; font-weight: 800; }
+.counter-badge { min-width: 1.5em; height: 1.5em; margin: -.75em 0 0 -.75em; padding: 0 .3em; border-radius: 999px; background: var(--chaos); color: #fff; font-size: var(--cs-font, 12px); text-align: center; line-height: 1.5em; }
+.counter-badge.is-on, .counter-dobel.is-on { opacity: 1; }
+.counter-dobel { padding: .1em .45em; border-radius: 6px; background: var(--chaos); color: #fff; font-size: calc(var(--cs-font, 12px) * .8); margin-top: -1.9em; }
+.counter-speech {
+  position: absolute; left: 0; top: 0; margin: 0; max-width: 15em; padding: .5em .8em; border-radius: 14px; color: #fff;
+  font-size: var(--cs-font, 12px); line-height: 1.3; background: var(--uul-navy); opacity: 0; translate: -50% -100%; transition: opacity 220ms var(--ease-out);
+}
+.counter-speech[data-who="zaff"] { background: #7a4d12; }
+.counter-speech.is-on { opacity: 1; }
+.counter-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.counter-tabs button { flex: 1; min-height: 44px; padding: 6px 8px; border: 1px solid var(--sage-line); border-radius: 999px; background: var(--cream); color: var(--ink); font: inherit; font-size: .875rem; font-weight: 700; cursor: pointer; }
+.counter-tabs button[aria-pressed="true"] { background: var(--forest); border-color: var(--forest); color: #fff; }
+.counter-tabs button:focus-visible, .counter-wa:focus-visible { outline: 3px solid var(--wa); outline-offset: 2px; }
+.counter-beats li { transition: opacity 150ms ease-out; }
+.counter-wa { display: inline-block; margin-top: 8px; min-height: 44px; padding: 10px 0; font-weight: 700; color: var(--forest); text-underline-offset: 4px; }
+@media (min-width: 841px) {
+  /* the stage stays put (native sticky) while the three beats scroll past it */
+  .counter-stage-wrap { position: sticky; top: 76px; }
+  .counter-beats { gap: 0; }
+  .counter-beats li { margin-block: 20vh; opacity: .55; }
+  .counter-beats li:first-child { margin-top: 8vh; }
+  .counter-beats li:last-child { margin-bottom: 30vh; }
+  .counter-beats li.is-active, .has-beat:not(:has(li.is-active)) li { opacity: 1; }
+  .counter:not(.has-beat) .counter-beats li:first-child { opacity: 1; }
+}
+@media (max-width: 840px) {
+  .counter-stage-wrap { position: static; }
+  .counter-beats li { display: none; }
+  .counter-beats li.is-active { display: block; }
+  .counter:not(.has-beat) .counter-beats li:first-child { display: block; }
+  .counter:not(.is-tabs) .counter-beats li { display: block; }
+}
+/* entrance: awning drops, props rise (once, when the stage first comes on screen) */
+@media (prefers-reduced-motion: no-preference) {
+  .counter-stage:not(.art-entered) .cs-awn { opacity: 0; transform: translateY(-12px); }
+  .counter-stage:not(.art-entered) [data-layer="front"] { opacity: 0; }
+  .counter-stage.art-entered .cs-awn { animation: cs-drop 520ms var(--ease-out) both; }
+  .counter-stage.art-entered [data-layer="front"] { animation: cs-rise 520ms var(--ease-out) 120ms both; }
+}
+@keyframes cs-drop { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes cs-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .counter-bubble, .counter-speech, .counter-badge { transition: none; }
+}

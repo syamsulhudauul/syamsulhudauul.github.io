@@ -58,6 +58,37 @@ id:
   sceneBeat3T: "3. Jadi antrean satu per satu"
   sceneBeat3B: "Tiap pesanan dapat nomor, dicatat sekali, label kirimnya siap dicetak, dan yang butuh keputusan Anda tetap sampai ke Anda."
   sceneAria: "Ilustrasi meja jualan: HP pelanggan, laptop dengan tabel pesanan, buku pesanan, rel tiket, dan meja kemas, dengan Uul dan Zaff berdiri di belakangnya."
+  sceneHint: "Ketuk HP-nya, buku pesanannya, lalu meja kemas"
+  sceneHotPhone: "Ketuk HP pelanggan untuk melihat chat numpuk"
+  sceneHotBook: "Buka buku pesanan"
+  sceneHotPack: "Lihat meja kemas"
+  sceneBtnSort: "Rapikan"
+  sceneBtnReset: "Ulang"
+  sceneBadge: "{n} chat belum dibalas (contoh)"
+  sceneDup: "dobel"
+  sceneUulWorry: "Waduh, banyak banget. Yang mana dulu?"
+  sceneZaffThink: "Hmm, ada pesanan dobel di tabel. Kita urutkan dulu."
+  sceneUulRelief: "Nah, jalurnya jelas. Nggak ada yang nyelip."
+  sceneZaffCheer: "Yang butuh keputusan Anda tetap ke Anda ya."
+  sceneChats:
+    - ["Kak, tote bag hijau masih ada?", "wa"]
+    - ["Sudah transfer ya kak 🙏", "dm"]
+    - ["Sambalnya bisa dikirim hari ini?", "shop"]
+    - ["Pesan 2, alamat sama kayak kemarin", "wa"]
+    - ["Kak?? dibaca doang 😅", "dm"]
+  sceneSrcWa: "WhatsApp"
+  sceneSrcDm: "DM"
+  sceneSrcShop: "Toko online"
+  sceneLiveChats: "{n} chat belum dibalas"
+  sceneLiveBook: "Buku pesanan terbuka: ada catatan dicoret dan satu baris dobel di tabel"
+  sceneLivePack: "Meja kemas: paket belum berlabel"
+  sceneLiveSorted: "Chat sudah berurutan, pesanan dicatat sekali, label siap cetak"
+  sceneLiveReset: "Kembali ke awal"
+  sceneTabsAria: "Langkah"
+  sceneTab1: "1 Numpuk"
+  sceneTab2: "2 Dipilah"
+  sceneTab3: "3 Rapi"
+  sceneLink: "Lanjut ke WhatsApp"
 
 en:
   title: "Syamsul Huda | AI and automation for small businesses"
@@ -111,3 +142,34 @@ en:
   sceneBeat3T: "3. One by one in a queue"
   sceneBeat3B: "Each order gets a number, is recorded once, its shipping label is ready to print, and anything that needs your decision still reaches you."
   sceneAria: "Illustration of a selling counter: a phone, a laptop with an order table, an order book, a ticket rail and a packing table, with Uul and Zaff standing behind it."
+  sceneHint: "Tap the phone, the order book, then the packing table"
+  sceneHotPhone: "Tap the customer phone to see chats pile up"
+  sceneHotBook: "Open the order book"
+  sceneHotPack: "Look at the packing table"
+  sceneBtnSort: "Tidy up"
+  sceneBtnReset: "Replay"
+  sceneBadge: "{n} unanswered chats (sample)"
+  sceneDup: "duplicate"
+  sceneUulWorry: "Whoa, that’s a lot. Which first?"
+  sceneZaffThink: "Hmm, there’s a doubled order in the table. Let’s put it in order."
+  sceneUulRelief: "There. Clear path. Nothing slips through."
+  sceneZaffCheer: "Anything that needs your decision still goes to you."
+  sceneChats:
+    - ["Hi, is the green tote bag in stock?", "wa"]
+    - ["Transferred already 🙏", "dm"]
+    - ["Can the sambal ship today?", "shop"]
+    - ["Order 2, same address as last time", "wa"]
+    - ["Hello?? only read it 😅", "dm"]
+  sceneSrcWa: "WhatsApp"
+  sceneSrcDm: "DM"
+  sceneSrcShop: "Online shop"
+  sceneLiveChats: "{n} unanswered chats"
+  sceneLiveBook: "Order book open: crossed-out notes and one doubled row in the table"
+  sceneLivePack: "Packing table: parcels without labels"
+  sceneLiveSorted: "Chats are in order, each order recorded once, labels ready to print"
+  sceneLiveReset: "Back to the start"
+  sceneTabsAria: "Steps"
+  sceneTab1: "1 Piling up"
+  sceneTab2: "2 Sorting"
+  sceneTab3: "3 Tidy"
+  sceneLink: "Continue on WhatsApp"

@@ -1,4 +1,5 @@
-    <!-- S2 Counter scene: the SVG is built by scripts/counter-scene and fetched lazily by js/counter.js -->
+    <!-- S2 Counter scene: the SVG is built by scripts/counter-scene and fetched lazily by js/counter.js.
+         Everything the reader needs is real DOM text; the drawing carries no words. -->
     <section class="counter" id="counter" aria-labelledby="counter-title">
       <div class="counter-head">
         <p class="counter-kicker" data-i18n="sceneKicker">{{t "sceneKicker"}}</p>
@@ -6,12 +7,29 @@
         <p class="counter-intro" data-i18n="sceneIntro">{{t "sceneIntro"}}</p>
       </div>
       <div class="counter-grid">
-        <div class="counter-stage" role="group" aria-label="{{t "sceneAria"}}" data-i18n-aria="sceneAria" data-counter-src="/bisnis/scene/counter.svg"></div>
-        <ol class="counter-beats">
-          <li><h3 data-i18n="sceneBeat1T">{{t "sceneBeat1T"}}</h3><p data-i18n="sceneBeat1B">{{t "sceneBeat1B"}}</p></li>
-          <li><h3 data-i18n="sceneBeat2T">{{t "sceneBeat2T"}}</h3><p data-i18n="sceneBeat2B">{{t "sceneBeat2B"}}</p></li>
-          <li><h3 data-i18n="sceneBeat3T">{{t "sceneBeat3T"}}</h3><p data-i18n="sceneBeat3B">{{t "sceneBeat3B"}}</p></li>
-        </ol>
+        <div class="counter-stage-wrap">
+          <div class="counter-stage" role="group" aria-label="{{t "sceneAria"}}" data-i18n-aria="sceneAria" data-counter-src="/bisnis/scene/counter.svg"></div>
+          <div class="counter-controls" data-counter-controls hidden>
+            <p class="counter-hint" data-i18n="sceneHint">{{t "sceneHint"}}</p>
+            <div class="counter-buttons">
+              <button type="button" class="btn btn-primary" data-act="sort" data-i18n="sceneBtnSort">{{t "sceneBtnSort"}}</button>
+              <button type="button" class="btn btn-secondary" data-act="reset" data-i18n="sceneBtnReset">{{t "sceneBtnReset"}}</button>
+            </div>
+          </div>
+          <p class="visually-hidden" role="status" aria-live="polite" data-counter-live></p>
+        </div>
+        <div class="counter-side">
+          <div class="counter-tabs" role="group" aria-label="{{t "sceneTabsAria"}}" data-i18n-aria="sceneTabsAria" data-counter-tabs hidden>
+            <button type="button" data-beat="1" aria-pressed="false" data-i18n="sceneTab1">{{t "sceneTab1"}}</button>
+            <button type="button" data-beat="2" aria-pressed="false" data-i18n="sceneTab2">{{t "sceneTab2"}}</button>
+            <button type="button" data-beat="3" aria-pressed="false" data-i18n="sceneTab3">{{t "sceneTab3"}}</button>
+          </div>
+          <ol class="counter-beats">
+            <li data-beat="1"><h3 data-i18n="sceneBeat1T">{{t "sceneBeat1T"}}</h3><p data-i18n="sceneBeat1B">{{t "sceneBeat1B"}}</p></li>
+            <li data-beat="2"><h3 data-i18n="sceneBeat2T">{{t "sceneBeat2T"}}</h3><p data-i18n="sceneBeat2B">{{t "sceneBeat2B"}}</p></li>
+            <li data-beat="3"><h3 data-i18n="sceneBeat3T">{{t "sceneBeat3T"}}</h3><p data-i18n="sceneBeat3B">{{t "sceneBeat3B"}}</p><a class="counter-wa" href="{{waURL}}" data-wa="{{waBase}}" target="_blank" rel="noopener" data-i18n="sceneLink">{{t "sceneLink"}}</a></li>
+          </ol>
+        </div>
       </div>
       <p class="counter-note" data-i18n="sceneNote">{{t "sceneNote"}}</p>
     </section>
