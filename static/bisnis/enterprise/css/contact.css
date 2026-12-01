@@ -9,3 +9,19 @@
 .contact :where(a, button):focus-visible { outline-color: var(--gold); }
 .foot { padding-block: 28px; font-size: .9375rem; color: var(--muted); }
 .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* contact band: Uul (the consultant) on a cream card, Wann beside it on the deep band holding the gold token */
+.contact-in { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.contact-cast { position: relative; min-height: 340px; }
+.uul-card { position: absolute; right: 0; bottom: 0; width: 54%; aspect-ratio: 1 / 1.12; background: var(--cream-ink); border-radius: var(--r-stage); overflow: hidden; }
+.uul-card img { position: absolute; left: 12%; bottom: 0; width: 76%; height: auto; }
+.contact .wann-contact { --wann-w: 52%; left: 0; bottom: 0; }
+.contact .token { position: absolute; z-index: 2; left: 43%; top: 53%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: var(--gold); box-shadow: inset -2px -2px 0 rgba(122, 82, 16, .35); }
+.contact .bubble-uul { right: 6%; top: 8%; color: var(--uul-navy); left: auto; z-index: 4; }
+.contact .bubble-uul::after { right: 22px; bottom: -6px; }
+.contact .contact-cast > .bubble-wann { left: 2%; top: 4%; }
+.contact .contact-cast > .bubble-wann::after { left: 28px; bottom: -6px; }
+@media (max-width: 760px) {
+  .contact-in { grid-template-columns: minmax(0, 1fr); }
+  .contact-cast { min-height: 320px; max-width: 460px; }
+}

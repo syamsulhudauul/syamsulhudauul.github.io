@@ -17,7 +17,28 @@ const (
 	enterpriseCopyFile  = "content/bisnis/enterprise/copy.yaml"
 	enterpriseTmplDir   = "templates/enterprise"
 	enterprisePosesFile = "static/bisnis/enterprise/mascot-poses.json"
+	enterpriseSceneSVG  = "static/bisnis/enterprise/scene/control-room.svg"
+	enterpriseAnchors   = "static/bisnis/enterprise/scene/anchors.json"
 )
+
+// sceneAnchors is the part of scene/anchors.json (written by scripts/control-scene/build.mjs) the page needs:
+// where each layer's leader ends and where its label sits, in viewBox units, for the assembled cabinet.
+type sceneAnchors struct {
+	ViewBox       [4]float64         `json:"viewBox"`
+	ExplodeOffset map[string]float64 `json:"explodeOffset"`
+	Layer         map[string]struct {
+		Edge struct{ X, Y float64 } `json:"edge"`
+	} `json:"layer"`
+	Label map[string]struct{ X, Y float64 } `json:"label"`
+}
+
+// layerView is one layer chip with its leader, in the pulled-apart pose (tier N rises by explodeOffset[N]).
+type layerView struct {
+	N              int
+	EdgeX, EdgeY   float64 // leader end, viewBox units
+	LabelX, LabelY float64
+	Left, Top      float64 // chip anchor, percent of the stage
+}
 
 // enterpriseCopy mirrors content/bisnis/enterprise/copy.yaml: one file, two language maps.
 type enterpriseCopy struct {
@@ -93,7 +114,14 @@ func renderEnterprise() error {
 			}
 			return out
 		},
-		"email": func() string { return c.Contact.Email },
+		// scene inlines the cabinet drawing; the static composite shows it, the live page will fetch it instead.
+		"scene": func() (template.HTML, error) {
+			b, err := os.ReadFile(enterpriseSceneSVG)
+			return template.HTML(b), err
+		},
+		// layers lists the five layer chips, tier 1 first, placed for the pulled-apart cabinet.
+		"layers": func() ([]layerView, error) { return loadLayers() },
+		"email":  func() string { return c.Contact.Email },
 		// mailto builds the prefilled brief link (brief.subject, brief.body).
 		"mailto": func() (template.URL, error) { return mailtoURL(c.Contact.Email, shown, "") },
 		// mailtoFor is the same link for one service card: the subject names the service.
@@ -125,6 +153,27 @@ func renderEnterprise() error {
 		return err
 	}
 	return os.WriteFile(dst, buf.Bytes(), 0o644)
+}
+
+func loadLayers() ([]layerView, error) {
+	b, err := os.ReadFile(enterpriseAnchors)
+	if err != nil {
+		return nil, err
+	}
+	var a sceneAnchors
+	if err := json.Unmarshal(b, &a); err != nil {
+		return nil, fmt.Errorf("%s: %w", enterpriseAnchors, err)
+	}
+	var out []layerView
+	for n := 1; n <= 5; n++ {
+		key := fmt.Sprint(n)
+		off := a.ExplodeOffset[key]
+		v := layerView{N: n, EdgeX: a.Layer[key].Edge.X, EdgeY: a.Layer[key].Edge.Y - off, LabelX: a.Label[key].X, LabelY: a.Label[key].Y - off}
+		v.Left = v.LabelX / a.ViewBox[2] * 100
+		v.Top = v.LabelY / a.ViewBox[3] * 100
+		out = append(out, v)
+	}
+	return out, nil
 }
 
 // mailtoURL builds a mailto: link from the copy maps. core.js rebuilds the same link when the language changes.

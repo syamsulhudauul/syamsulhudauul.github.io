@@ -10,3 +10,4 @@ dist/
 node_modules/
 .gstack/
 scripts/counter-scene/check.html
+scripts/control-scene/check.html
