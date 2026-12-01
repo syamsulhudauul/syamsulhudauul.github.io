@@ -349,6 +349,8 @@ func funcs() template.FuncMap {
 			return out
 		},
 		"join": strings.Join,
+		// cvHref is the Download CV target once the CV is approved (set by renderCV), else empty.
+		"cvHref": func() string { return cvDownloadHref },
 	}
 }
 

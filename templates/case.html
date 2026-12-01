@@ -1,21 +1,21 @@
 {{template "head" .}}
 {{with .Work}}
-<main class="narrow">
+<main class="case wrap" id="main">
 <article>
   <a class="back" href="/#work">&larr; All work</a>
   <header class="case-head">
     <div class="card-top">
-      {{with .Client}}<span class="card-client">{{.}}</span>{{end}}
-      {{with .Period}}<span class="card-period">{{.}}</span>{{end}}
+      {{with .Client}}<span>{{.}}</span>{{end}}
+      {{with .Period}}<span>{{.}}</span>{{end}}
     </div>
     <h1>{{.Title}}</h1>
     <p class="lede">{{.Summary}}</p>
     {{with .Role}}<p class="case-role">Role: {{.}}</p>{{end}}
-    {{with .Tags}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+    {{with .Tags}}<ul class="chips">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
     {{if or .Repo .Live}}
-    <div class="btn-row btn-row-sm">
-      {{with .Repo}}<a class="btn btn-ghost" href="{{.}}" rel="noopener">Source</a>{{end}}
-      {{with .Live}}<a class="btn btn-ghost" href="{{.}}" rel="noopener">Live</a>{{end}}
+    <div class="btn-row">
+      {{with .Repo}}<a class="btn" href="{{.}}" rel="noopener">Source</a>{{end}}
+      {{with .Live}}<a class="btn" href="{{.}}" rel="noopener">Live</a>{{end}}
     </div>
     {{end}}
   </header>
@@ -27,21 +27,17 @@
   {{end}}
 
   {{if eq .Slug "conversational-commerce-agent"}}
-  <div class="interactive-pipeline" id="agentPipeline">
-    <div class="pipeline-header">
-      <h2>Shopping agent walkthrough</h2>
-      <button class="trace-btn" id="runTraceBtn" type="button" hidden>Run example</button>
-    </div>
-    <p class="sec-sub">Follow a sample catalogue query through the architecture described in this case study.</p>
+  <section class="pipeline" id="agentPipeline" aria-labelledby="pipeline-h">
+    <h2 id="pipeline-h">Shopping agent walkthrough</h2>
+    <p class="sec-sub">A sample catalogue query goes through the architecture described in this case study.</p>
     <ol class="pipeline-steps">
-      <li class="pipeline-step">Gateway</li>
-      <li class="pipeline-step">Orchestrator</li>
-      <li class="pipeline-step">MCP bridge</li>
-      <li class="pipeline-step">Commerce services</li>
-      <li class="pipeline-step">Streamed answer</li>
+      <li>Gateway</li>
+      <li>Orchestrator</li>
+      <li>MCP bridge</li>
+      <li>Commerce services</li>
+      <li>Streamed answer</li>
     </ol>
-    <div class="pipeline-live-log" role="log" hidden></div>
-  </div>
+  </section>
   {{end}}
 
   <div class="prose">{{.Body}}</div>
@@ -49,21 +45,20 @@
 
 {{$rest := others $.Works .}}
 {{with $rest}}
-<section class="more-work">
-  <h2 class="sec-title">More work</h2>
-  <div class="cards cards-sm">
+<section class="more-work" aria-labelledby="more-h">
+  <h2 class="sec-title" id="more-h">More work</h2>
+  <div class="cards">
     {{range .}}
     <a class="card" href="{{.URL}}">
       <h3>{{.Title}}</h3>
       <p>{{.Summary}}</p>
-      <span class="card-more">Read &rarr;</span>
+      <span class="card-more">Read the case study &rarr;</span>
     </a>
     {{end}}
   </div>
 </section>
 {{end}}
-
-{{template "cta" $}}
 </main>
+{{template "cta" $}}
 {{end}}
 {{template "footer" .}}

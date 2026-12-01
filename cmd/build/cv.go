@@ -13,6 +13,9 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
+// cvDownloadHref is set by renderCV for the case pages and the 404, which are rendered from templates/.
+var cvDownloadHref string
+
 const (
 	cvCopyFile = "content/cv/copy.yaml"
 	cvTmplDir  = "templates/cv"
@@ -137,6 +140,7 @@ func renderCV(home pageData) error {
 		if fi, err := os.Stat(filepath.Join(staticDir, c.CVFile)); err == nil {
 			page.CVHref = "/static/" + c.CVFile
 			page.CVHint = fmt.Sprintf("PDF · %d KB", (fi.Size()+1023)/1024)
+			cvDownloadHref = page.CVHref
 		}
 	}
 

@@ -14,6 +14,7 @@
 // keyboard Tab order, skip link, focus on cards and tiers lights the stage, mascot buttons answer Enter
 // offscreen loops stop when the desk is off screen and when the tab is hidden
 // phone   390 px: three tabs replace the scroll track, arrow keys, the first view runs the beats once
+// cases   the five case pages and the 404 at 375 and 1440: no horizontal scroll, no errors, no desk, under 60 KB gz
 // frames  four frames of the motion beats (greet, projects, stack, contact) and the Email reaction
 // shots   1440 and 390 page-top, desk composite and a 2x close-up of the mascots against the desk (build step 4)
 import { spawn } from 'node:child_process';
@@ -26,7 +27,7 @@ const argv = process.argv.slice(2);
 const opt = (name, d) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : d; };
 const BASE = opt('--base', 'http://localhost:8091');
 const OUT = opt('--out', join(tmpdir(), 'cv-qa'));
-const ONLY = (opt('--only', 'widths,beats,reduced,keyboard,offscreen,phone,skim,frames,shots')).split(',');
+const ONLY = (opt('--only', 'widths,beats,reduced,keyboard,offscreen,phone,cases,skim,frames,shots')).split(',');
 const ZOOM = opt('--zoom', '');
 mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -184,6 +185,26 @@ async function skim(s) {
   console.log(`  script elements on the page: ${probe.scripts}`);
   console.log(`  initial transfer before scroll: ${(bytes / 1024).toFixed(1)} KB (encoded, ${sizes.size} responses)`);
   out.skimBytes = bytes;
+}
+
+async function cases(s) {
+  console.log('== case pages and 404');
+  const r = []; out.cases = r;
+  const slugs = ['conversational-commerce-agent', 'mcp-grpc-bridge', 'vector-db-evaluation', 'multi-agent-trading-floor', 'arabic-indonesian-rag'];
+  for (const [path, label] of [...slugs.map(x => [`/work/${x}/`, x]), ['/404.html', '404']]) {
+    for (const width of [375, 1440]) {
+      await s.open({ width, mobile: width < 600, path });
+      await sleep(500);
+      const m = await s.ev("({ sw: document.documentElement.scrollWidth, iw: innerWidth, h1: document.querySelector('h1')?.textContent.slice(0, 40), svg: document.querySelectorAll('svg').length, imgs: document.querySelectorAll('img, image').length, nav: !!document.querySelector('.topbar nav'), pose: !!document.querySelector('[data-slot]') })");
+      check(r, `${label} ${width}: no horizontal scroll, has h1 and the top bar, no desk or mascots`, m.sw <= m.iw && m.h1 && m.nav && !m.pose, JSON.stringify(m));
+      if (width === 1440 || label === slugs[0]) out.shots.push(await s.shot(`case-${label}-${width}.png`));
+    }
+    check(r, `${label}: no console errors`, s.problems.filter(p => !p.includes('404')).length === 0, s.problems.join(' | '));
+  }
+  for (const x of slugs) {
+    const gz = gzipSync(readFileSync(`dist/work/${x}/index.html`)).length;
+    check(r, `${x}: page under 60 KB gz`, gz < 60 * 1024, `${(gz / 1024).toFixed(1)} KB`);
+  }
 }
 
 const ctlState = `(() => { const c = CV.controllers[1]; return c ? { uul: c.who.uul.current, zaff: c.who.zaff.current, tilt: c.who.uul.tilt, live: c.live } : null; })()`;
@@ -364,6 +385,7 @@ try {
   if (ONLY.includes('keyboard')) await keyboard(s);
   if (ONLY.includes('offscreen')) await offscreen(s);
   if (ONLY.includes('phone')) await phoneTabs(s);
+  if (ONLY.includes('cases')) await cases(s);
   if (ONLY.includes('skim')) await skim(s);
   if (ONLY.includes('frames')) await frames(s);
   if (ONLY.includes('shots')) await shots(s);
@@ -371,6 +393,6 @@ try {
 } finally { await s.close(); }
 writeFileSync(join(OUT, 'qa.json'), JSON.stringify(out, null, 1));
 console.log('\nshots:'); out.shots.forEach(f => console.log('  ' + f));
-const failed = ['widths', 'beats', 'reduced', 'keyboard', 'offscreen', 'phone', 'skim', 'frames'].flatMap(k => out[k] || []).filter(c => !c.ok);
+const failed = ['widths', 'beats', 'reduced', 'keyboard', 'offscreen', 'phone', 'cases', 'skim', 'frames'].flatMap(k => out[k] || []).filter(c => !c.ok);
 if (failed.length) { console.log(`\n${failed.length} check(s) failed`); process.exit(1); }
 console.log('\nqa-cv: all checks passed');

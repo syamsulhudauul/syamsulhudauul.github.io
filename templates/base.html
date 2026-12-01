@@ -10,42 +10,59 @@
 <meta property="og:title" content="{{.Title}}">
 <meta property="og:description" content="{{.Desc}}">
 <meta property="og:url" content="{{.URL}}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/static/style.css?v=20261129-artwork">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/static/cv/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/cv/css/tokens.css">
+<link rel="stylesheet" href="/static/cv/css/base.css">
+<link rel="stylesheet" href="/static/cv/css/topbar.css">
+<link rel="stylesheet" href="/static/cv/css/sections.css">
+<link rel="stylesheet" href="/static/cv/css/closing.css">
+<link rel="stylesheet" href="/static/cv/css/case.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⌘</text></svg>">
 </head>
 <body>
+<a class="skip" href="#main">Skip to the content</a>
 <header class="topbar">
-  <a class="mark" href="/">{{.Site.Name}}</a>
-  <nav>
-    <a href="/#work">Work</a>
-    <a href="/#stack">Stack</a>
-    <a href="/#contact">Contact</a>
-  </nav>
+  <div class="wrap topbar-in">
+    <a class="mark" href="/">{{.Site.Name}}</a>
+    <nav aria-label="Sections">
+      <a href="/#work">Work</a>
+      <a href="/#stack">Stack</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <div class="topbar-end">
+      {{with .Site.Contact.LinkedIn}}<a class="in-link" href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
+      {{with cvHref}}<a class="btn btn-primary" href="{{.}}" download>Download CV</a>{{end}}
+    </div>
+  </div>
 </header>
 {{end}}
 
 {{define "cta"}}
-<section class="cta" id="contact">
-  <h2>Hiring for an AI or backend role?</h2>
-  <p class="cta-sub">The CV lists roles, dates and tech. The case studies show how the systems were built and measured. Contract work is welcome too. Email is the fastest way to reach me.</p>
-  <div class="btn-row">
-    {{with .Site.Contact.Email}}<a class="btn btn-primary" href="mailto:{{.}}?subject=Role%20enquiry">Email Syamsul</a>{{end}}
-    {{with waLink .Site.Contact}}<a class="btn" href="{{.}}" rel="noopener">WhatsApp</a>{{end}}
-    {{with .Site.Contact.ChatDemo}}<a class="btn btn-ghost" href="{{.}}" rel="noopener">{{$.Site.Contact.ChatDemoLabel}} &rarr;</a>{{end}}
+<section class="closing" id="closing" aria-labelledby="closing-h">
+  <div class="wrap">
+    <h2 id="closing-h">Hiring for an AI or backend role?</h2>
+    <p>The CV lists roles, dates and tech. The case studies show how the systems were built and measured. Contract work is welcome too. Email is the fastest way to reach me.</p>
+    <div class="btn-row">
+      {{with cvHref}}<a class="btn btn-primary" href="{{.}}" download>Download CV (PDF)</a>{{end}}
+      {{with .Site.Contact.Email}}<a class="btn {{if not cvHref}}btn-primary{{end}}" href="mailto:{{.}}?subject=Role%20enquiry">Email Syamsul</a>{{end}}
+    </div>
   </div>
 </section>
 {{end}}
 
 {{define "footer"}}
 <footer class="foot">
-  <div>&copy; {{.Site.Name}} · {{.Site.Role}}</div>
-  <div class="foot-links">
-    {{with .Site.Contact.GitHub}}<a href="{{.}}" rel="noopener">GitHub</a>{{end}}
-    {{with .Site.Contact.LinkedIn}}<a href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
-    {{with .Site.Contact.Email}}<a href="mailto:{{.}}">{{.}}</a>{{end}}
+  <div class="wrap">
+    <div>&copy; 2026 {{.Site.Name}} · {{.Site.Role}}</div>
+    <div class="foot-links">
+      {{with .Site.Contact.GitHub}}<a href="{{.}}" rel="noopener">GitHub</a>{{end}}
+      {{with .Site.Contact.LinkedIn}}<a href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
+      {{with .Site.Contact.Email}}<a href="mailto:{{.}}">{{.}}</a>{{end}}
+    </div>
   </div>
 </footer>
+<script defer src="/static/cv/js/core.js"></script>
 </body>
 </html>
 {{end}}

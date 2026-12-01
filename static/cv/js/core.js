@@ -60,7 +60,7 @@
   // the desk scripts come after the first paint, on idle
   const load = src => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s); });
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 500));
-  CV.ready = new Promise(ok => {
+  CV.ready = !document.querySelector('[data-stage="hero"]') ? Promise.resolve() : new Promise(ok => {
     const go = () => load('/static/cv/js/desk.model.js').then(() => load('/static/cv/js/desk.js')).then(ok, ok);
     if (document.readyState === 'complete') idle(go); else addEventListener('load', () => idle(go));
   });
