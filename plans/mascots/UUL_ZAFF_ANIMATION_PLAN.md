@@ -6,12 +6,18 @@ Checked against `anti-slop-web` (rules cited as AS-n: AS-8 on-model, AS-10 every
 
 ## 0. Summary and decisions (read first)
 
+- **Owner decisions (2026-12-01, binding).**
+  1. **Zaff is on other sites too:** CV (companion near Uul's desk) and Enterprise (cameo with Uul on the cream contact card, never on the deep-green stage). Section 3.5.
+  2. **P0 + P1 are approved for rendering when credits return.** The request (section 7) is already queued with GOOGLEAI_MASTER. P2 only on request.
+  3. **Quick 80 ms cuts are approved** for every pair except `idle`↔`closed` and `idle`↔`relief` (section 5), including on live UMKM.
+  4. **The art packages go into the repo** (`assets/characters/googleai-master/2026-12-01-*`).
+  5. **Defaults kept:** Uul is never mirrored (points toward the viewer's right only); a desk or laptop drawn in code is fine (Uul himself stays prop-free); no talking mouths (`talking` is a bubble and a 1 px bob); no Rive now (section 8 is kept for later).
 - **What this is.** One contract for the two raster mascots that are not Wann: the identity locks, one canvas and anchor per character, a Rive-compatible state machine, which site uses which state, a pose inventory with exact descriptions, motion numbers, and the request text for GOOGLEAI_MASTER.
 - **Registration is kept, not changed.** Uul stays `276x320`, baseline `313`; Zaff stays `704x384`, standing baseline `360`. No strong reason to change (section 2.1). Every live pose already sits on them.
 - **New art is small.** P0 is **3 generations first pass (budget 6 with rerolls)** plus CPU-only derivations. All of it is queued: GOOGLEAI_MASTER's Gemini credits are out (HTTP 402, `2026-12-01-enterprise-wann-poses/PROVENANCE.md`), so nothing below is rendered until credits are refilled.
-- **A measured finding that changes the live motion rule.** The poses are separate renders (the GUIDE already says so). I measured every shipped Uul pair and the three Zaff pairs (section 5.1): only `idle`↔`closed` and `idle`↔`relief` are close enough for the 140 ms crossfade the live `mascot.js` uses on every swap. All other pairs show a torso difference of 15 to 32 on a 0-255 scale and will ghost mid-fade. The plan therefore uses a short **cut-with-settle** (80 ms) for those pairs. This changes UMKM's feel slightly; it is open question 4.
+- **A measured finding that changes the live motion rule.** The poses are separate renders (the GUIDE already says so). I measured every shipped Uul pair and the three Zaff pairs (section 5.1): only `idle`↔`closed` and `idle`↔`relief` are close enough for the 140 ms crossfade the live `mascot.js` uses on every swap. All other pairs show a torso difference of 15 to 32 on a 0-255 scale and will ghost mid-fade. The plan therefore uses a short **cut-with-settle** (80 ms) for those pairs. The owner approved this (decision 3).
 - **Never mirror.** Uul's fringe sweeps to his left and the light comes from one side; mirroring flips both. So Uul points only toward the viewer's right, and the layout has to put the target on that side (CV and Enterprise included).
-- **The 2026-12-01 packages are not in this repo.** `2026-12-01-umkm-counter-poses` and `2026-12-01-enterprise-wann-poses` live only in `/Users/syamsulhudauul/.orca/bots/googleai-master/dist-package/characters/googleai-master/` (`git ls-files | grep 2026-12` is empty here). The shipped WebPs are in `static/art/umkm/`, but the PNG masters, `VERIFY.md` and the three tools (`register-pose`, `verify-identity`, `make-frames`) are outside git. Open question 8.
+- **The 2026-12-01 packages are now in the repo** under `assets/characters/googleai-master/` (owner decision 4; PNG masters, `VERIFY.md`, `PROVENANCE.md` and the tools). They were outside git when this plan was first written.
 
 ---
 
@@ -177,10 +183,10 @@ Uul `tap`: a 2° tilt and 2 px lift and a bubble line (`reactUul`), pose unchang
 | Site | Uul | Zaff |
 |---|---|---|
 | **UMKM `/bisnis/` (live)** | `idle` `blink` `greet` `worry` `relief` `point` (all exist, waist crops behind the counter). Add P1 `point-mid` only if the CTA payoff needs smoother travel. | `idle` `think` `cheer` (all exist). Adds `blink` (P0, CPU), `cheer-ground` (P0), `explain` (P1). |
-| **CV for recruiters (next)** | **Lead, at a desk** (waist crop, desk drawn in code): `idle` `blink` `greet` (page load) `present` (project cards, P0) `point` (toward Download CV, viewer's right) `listen` (contact field focus, P0) `relief` (form sent) `work` (ambient, P1). Full sprite for the hero if there is no desk. | **Not used** (the CV is Uul's page; confirm in open question 3). |
-| **Enterprise (Uul cameo on a cream card)** | `idle` `blink` `point` (toward the "Book a systems review" button) `relief` (after submit). Optional `present`. Full sprite (the card does not hide feet). Wann leads; Uul never on deep green. | **Not used** (Wann plan 7: "Zaff not on this site"). |
+| **CV for recruiters (next)** | **Lead, at a desk** (waist crop, desk drawn in code): `idle` `blink` `greet` (page load) `present` (project cards, P0) `point` (toward Download CV, viewer's right) `listen` (contact field focus, P0) `relief` (form sent) `work` (ambient, P1). Full sprite for the hero if there is no desk. | **Companion near Uul's desk** (owner decision): `idle` `blink` `think` (while a case study or project is read) `cheer-ground` (form sent, with Uul `relief`) `explain` (P1, one line about a step). Waist crop if the desk edge covers him, else full. Rendered at **about 60% of Uul's height**, beside or in front of the desk edge on Uul's left, never in the hero focus point, never the pointing or CTA actor, never speaks first. Uul acts, Zaff reacts. |
+| **Enterprise (Uul cameo on a cream card)** | `idle` `blink` `point` (toward the "Book a systems review" button) `relief` (after submit). Optional `present`. Full sprite (the card does not hide feet). Wann leads; Uul never on deep green. | **Cameo with Uul on the cream contact card** (owner decision, overrides Wann plan 7's "Zaff not on this site"): `idle` `blink` `think` (while the form is filled) `cheer-ground` (after submit, with Uul `relief`). Only on the cream card, **never on the deep-green stage, where Wann leads**. About 60% of Uul's height, beside him. Full sprite. |
 
-CV and Enterprise copy and section ids are not planned yet, so bindings are listed as input triggers, not as section names. The builder maps them.
+Zaff's roles on CV and Enterprise are supporting: one calm loop (`idle`, `blink`) plus at most one reaction at a time, and his reaction never starts before Uul's. CV and Enterprise copy and section ids are not planned yet, so bindings are listed as input triggers, not as section names. The builder maps them.
 
 ---
 
@@ -423,16 +429,11 @@ Estimated effort and cost are the owner's call: not estimated here, because ther
 
 ---
 
-## 9. Open questions for the owner
+## 9. Owner answers (2026-12-01) and what is still open
 
-1. **Credits and scope.** Refill Gemini credits for **P0 only first (3 generations, cap 6)**, or P0 + P1 (cap 12)? The Wann leftovers (about 4) share the same credits.
-2. **CV desk and props.** Is a **laptop or plain desk drawn in code** (not held or worn by Uul) acceptable under the GUIDE's "no prop that implies another profession"? The plan assumes yes and keeps Uul himself prop-free.
-3. **Zaff off CV and Enterprise.** Confirmed? The plan assumes Zaff only on UMKM.
-4. **Shorter swaps on UMKM.** Switch every pair except `idle`↔`closed` and `idle`↔`relief` from the live 140 ms crossfade to the 80 ms cut-with-settle (section 5)? It removes the visible ghost but changes the live feel. The alternative is to commission bridge frames for every pair.
-5. **Never mirror.** Uul can only point toward the viewer's right (fringe and light direction). CV and Enterprise layouts must put the target on that side. Acceptable, or render a left-pointing `point` (one more generation, P1)?
-6. **`talking` without a mouth.** Accept bubble plus a 1 px bob, or approve the CPU mouth-retouch experiment (`uul-talk-a/b`, may fail on the clay)?
-7. **Rive.** Commission one (section 8), or stay on pose swaps?
-8. **Where the masters live.** Copy `2026-12-01-umkm-counter-poses` and `2026-12-01-enterprise-wann-poses` (PNG masters, `VERIFY.md`, the tools) from `dist-package` into `assets/characters/googleai-master/` in this repo? Right now only the shipped WebPs are in git.
+Answered: (1) P0 + P1 approved for rendering when credits return; (2) desk or laptop drawn in code is fine; (3) Zaff appears on CV and Enterprise as in 3.5; (4) 80 ms cuts approved; (5) Uul is never mirrored; (6) no talking mouths; (7) no Rive now; (8) packages copied into the repo.
+
+Still open: only the practical one: **when Gemini credits return** (the request is queued, nothing renders before then).
 
 ---
 
