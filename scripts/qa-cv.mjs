@@ -15,10 +15,11 @@
 // offscreen loops stop when the desk is off screen and when the tab is hidden
 // phone   390 px: three tabs replace the scroll track, arrow keys, the first view runs the beats once
 // cases   the five case pages and the 404 at 375 and 1440: no horizontal scroll, no errors, no desk, under 60 KB gz
+// budget  plan 14.1: gzip sizes of the initial HTML, CSS, JS, font, poses, the lazy props and the whole page
 // frames  four frames of the motion beats (greet, projects, stack, contact) and the Email reaction
 // shots   1440 and 390 page-top, desk composite and a 2x close-up of the mascots against the desk (build step 4)
 import { spawn } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -27,7 +28,7 @@ const argv = process.argv.slice(2);
 const opt = (name, d) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : d; };
 const BASE = opt('--base', 'http://localhost:8091');
 const OUT = opt('--out', join(tmpdir(), 'cv-qa'));
-const ONLY = (opt('--only', 'widths,beats,reduced,keyboard,offscreen,phone,cases,skim,frames,shots')).split(',');
+const ONLY = (opt('--only', 'widths,beats,reduced,keyboard,offscreen,phone,cases,budget,skim,frames,shots')).split(',');
 const ZOOM = opt('--zoom', '');
 mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -205,6 +206,39 @@ async function cases(s) {
     const gz = gzipSync(readFileSync(`dist/work/${x}/index.html`)).length;
     check(r, `${x}: page under 60 KB gz`, gz < 60 * 1024, `${(gz / 1024).toFixed(1)} KB`);
   }
+}
+
+async function budget() {
+  console.log('== budget (gzip, from dist/)');
+  const r = []; out.budget = r;
+  const gz = f => gzipSync(readFileSync(f)).length;
+  const kb = n => `${(n / 1024).toFixed(1)} KB`;
+  const html = readFileSync('dist/index.html', 'utf8');
+  const sizes = {};
+  sizes.html = gz('dist/index.html');
+  sizes.css = [...html.matchAll(/href="(\/static\/cv\/css\/[^"]+)"/g)].reduce((n, m) => n + gz('dist' + m[1]), 0);
+  sizes.jsInitial = gz('dist/static/cv/js/core.js') + gz('dist/static/cv/js/mascot.js');
+  sizes.jsLazy = gz('dist/static/cv/js/desk.js') + gz('dist/static/cv/js/desk.model.js');
+  sizes.font = statSync('dist/static/cv/fonts/figtree-latin.woff2').size;
+  sizes.poseUul = statSync('dist/static/cv/art/uul-idle-waist.webp').size + statSync('dist/static/cv/art/uul-closed-waist.webp').size;
+  sizes.poseAbove = statSync('dist/static/cv/art/uul-idle-waist.webp').size + statSync('dist/static/cv/art/zaff-idle-waist.webp').size;
+  sizes.props = gz('dist/static/cv/scene/desk-props.svg');
+  sizes.initial = sizes.html + sizes.css + sizes.jsInitial + sizes.font + sizes.poseAbove;
+  const art = readdirSync('dist/static/cv/art').map(f => statSync('dist/static/cv/art/' + f).size);
+  sizes.total = sizes.initial + sizes.jsLazy + sizes.props + art.reduce((a, b) => a + b, 0) - sizes.poseAbove;
+  const lim = (name, v, max) => check(r, `${name} ${kb(v)} <= ${kb(max)}`, v <= max);
+  lim('initial HTML (base desk inlined)', sizes.html, 40 * 1024);
+  lim('initial CSS', sizes.css, 12 * 1024);
+  lim('initial JS (core + mascot)', sizes.jsInitial, 8 * 1024);
+  lim('font', sizes.font, 30 * 1024);
+  lim('Uul idle + closed waist crops', sizes.poseUul, 24 * 1024);
+  lim('initial transfer before any scroll (HTML, CSS, JS, font, both idle poses)', sizes.initial, 150 * 1024);
+  lim('desk props SVG (lazy)', sizes.props, 40 * 1024);
+  lim('whole page after scrolling everything (incl. every pose)', sizes.total, 400 * 1024);
+  const perChar = (prefix) => readdirSync('dist/static/cv/art').filter(f => f.startsWith(prefix)).map(f => statSync('dist/static/cv/art/' + f).size);
+  check(r, 'every pose file <= 14 KB and each character <= 120 KB', [...perChar('uul'), ...perChar('zaff')].every(n => n <= 14 * 1024) && perChar('uul').reduce((a, b) => a + b, 0) <= 120 * 1024, `Uul ${kb(perChar('uul').reduce((a, b) => a + b, 0))}, Zaff ${kb(perChar('zaff').reduce((a, b) => a + b, 0))}`);
+  check(r, 'no runtime library (Three.js, GSAP, Rive, Lottie): every script is ours', [...html.matchAll(/<script[^>]*src="([^"]+)"/g)].every(m => m[1].startsWith('/static/cv/js/')) && !/\bTHREE\.|gsap|@rive|lottie/.test(readdirSync('dist/static/cv/js').map(f => readFileSync('dist/static/cv/js/' + f, 'utf8')).join('')));
+  out.budgetSizes = sizes;
 }
 
 const ctlState = `(() => { const c = CV.controllers[1]; return c ? { uul: c.who.uul.current, zaff: c.who.zaff.current, tilt: c.who.uul.tilt, live: c.live } : null; })()`;
@@ -386,6 +420,7 @@ try {
   if (ONLY.includes('offscreen')) await offscreen(s);
   if (ONLY.includes('phone')) await phoneTabs(s);
   if (ONLY.includes('cases')) await cases(s);
+  if (ONLY.includes('budget')) await budget();
   if (ONLY.includes('skim')) await skim(s);
   if (ONLY.includes('frames')) await frames(s);
   if (ONLY.includes('shots')) await shots(s);
@@ -393,6 +428,6 @@ try {
 } finally { await s.close(); }
 writeFileSync(join(OUT, 'qa.json'), JSON.stringify(out, null, 1));
 console.log('\nshots:'); out.shots.forEach(f => console.log('  ' + f));
-const failed = ['widths', 'beats', 'reduced', 'keyboard', 'offscreen', 'phone', 'cases', 'skim', 'frames'].flatMap(k => out[k] || []).filter(c => !c.ok);
+const failed = ['widths', 'beats', 'reduced', 'keyboard', 'offscreen', 'phone', 'cases', 'budget', 'skim', 'frames'].flatMap(k => out[k] || []).filter(c => !c.ok);
 if (failed.length) { console.log(`\n${failed.length} check(s) failed`); process.exit(1); }
 console.log('\nqa-cv: all checks passed');

@@ -57,6 +57,10 @@
     }
   });
 
+  // the "Skip to the 30-second read" arrow bobs once after 3 s of nobody scrolling (plan 11 row 5)
+  const skip = document.querySelector('.hero-skip');
+  if (skip) setTimeout(() => { if (reduced.matches || scrollY > 40 || document.hidden) return; skip.classList.add('bob'); setTimeout(() => skip.classList.remove('bob'), 500); }, 3000);
+
   // the desk scripts come after the first paint, on idle
   const load = src => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.append(s); });
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 500));

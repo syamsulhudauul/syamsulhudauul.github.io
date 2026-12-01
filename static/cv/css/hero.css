@@ -33,3 +33,7 @@
   .proof[data-n="4"] > div:nth-child(3) { border-left: 0; }
   .proof[data-n="4"] > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
+
+.hero-skip.bob { animation: cv-bob 400ms var(--spring-fallback) 1; }
+@keyframes cv-bob { 40% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .hero-skip.bob { animation: none; } }
