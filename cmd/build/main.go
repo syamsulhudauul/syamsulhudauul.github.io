@@ -189,6 +189,10 @@ func build() error {
 	if err := renderBisnis(); err != nil {
 		return err
 	}
+	// /bisnis/enterprise/index.html is generated from content/bisnis/enterprise and templates/enterprise.
+	if err := renderEnterprise(); err != nil {
+		return err
+	}
 	if err := writeSitemap(site, works); err != nil {
 		return err
 	}

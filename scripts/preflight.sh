@@ -51,6 +51,25 @@ else
   pass "no local paths"
 fi
 
+echo "== enterprise isolation"
+# /bisnis/enterprise/ is its own site: no link to the UMKM page or the CV, no shared CSS, JS or art, no price,
+# no free-consultation wording. Checked over the generated page and the Enterprise css/js/scene files.
+ent=dist/bisnis/enterprise
+if [ ! -f "$ent/index.html" ]; then
+  fail "no $ent/index.html"
+else
+  ent_files=$(find "$ent" -type f \( -name '*.html' -o -name '*.css' -o -name '*.js' -o -name '*.json' -o -name '*.svg' \))
+  links='(href="/"|href="/bisnis/"|href="\.\./?"|href="/work/|/work/|linkedin|github\.com)'
+  shared='(/static/art/umkm/|/static/bisnis/(js|css)/|/bisnis/(js|css|fonts|scene)/|/bisnis/umkm-design|/static/style\.css|/static/art/(uul-|hero/|zaff-|wann-))'
+  money='(250\.000|250,000|Rp ?[0-9]|IDR ?[0-9]|\$ ?[0-9]|promo|diskon|gratis|free consult|no obligation|complimentary|first call on us)'
+  # shellcheck disable=SC2086
+  if grep -IEniq "$links" $ent_files; then fail "link to another site or profile in $ent"; grep -IEnio "$links" $ent_files | head -5; else pass "no links to /, /bisnis/, /work/ or profiles"; fi
+  # shellcheck disable=SC2086
+  if grep -IEnq "$shared" $ent_files; then fail "Enterprise references shared or UMKM or CV assets"; grep -IEno "$shared" $ent_files | head -5; else pass "no shared css, js or art paths"; fi
+  # shellcheck disable=SC2086
+  if grep -IEniq "$money" $ent_files; then fail "price or free-consultation wording in $ent"; grep -IEnio "$money" $ent_files | head -5; else pass "no price and no free-consultation wording"; fi
+fi
+
 echo "== contact"
 grep -q 'mailto:' dist/index.html && pass "email CTA present" || fail "no email CTA"
 grep -q 'wa.me' dist/index.html && pass "whatsapp CTA present" \

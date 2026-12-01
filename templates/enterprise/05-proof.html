@@ -1,0 +1,7 @@
+{{- if .Proof}}
+    <section id="proof" aria-label="Proof">
+      {{- range .Proof}}
+      <p>{{.Value}} {{.LabelEN}}</p>
+      {{- end}}
+    </section>
+{{- end}}

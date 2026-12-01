@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{.Lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://syamsulhudauul.github.io/bisnis/enterprise/">
+  <title>{{t "title"}} | Syamsul Huda</title>
+  <link rel="stylesheet" href="/bisnis/enterprise/css/base.css">
+  <link rel="stylesheet" href="/bisnis/enterprise/css/page.css">
+</head>
+<body class="enterprise-page" id="top">
+{{template "00-nav.html" .}}
+  <main>
+{{template "01-hero.html" .}}
+{{template "03-services.html" .}}
+{{template "04-work.html" .}}
+{{template "05-proof.html" .}}
+{{template "08-contact.html" .}}
+  </main>
+  <script type="application/json" id="copy-id">{{.IDJSON}}</script>
+  <script type="application/json" id="copy-en">{{.ENJSON}}</script>
+  <script src="/bisnis/enterprise/js/core.js" defer></script>
+</body>
+</html>
