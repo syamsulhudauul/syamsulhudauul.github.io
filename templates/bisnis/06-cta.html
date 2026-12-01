@@ -1,20 +1,14 @@
-    <section class="final-cta" id="contact" aria-labelledby="contact-heading">
-      <div class="consultation-copy">
+    <!-- S6 CTA: Uul points at the one conversion button; the pinned bar is the same action on phones -->
+    <section class="cta" id="contact" aria-labelledby="contact-heading">
+      <div class="cta-cast" data-art-reveal>
+        <span class="cta-uul"><span class="cta-sprite"><img class="cta-base" src="/static/art/umkm/uul-idle.webp" alt="" width="276" height="320" loading="lazy" decoding="async"><img class="cta-point" src="/static/art/umkm/uul-point.webp" alt="{{t "uulPointAlt"}}" data-i18n-alt="uulPointAlt" width="276" height="320" loading="lazy" decoding="async"></span></span>
+        <img class="cta-zaff" src="/static/art/umkm/zaff-idle.webp" alt="" width="704" height="384" loading="lazy" decoding="async">
+      </div>
+      <div class="cta-copy">
         <h2 id="contact-heading" data-i18n="ctaH">{{t "ctaH"}}</h2>
         <p data-i18n="ctaP">{{t "ctaP"}}</p>
-        <ol class="consultation-steps">
-          <li data-i18n="step1">{{t "step1"}}</li>
-          <li data-i18n="step2">{{t "step2"}}</li>
-          <li data-i18n="step3">{{t "step3"}}</li>
-        </ol>
         <a class="btn btn-primary" id="ctaBtn" href="{{waURL}}" data-wa="{{waBase}}" target="_blank" rel="noopener" data-i18n="ctaBtn">{{t "ctaBtn"}}</a>
-      </div>
-      <div class="workflow-illustration consultation-art" data-art-reveal data-seq="uul">
-        <button type="button" class="mascot-portrait" data-mascot="uul" data-i18n-aria="uulBtn" aria-label="{{t "uulBtn"}}">
-          <span class="sprite">
-            <img src="/static/art/seq/uul-idle.webp" alt="{{t "uulAlt"}}" data-i18n-alt="uulAlt" width="276" height="320" loading="lazy" decoding="async">
-          </span>
-        </button>
-        <p class="mascot-bubble" role="status"></p>
+        <p class="cta-note" data-i18n="ctaUul">{{t "ctaUul"}}</p>
       </div>
     </section>
+    <div class="wa-bar" data-wa-bar><a class="btn btn-primary" href="{{waURL}}" data-wa="{{waBase}}" target="_blank" rel="noopener" data-i18n="ctaBtn">{{t "ctaBtn"}}</a></div>

@@ -1,0 +1,15 @@
+{{if .Proof}}
+    <!-- Proof: rendered only when content/bisnis/copy.yaml has real entries (see the comment there) -->
+    <section class="proof" aria-labelledby="proof-title">
+      <p class="proof-kicker" data-i18n="proofKicker">{{t "proofKicker"}}</p>
+      <h2 id="proof-title" data-i18n="proofH2">{{t "proofH2"}}</h2>
+      <ul class="proof-list">{{range .Proof}}
+        <li class="proof-item" data-type="{{.Type}}">{{if eq .Type "metric"}}
+          <p class="proof-value">{{.Value}}</p>
+          <p class="proof-label" data-i18n-pair data-id="{{.LabelID}}" data-en="{{.LabelEN}}">{{.LabelID}}</p>{{else}}
+          <blockquote><p data-i18n-pair data-id="{{.QuoteID}}" data-en="{{.QuoteEN}}">{{.QuoteID}}</p></blockquote>{{end}}{{if .Who}}
+          <p class="proof-who">{{.Who}}</p>{{end}}
+        </li>{{end}}
+      </ul>
+    </section>
+{{end}}

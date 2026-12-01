@@ -22,11 +22,24 @@ type bisnisCopy struct {
 	Contact struct {
 		WhatsApp string `yaml:"whatsapp"`
 	} `yaml:"contact"`
-	ID map[string]any `yaml:"id"`
-	EN map[string]any `yaml:"en"`
+	// Proof lists real testimonials and metrics. Empty today: the proof section renders only when it is not.
+	Proof []proofEntry   `yaml:"proof"`
+	ID    map[string]any `yaml:"id"`
+	EN    map[string]any `yaml:"en"`
+}
+
+type proofEntry struct {
+	Type    string `yaml:"type"` // "testimonial" or "metric"
+	QuoteID string `yaml:"quote_id"`
+	QuoteEN string `yaml:"quote_en"`
+	Value   string `yaml:"value"`
+	LabelID string `yaml:"label_id"`
+	LabelEN string `yaml:"label_en"`
+	Who     string `yaml:"who"`
 }
 
 type bisnisPage struct {
+	Proof  []proofEntry
 	IDJSON template.JS
 	ENJSON template.JS
 }
@@ -76,6 +89,11 @@ func renderBisnis() error {
 			return out
 		},
 		"waBase": func() string { return waBase },
+		// waURLFor builds the WhatsApp link with the prefilled text stored under one copy key.
+		"waURLFor": func(key string) (string, error) {
+			t, err := str(key)
+			return waBase + "?text=" + urlEncode(t), err
+		},
 		"waURL": func() (string, error) {
 			s, err := str("waText")
 			return waBase + "?text=" + urlEncode(s), err
@@ -96,7 +114,7 @@ func renderBisnis() error {
 		return err
 	}
 	var buf bytes.Buffer
-	if err := tmpl.ExecuteTemplate(&buf, "layout.html", bisnisPage{IDJSON: template.JS(idJSON), ENJSON: template.JS(enJSON)}); err != nil {
+	if err := tmpl.ExecuteTemplate(&buf, "layout.html", bisnisPage{Proof: c.Proof, IDJSON: template.JS(idJSON), ENJSON: template.JS(enJSON)}); err != nil {
 		return fmt.Errorf("render bisnis: %w", err)
 	}
 	dst := filepath.Join(outDir, "bisnis", "index.html")

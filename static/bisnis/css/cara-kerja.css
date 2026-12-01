@@ -1,0 +1,31 @@
+/* S4 steps: a rail on desktop, a vertical list on phones. The line draws once; Zaff peeks in on step 2. */
+.how { margin: clamp(40px, 7vw, 96px) 0; }
+.how h2 { margin: 0 0 clamp(20px, 3vw, 32px); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.1; letter-spacing: -.03em; }
+.how-steps { position: relative; margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.how-line { display: none; }
+.how-step { position: relative; overflow: hidden; padding: 20px 22px 22px; border: 1px solid var(--sage-line); border-radius: 22px 22px 40px 22px; background: var(--cream); }
+.how-step p { margin: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--ink); }
+.how-ex { margin-top: 10px !important; font-size: .9375rem !important; color: var(--muted) !important; }
+.how-glyph { display: block; width: 44px; height: 44px; margin-bottom: 10px; overflow: visible; }
+.how-glyph path, .how-glyph circle, .how-glyph rect { stroke: var(--forest); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; fill: none; vector-effect: non-scaling-stroke; }
+.how-glyph [fill] { fill: var(--sage); }
+.how-glyph rect[fill], .how-glyph circle[fill] { fill: var(--sand); }
+.how-num { position: absolute; top: 14px; right: 18px; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--sage-line); }
+.how-zaff { position: absolute; right: -6px; bottom: -4px; width: 150px; pointer-events: none; }
+.how-zaff img { display: block; width: 100%; height: auto; }
+@media (min-width: 841px) {
+  .how-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .how-line { display: block; position: absolute; left: 6%; right: 6%; top: 42px; width: 88%; height: 2px; z-index: 0; overflow: visible; }
+  .how-line path { stroke: var(--sage-line); stroke-width: 2px; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; fill: none; }
+  .how-step { z-index: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .how-line path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .how-steps.is-in .how-line path { animation: how-draw 600ms var(--ease-out) forwards; }
+  .how-zaff { transform: translateX(24px); opacity: 0; }
+  .how-steps.is-in .how-zaff { animation: how-peek 450ms var(--spring-fallback) 500ms forwards; }
+}
+@keyframes how-draw { to { stroke-dashoffset: 0; } }
+@keyframes how-peek { to { transform: none; opacity: 1; } }
+.how-step[data-step="2"] .how-ex { padding-right: 78px; }
+.how-zaff { width: 128px; }

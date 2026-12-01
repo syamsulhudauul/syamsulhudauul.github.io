@@ -1,47 +1,46 @@
-    <div id="layanan">
-      <section class="solution-card" id="chat" aria-labelledby="chat-title">
-        <div class="solution-intro">
-          <span class="service-tag" data-i18n="s1tag">{{t "s1tag"}}</span>
-          <h2 class="card-title" id="chat-title" data-i18n="s1title">{{t "s1title"}}</h2>
-          <p data-i18n="s1sol">{{t "s1sol"}}</p>
-        </div>
-        <div class="workflow-layout">
-          <div class="workflow-features">
-            <h3 data-i18n="features">{{t "features"}}</h3>
-            <ul>
-              <li data-i18n="s1r1" data-html>{{th "s1r1"}}</li>
-              <li data-i18n="s1r2" data-html>{{th "s1r2"}}</li>
-              <li data-i18n="s1r3" data-html>{{th "s1r3"}}</li>
-            </ul>
+    <!-- S3 Layanan: four cards that stack while scrolling on desktop and read as a plain list on phones -->
+    <section class="svc" id="layanan" aria-labelledby="svc-title">
+      <h2 id="svc-title" data-i18n="svcH2">{{t "svcH2"}}</h2>
+      <ol class="svc-stack">
+        <li class="svc-card" data-svc="1">
+          <svg class="svc-art" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path pathLength="1" d="M14 22h74a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H44l-12 10V60H14a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z" fill="var(--sage)"/><path pathLength="1" d="M20 34h50M20 44h34"/><path pathLength="1" d="M70 66h62a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-8v10l-12-10H70a8 8 0 0 1-8-8V74a8 8 0 0 1 8-8z" fill="var(--wa-soft)"/><path pathLength="1" d="M76 78h40M76 88h26"/><path pathLength="1" d="M138 12a14 14 0 1 0 8 24 11 11 0 0 1-8-24z" fill="var(--sand)"/></svg>
+          <div class="svc-text">
+            <h3 data-i18n="svc1T">{{t "svc1T"}}</h3>
+            <p data-i18n="svc1B">{{t "svc1B"}}</p>
+            <p class="svc-ex-label" data-i18n="svcExLabel">{{t "svcExLabel"}}</p>
+            <ul class="svc-ex"><li data-i18n="svc1Ex1">{{t "svc1Ex1"}}</li><li data-i18n="svc1Ex2">{{t "svc1Ex2"}}</li></ul>
+            <a class="svc-link" href="{{waURLFor "svcWa1"}}" data-wa="{{waBase}}" data-wa-text="svcWa1" target="_blank" rel="noopener"><span data-i18n="svcLink">{{t "svcLink"}}</span> <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-      </section>
-
-      <section class="solution-card" id="otomasi" aria-labelledby="otomasi-title">
-        <div class="solution-intro">
-          <span class="service-tag" data-i18n="s2tag">{{t "s2tag"}}</span>
-          <h2 class="card-title" id="otomasi-title" data-i18n="s2title">{{t "s2title"}}</h2>
-          <p data-i18n="s2sol">{{t "s2sol"}}</p>
-        </div>
-        <div class="workflow-layout">
-          <div class="workflow-features">
-            <div class="workflow-illustration zaff-art" data-art-reveal data-seq="zaff">
-              <button type="button" class="mascot-portrait" data-mascot="zaff" data-i18n-aria="zaffBtn" aria-label="{{t "zaffBtn"}}">
-                <span class="sprite">
-                  <img src="/static/art/seq/zaff-0.webp" alt="{{t "zaffAlt"}}" data-i18n-alt="zaffAlt" width="704" height="384" loading="lazy" decoding="async">
-                  <span class="zdots" aria-hidden="true"><i></i><i></i><i></i></span>
-                </span>
-              </button>
-              <p class="mascot-bubble" role="status"></p>
-            </div>
-            <h3 data-i18n="features">{{t "features"}}</h3>
-            <ul>
-              <li data-i18n="s2r1" data-html>{{th "s2r1"}}</li>
-              <li data-i18n="s2r2" data-html>{{th "s2r2"}}</li>
-              <li data-i18n="s2r3" data-html>{{th "s2r3"}}</li>
-            </ul>
+        </li>
+        <li class="svc-card" data-svc="2">
+          <svg class="svc-art" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 44h40a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H28l-8 8v-8H10a6 6 0 0 1-6-6V50a6 6 0 0 1 6-6z" fill="var(--wa-soft)"/><path pathLength="1" d="M60 58h10M66 53l5 5-5 5"/><rect pathLength="1" x="78" y="20" width="76" height="76" rx="7" fill="var(--cream)"/><path pathLength="1" d="M78 40h76M78 58h76M78 76h76M108 20v76"/><path pathLength="1" d="M86 66l4 4 7-8" /><path pathLength="1" d="M116 30h30M116 48h22M116 66h30M116 86h18"/></svg>
+          <div class="svc-text">
+            <h3 data-i18n="svc2T">{{t "svc2T"}}</h3>
+            <p data-i18n="svc2B">{{t "svc2B"}}</p>
+            <p class="svc-ex-label" data-i18n="svcExLabel">{{t "svcExLabel"}}</p>
+            <ul class="svc-ex"><li data-i18n="svc2Ex1">{{t "svc2Ex1"}}</li><li data-i18n="svc2Ex2">{{t "svc2Ex2"}}</li></ul>
+            <a class="svc-link" href="{{waURLFor "svcWa2"}}" data-wa="{{waBase}}" data-wa-text="svcWa2" target="_blank" rel="noopener"><span data-i18n="svcLink">{{t "svcLink"}}</span> <span aria-hidden="true">→</span></a>
           </div>
-        </div>
-      </section>
-
-    </div>
+        </li>
+        <li class="svc-card" data-svc="3">
+          <svg class="svc-art" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path pathLength="1" d="M8 100h80"/><rect pathLength="1" x="12" y="68" width="24" height="32" rx="3" fill="var(--sand)"/><rect pathLength="1" x="40" y="76" width="22" height="24" rx="3" fill="var(--sand)"/><rect pathLength="1" x="66" y="86" width="16" height="14" rx="3" fill="var(--sage)"/><path pathLength="1" d="M18 80h12M46 86h10"/><path pathLength="1" d="M96 14h50v88l-8.3-6-8.4 6-8.3-6-8.4 6-8.3-6-8.3 6z" fill="var(--cream)"/><path pathLength="1" d="M105 30h32M105 42h32M105 54h20"/><path pathLength="1" d="M105 74l5 5 10-12"/></svg>
+          <div class="svc-text">
+            <h3 data-i18n="svc3T">{{t "svc3T"}}</h3>
+            <p data-i18n="svc3B">{{t "svc3B"}}</p>
+            <p class="svc-ex-label" data-i18n="svcExLabel">{{t "svcExLabel"}}</p>
+            <ul class="svc-ex"><li data-i18n="svc3Ex1">{{t "svc3Ex1"}}</li><li data-i18n="svc3Ex2">{{t "svc3Ex2"}}</li></ul>
+            <a class="svc-link" href="{{waURLFor "svcWa3"}}" data-wa="{{waBase}}" data-wa-text="svcWa3" target="_blank" rel="noopener"><span data-i18n="svcLink">{{t "svcLink"}}</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="svc-card" data-svc="4">
+          <svg class="svc-art" viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 62l34-15 34 15-34 15z" fill="var(--sand)"/><path pathLength="1" d="M10 62v32l34 16V77z" fill="var(--sage)"/><path pathLength="1" d="M78 62v32l-34 16V77z" fill="var(--sand)"/><path pathLength="1" d="M52 84l18-8v12l-18 8z" fill="var(--cream)"/><rect pathLength="1" x="96" y="18" width="52" height="86" rx="7" fill="var(--cream)"/><path pathLength="1" d="M110 12h24v12h-24z" fill="var(--sage)"/><path pathLength="1" d="M106 44h6M118 44h22M106 60h6M118 60h22M106 76h6M118 76h14"/><path pathLength="1" d="M105 44l2 2 3-4"/></svg>
+          <div class="svc-text">
+            <h3 data-i18n="svc4T">{{t "svc4T"}}</h3>
+            <p data-i18n="svc4B">{{t "svc4B"}}</p>
+            <p class="svc-ex-label" data-i18n="svcExLabel">{{t "svcExLabel"}}</p>
+            <ul class="svc-ex"><li data-i18n="svc4Ex1">{{t "svc4Ex1"}}</li><li data-i18n="svc4Ex2">{{t "svc4Ex2"}}</li></ul>
+            <a class="svc-link" href="{{waURLFor "svcWa4"}}" data-wa="{{waBase}}" data-wa-text="svcWa4" target="_blank" rel="noopener"><span data-i18n="svcLink">{{t "svcLink"}}</span> <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      </ol>
+    </section>

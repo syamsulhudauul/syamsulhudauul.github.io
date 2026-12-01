@@ -68,6 +68,7 @@
       if (el.hasAttribute('data-html')) el.innerHTML = v;
       else el.textContent = v;
     });
+    document.querySelectorAll('[data-i18n-pair]').forEach(el => { el.textContent = el.dataset[lang] || el.dataset.id; });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if (v != null) el.setAttribute('aria-label', v); });
     document.querySelectorAll('[data-i18n-alt]').forEach(el => {
       const v = t[el.dataset.i18nAlt];

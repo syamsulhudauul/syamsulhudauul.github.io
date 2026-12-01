@@ -1,0 +1,14 @@
+/* Proof: only rendered when copy.yaml has real entries. */
+.proof { margin: clamp(40px, 7vw, 96px) 0; }
+.proof-kicker { margin: 0 0 8px; font-size: .875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--forest); }
+.proof h2 { margin: 0 0 clamp(16px, 3vw, 28px); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.1; letter-spacing: -.03em; }
+.proof-list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; }
+.proof-item { padding: 20px 22px; border: 1px solid var(--sage-line); border-radius: 22px 22px 40px 22px; background: var(--cream); }
+.proof-item blockquote { margin: 0; }
+.proof-item blockquote p, .proof-label { margin: 0; font-size: 1.0625rem; line-height: 1.55; color: var(--ink); }
+.proof-value { margin: 0 0 4px; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 5vw, 3rem); line-height: 1; color: var(--forest); }
+.proof-who { margin: 12px 0 0; font-size: .9375rem; font-weight: 700; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .proof-item { animation: proof-in 520ms var(--ease-out) both; animation-delay: calc(var(--i, 0) * 70ms); }
+}
+@keyframes proof-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }

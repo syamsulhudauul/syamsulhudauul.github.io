@@ -1,0 +1,42 @@
+/* S3 service cards: stacked sticky layers on desktop (the one before dims and shrinks a little as the next
+   slides over it), a plain list on phones. Line art is one stroke weight with two accent fills. */
+.svc { margin: clamp(40px, 7vw, 96px) 0; }
+.svc h2 { margin: 0 0 clamp(16px, 3vw, 28px); font-family: var(--font-display); font-weight: 800; font-size: clamp(1.55rem, 3.4vw, 2.35rem); line-height: 1.1; letter-spacing: -.03em; }
+.svc-stack { margin: 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.svc-card {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: center;
+  padding: clamp(18px, 3vw, 32px); border: 1px solid var(--sage-line); border-radius: 24px 24px 44px 24px;
+  background: var(--cream); box-shadow: var(--shadow, 0 16px 36px -28px #2e493b);
+  transition: transform var(--dur-card) var(--ease-out), filter var(--dur-card) var(--ease-out);
+}
+.svc-art { width: min(100%, 220px); height: auto; justify-self: center; overflow: visible; }
+.svc-art path, .svc-art rect { stroke: var(--forest); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; fill-opacity: 1; }
+.svc-art path:not([fill]), .svc-art path[fill="none"] { fill: none; }
+.svc-text h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 2.4vw, 1.6rem); letter-spacing: -.02em; }
+.svc-text p { margin: 0 0 10px; color: var(--muted); font-size: 1.0625rem; line-height: 1.55; max-width: 56ch; }
+.svc-card .svc-ex-label { margin: 6px 0 4px; font-size: .875rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--forest); }
+.svc-ex { margin: 0 0 8px; padding-inline-start: 1.1em; color: var(--muted); font-size: .9375rem; line-height: 1.5; }
+.svc-ex li + li { margin-top: 4px; }
+.svc-link { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 700; color: var(--forest); text-underline-offset: 4px; }
+.svc-link span[aria-hidden] { transition: transform 180ms var(--ease-out); }
+.svc-link:hover span[aria-hidden], .svc-link:focus-visible span[aria-hidden] { transform: translateX(3px); }
+.svc-link:focus-visible { outline: 3px solid var(--wa); outline-offset: 2px; border-radius: 6px; }
+@media (min-width: 841px) {
+  .svc-stack { display: block; }
+  .svc-card { grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr); gap: clamp(20px, 4vw, 48px); position: sticky; margin-bottom: 36vh; min-height: 320px; }
+  .svc-card:nth-child(1) { top: 88px; }
+  .svc-card:nth-child(2) { top: 104px; }
+  .svc-card:nth-child(3) { top: 120px; }
+  .svc-card:nth-child(4) { top: 136px; margin-bottom: 0; }
+  .svc-card.is-under { transform: scale(.97); filter: brightness(.96); }
+}
+/* line art draws once when its card enters */
+@media (prefers-reduced-motion: no-preference) {
+  .svc-art path[pathLength], .svc-art rect[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .svc-card.is-in .svc-art path[pathLength], .svc-card.is-in .svc-art rect[pathLength] { animation: svc-draw 700ms var(--ease-out) forwards; }
+}
+@keyframes svc-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .svc-card, .svc-link span[aria-hidden] { transition: none; }
+  .svc-card.is-under { transform: none; filter: none; }
+}

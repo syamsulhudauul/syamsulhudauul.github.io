@@ -161,16 +161,23 @@
       layers[name] = img;
       return img;
     };
+    // The pose sprites are transparent cut-outs, so an always-opaque idle base would show its arms through
+    // a different pose. The base fades out once another pose is fully in, and back in before the others leave.
     const show = async name => {
       const img = await ensure(name);
       if (!img || name === current) return;
-      img.style.transitionDuration = motionOK.matches ? FADE + 'ms' : '0ms';
-      img.style.opacity = '1';
-      // the idle image stays opaque underneath so the base never shows through during a crossfade
+      const dur = motionOK.matches ? FADE : 0;
       const prev = layers[current];
       current = name;
-      if (prev && prev !== base) { prev.style.transitionDuration = motionOK.matches ? FADE + 'ms' : '0ms'; setTimeout(() => { if (current !== prev.dataset.pose) prev.style.opacity = '0'; }, 10); }
-      if (name === 'idle') Object.values(layers).forEach(l => { if (l !== base) l.style.opacity = '0'; });
+      if (name === 'idle') {
+        base.style.transitionDuration = dur + 'ms'; base.style.opacity = '1';
+        Object.values(layers).forEach(l => { if (l !== base) { l.style.transitionDuration = dur + 'ms'; l.style.opacity = '0'; } });
+        return;
+      }
+      img.style.transitionDuration = dur + 'ms'; img.style.opacity = '1';
+      if (prev && prev !== base) { prev.style.transitionDuration = dur + 'ms'; prev.style.opacity = '0'; }
+      base.style.transitionDuration = dur + 'ms';
+      setTimeout(() => { if (current === name) base.style.opacity = '0'; }, dur);
     };
     // blink: idle only, every 4-6 s while the scene is live
     const blink = () => {
