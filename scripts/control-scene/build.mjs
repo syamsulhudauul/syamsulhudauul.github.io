@@ -402,6 +402,7 @@ ANCH.spine = Array.from({ length: 6 }, (_, i) => {
   return { x: r1(q[0]), y: r1(q[1]), tier: Math.min(i + 1, 5) };
 });
 const gq = at([22, 12, bOf(2) + 38]);
+ANCH.stop = Object.fromEntries(TIERS.map((t) => { const q = at([SX, SY, bOf(t) + 14]); return [t, { x: r1(q[0]), y: r1(q[1]), tier: t }]; }));
 ANCH.gate = { x: r1(gq[0]), y: r1(gq[1]), tier: 2 };
 ANCH.tokenStart = { x: r1(gq[0]), y: r1(gq[1] - 40), tier: 2 };
 ANCH.tokenPark = { x: r1(at([SX, SY, zOf(6) + 12])[0]), y: r1(at([SX, SY, zOf(6) + 12])[1]), tier: 5 };
@@ -440,7 +441,7 @@ const colorCss = Object.entries(COLORS)
 const KIT_CSS = k.ISO_CSS.split("\n")
   .filter((l) => /^\.iso-(fill|solid|shade|top|halo|line|wire-end|dots|face-text|svg)/.test(l) && !/data-(flow|dotted|dashed)|pulse/.test(l))
   .join("\n");
-const dyCss = ALL.map((t) => `.tier${t}{transform:translateY(calc(var(--explode,0)*${-ANCH.explodeOffset[t]}px))}`).join("\n");
+const dyCss = ALL.map((t) => `.tier${t}{transform:translateY(calc(var(--explode,0)*${-ANCH.explodeOffset[t]}px + var(--lift${t},0px)))}`).join("\n");
 const CSS = `
 ${KIT_CSS}
 .control-scene{--explode:0;--anatomy-paper:#2b6049;--anatomy-face:#2b6049;--anatomy-weight:.7px;

@@ -49,21 +49,62 @@
 .btn-ghost { border-color: rgba(251, 248, 239, .5); color: var(--cream-ink); }
 .sys-req { margin-top: 18px; color: var(--gold); }
 .sys-note { margin-top: 6px; font-size: .875rem; color: rgba(251, 248, 239, .7); }
-.sys-stage { background: #123125; aspect-ratio: 4 / 5; position: sticky; top: 72px; border: 1px solid rgba(251, 248, 239, .12); }
-.scene-box { position: absolute; inset: 0; z-index: 1; }
-.scene-box > svg.control-scene { position: absolute; inset: 0; width: 100%; height: 100%; --explode: 1; }
-.sys-stage.is-assembled .control-scene { --explode: 0; }
-.sys-stage.is-assembled .leaders, .sys-stage.is-assembled .chip { opacity: 0; }
+.sys-stage {
+  --ex: 1; --zoom: 1; --tx: 0; --ty: 0;
+  background: #123125; position: relative; border: 1px solid rgba(251, 248, 239, .12);
+  width: min(100%, calc((100vh - 96px) * .8)); justify-self: end; aspect-ratio: 4 / 5;
+}
+.scene-box {
+  position: absolute; inset: 0; z-index: 1; transform-origin: 0 0;
+  transform: translate(calc(var(--tx) / 7.2 * 1%), calc(var(--ty) / 9 * 1%)) scale(var(--zoom));
+}
+.scene-box > svg.control-scene { position: absolute; inset: 0; width: 100%; height: 100%; --explode: var(--ex); }
+.sys-stage.is-assembled { --ex: 0; }
 .leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.leaders .lead { transform: translateY(calc(var(--ex) * var(--off) * -1px)); }
 .leaders line { stroke: rgba(251, 248, 239, .55); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .leaders circle { fill: var(--cream-ink); }
 .chip {
-  position: absolute; transform: translateY(-50%); z-index: 2; display: inline-flex; align-items: stretch; min-height: 44px; padding: 0;
+  position: absolute; z-index: 2; display: inline-flex; align-items: stretch; min-height: 44px; padding: 0;
+  left: calc(var(--lx) / 7.2 * 1%); top: calc((var(--ly) - var(--off) * var(--ex)) / 9 * 1%);
+  transform: translateY(-50%) scale(calc(1 / var(--zoom))); transform-origin: 0 50%;
   background: transparent; color: var(--cream-ink); border: 1px solid rgba(251, 248, 239, .6); border-radius: var(--r-chip); cursor: pointer;
   font: 600 .75rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  transition: border-color var(--dur-step) var(--ease-out), background-color var(--dur-step) var(--ease-out);
 }
+.chip[aria-pressed="true"] { border-color: var(--gold); background: rgba(245, 211, 139, .12); }
+.chip[aria-pressed="true"] .chip-n { background: var(--gold); color: var(--deep); }
 .chip-n { display: grid; place-items: center; min-width: 28px; background: rgba(251, 248, 239, .14); font-variant-numeric: tabular-nums; border-inline-end: 1px solid rgba(251, 248, 239, .4); }
 .chip-t { display: grid; place-items: center; padding: 0 10px; white-space: nowrap; }
+/* focusing a layer dims the others to 70% (the lift is a CSS variable the script sets on the drawing) */
+.control-scene g[class^="tier"] { transition: opacity var(--dur-step) var(--ease-out), transform var(--dur-step) var(--ease-out); }
+.sys-stage[data-focus] .control-scene g[class^="tier"] { opacity: .7; }
+.sys-stage[data-focus="1"] .control-scene g.tier1, .sys-stage[data-focus="2"] .control-scene g.tier2, .sys-stage[data-focus="3"] .control-scene g.tier3,
+.sys-stage[data-focus="4"] .control-scene g.tier4, .sys-stage[data-focus="5"] .control-scene g.tier5 { opacity: 1; }
+/* the trace: a gold token, numbered pins, the desk lamp's glow */
+.token, .pin, .glow { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; scale: calc(1 / var(--zoom)); }
+.token { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: inset -2px -2px 0 rgba(122, 82, 16, .35), 0 0 0 3px rgba(245, 211, 139, .25); }
+.pin { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--deep); border: 1.5px solid var(--gold); color: var(--gold); font: 700 .6875rem/1 var(--font-mono); opacity: 0; transition: opacity var(--dur-step) var(--ease-out); }
+.pin.lit { opacity: 1; }
+.pin.deny { border-color: var(--cream-ink); color: var(--cream-ink); }
+.glow { width: 32px; height: 32px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 211, 139, .75), rgba(245, 211, 139, 0) 70%); opacity: 0; transition: opacity 400ms var(--ease-out); }
+.glow.on { opacity: 1; }
+.trace-log { list-style: none; padding: 0; margin: 18px 0 0; display: none; gap: 6px; max-width: 46ch; font-size: .875rem; }
+.trace-log.is-open { display: grid; }
+.trace-log li { padding-inline-start: 14px; border-inline-start: 2px solid rgba(251, 248, 239, .2); color: rgba(251, 248, 239, .55); transition: color var(--dur-step) var(--ease-out), border-color var(--dur-step) var(--ease-out); }
+.trace-log li.is-on { color: var(--cream-ink); border-color: var(--gold); }
+.is-denied .trace-log li.is-on { border-color: var(--cream-ink); }
+.sys-actions .hint { background-image: linear-gradient(var(--deep), var(--deep)); background-repeat: no-repeat; background-position: 22px calc(50% + 11px); background-size: 0 2px; animation: sweep 600ms var(--ease-out) 1 forwards; }
+@keyframes sweep { to { background-size: calc(100% - 44px) 2px; } }
+html:not(.js) .sys-actions, html:not(.js) .sys-stage .chip { display: none; }
+/* desktop scrub: a tall native-scroll track with a sticky stage; the wheel is never intercepted */
+.sys-track.is-scrub { height: 250vh; }
+.sys-track.is-scrub .sys-in { position: sticky; top: 72px; align-items: center; }
+.sys-text.scrub .beats li { opacity: .55; transition: opacity var(--dur-step) var(--ease-out); }
+.sys-text.scrub .beats li.is-on { opacity: 1; }
+.sys-text.scrub .beats li:not(.is-on) p { display: none; }
+.layer-cards li { transition: border-color var(--dur-step) var(--ease-out), background-color var(--dur-step) var(--ease-out); }
+.layer-cards li.is-on { border-color: var(--gold); background: rgba(245, 211, 139, .06); }
 .system :where(a, button):focus-visible { outline-color: var(--gold); }
 .sys-stage .wann-sys { --wann-w: 36%; left: 1%; bottom: 7%; }
 .sys-stage .bubble-wann { left: 3%; top: 36%; }
@@ -78,9 +119,11 @@
 }
 @media (max-width: 760px) {
   .sys-in { grid-template-columns: minmax(0, 1fr); }
-  .sys-stage { position: relative; top: 0; aspect-ratio: 4 / 5; order: -1; }
+  .sys-stage { width: 100%; justify-self: stretch; order: -1; overflow: hidden; aspect-ratio: 5 / 8; }
+  .scene-box { inset: auto; top: 0; left: 50%; height: 100%; aspect-ratio: 4 / 5; transform: translateX(-50%) translate(calc(var(--tx) / 7.2 * 1%), calc(var(--ty) / 9 * 1%)) scale(var(--zoom)); }
   .chip { min-width: 44px; min-height: 44px; justify-content: center; }
   .chip-t { display: none; }
+  .sys-stage[data-focus] .bubble-wann { opacity: 0 !important; }
   .chip-n { min-width: 44px; background: rgba(23, 56, 43, .85); border: 0; font-size: .875rem; }
   .layer-cards { grid-template-columns: minmax(0, 1fr); }
 }
@@ -89,3 +132,4 @@
   .js .bubble { opacity: 1; }
   .wann.is-live .float, .zaff.is-live .crop { animation: none; }
 }
+.sys-text:has(.trace-log.is-open) :is(.sys-note, .sys-intro) { display: none; }

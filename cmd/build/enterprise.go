@@ -17,7 +17,6 @@ const (
 	enterpriseCopyFile  = "content/bisnis/enterprise/copy.yaml"
 	enterpriseTmplDir   = "templates/enterprise"
 	enterprisePosesFile = "static/bisnis/enterprise/mascot-poses.json"
-	enterpriseSceneSVG  = "static/bisnis/enterprise/scene/control-room.svg"
 	enterpriseAnchors   = "static/bisnis/enterprise/scene/anchors.json"
 )
 
@@ -32,12 +31,13 @@ type sceneAnchors struct {
 	Label map[string]struct{ X, Y float64 } `json:"label"`
 }
 
-// layerView is one layer chip with its leader, in the pulled-apart pose (tier N rises by explodeOffset[N]).
+// layerView is one layer chip with its leader. Positions are the assembled cabinet's, in viewBox units; the page
+// lifts them by Off times the explode value in CSS, so chips and leaders follow the tiers.
 type layerView struct {
 	N              int
-	EdgeX, EdgeY   float64 // leader end, viewBox units
+	EdgeX, EdgeY   float64
 	LabelX, LabelY float64
-	Left, Top      float64 // chip anchor, percent of the stage
+	Off            float64
 }
 
 // enterpriseCopy mirrors content/bisnis/enterprise/copy.yaml: one file, two language maps.
@@ -115,11 +115,6 @@ func renderEnterprise() error {
 			}
 			return out
 		},
-		// scene inlines the cabinet drawing; the static composite shows it, the live page will fetch it instead.
-		"scene": func() (template.HTML, error) {
-			b, err := os.ReadFile(enterpriseSceneSVG)
-			return template.HTML(b), err
-		},
 		// layers lists the five layer chips, tier 1 first, placed for the pulled-apart cabinet.
 		"layers": func() ([]layerView, error) { return loadLayers() },
 		"email":  func() string { return c.Contact.Email },
@@ -168,10 +163,7 @@ func loadLayers() ([]layerView, error) {
 	var out []layerView
 	for n := 1; n <= 5; n++ {
 		key := fmt.Sprint(n)
-		off := a.ExplodeOffset[key]
-		v := layerView{N: n, EdgeX: a.Layer[key].Edge.X, EdgeY: a.Layer[key].Edge.Y - off, LabelX: a.Label[key].X, LabelY: a.Label[key].Y - off}
-		v.Left = v.LabelX / a.ViewBox[2] * 100
-		v.Top = v.LabelY / a.ViewBox[3] * 100
+		v := layerView{N: n, EdgeX: a.Layer[key].Edge.X, EdgeY: a.Layer[key].Edge.Y, LabelX: a.Label[key].X, LabelY: a.Label[key].Y, Off: a.ExplodeOffset[key]}
 		out = append(out, v)
 	}
 	return out, nil

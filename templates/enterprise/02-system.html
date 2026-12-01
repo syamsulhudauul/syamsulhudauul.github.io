@@ -1,40 +1,45 @@
     <section class="system" id="system" aria-labelledby="sys-h2">
-      <div class="sys-in">
-        <div class="sys-text">
-          <p class="kicker" data-copy="sys.kicker">{{t "sys.kicker"}}</p>
-          <h2 id="sys-h2" data-copy="sys.h2">{{t "sys.h2"}}</h2>
-          <p class="sys-intro" data-copy="sys.intro">{{t "sys.intro"}}</p>
-          <ol class="beats">
+      <div class="sys-track">
+        <div class="sys-in">
+          <div class="sys-text">
+            <p class="kicker" data-copy="sys.kicker">{{t "sys.kicker"}}</p>
+            <h2 id="sys-h2" data-copy="sys.h2">{{t "sys.h2"}}</h2>
+            <p class="sys-intro" data-copy="sys.intro">{{t "sys.intro"}}</p>
+            <ol class="beats">
 {{- range seq 4}}{{$t := printf "sys.beat%d.t" .}}{{$b := printf "sys.beat%d.b" .}}
-            <li><h3 data-copy="{{$t}}">{{t $t}}</h3><p data-copy="{{$b}}">{{t $b}}</p></li>
+              <li data-beat="{{.}}"{{if eq . 1}} class="is-on"{{end}}><h3 data-copy="{{$t}}">{{t $t}}</h3><p data-copy="{{$b}}">{{t $b}}</p></li>
 {{- end}}
-          </ol>
-          <div class="sys-actions">
-            <button type="button" class="btn btn-gold" data-copy="sys.btn.ok">{{t "sys.btn.ok"}}</button>
-            <button type="button" class="btn btn-ghost" data-copy="sys.btn.denied">{{t "sys.btn.denied"}}</button>
+            </ol>
+            <div class="sys-actions">
+              <button type="button" class="btn btn-ghost" data-act="toggle" data-copy="sys.btn.together">{{t "sys.btn.together"}}</button>
+              <button type="button" class="btn btn-gold" data-act="ok" data-copy="sys.btn.ok">{{t "sys.btn.ok"}}</button>
+              <button type="button" class="btn btn-ghost" data-act="denied" data-copy="sys.btn.denied">{{t "sys.btn.denied"}}</button>
+            </div>
+            <ol class="trace-log"></ol>
+            <p class="sr-only" id="sys-live" aria-live="polite"></p>
+            <p class="sys-req mono" data-copy="sys.req">{{t "sys.req"}}</p>
+            <p class="sys-note" data-copy="sys.note">{{t "sys.note"}}</p>
           </div>
-          <p class="sys-req mono" data-copy="sys.req">{{t "sys.req"}}</p>
-          <p class="sys-note" data-copy="sys.note">{{t "sys.note"}}</p>
-        </div>
-        <div class="stage sys-stage" role="group" aria-label="{{t "sys.aria"}}" data-attr="aria-label:sys.aria">
-          <div class="scene-box">{{scene}}
-            <svg class="leaders" viewBox="0 0 720 900" aria-hidden="true">
+          <div class="stage sys-stage" role="group" aria-label="{{t "sys.aria"}}" data-attr="aria-label:sys.aria">
+            <div class="scene-box" data-scene="/bisnis/enterprise/scene/control-room.svg" data-anchors="/bisnis/enterprise/scene/anchors.json">
+              <svg class="leaders" viewBox="0 0 720 900" aria-hidden="true">
 {{- range layers}}
-              <line x1="{{.EdgeX}}" y1="{{.EdgeY}}" x2="{{.LabelX}}" y2="{{.LabelY}}"/><circle cx="{{.EdgeX}}" cy="{{.EdgeY}}" r="3.4"/>
+                <g class="lead" style="--off:{{.Off}}"><line x1="{{.EdgeX}}" y1="{{.EdgeY}}" x2="{{.LabelX}}" y2="{{.LabelY}}"/><circle cx="{{.EdgeX}}" cy="{{.EdgeY}}" r="3.4"/></g>
 {{- end}}
-            </svg>
+              </svg>
 {{- range layers}}{{$t := printf "layer%d.t" .N}}
-            <button type="button" class="chip" style="left:{{printf "%.2f" .Left}}%;top:{{printf "%.2f" .Top}}%"><span class="chip-n">{{.N}}</span><span class="chip-t" data-copy="{{$t}}">{{t $t}}</span></button>
+              <button type="button" class="chip" data-layer="{{.N}}" aria-pressed="false" style="--lx:{{.LabelX}};--ly:{{.LabelY}};--off:{{.Off}}"><span class="chip-n">{{.N}}</span><span class="chip-t" data-copy="{{$t}}">{{t $t}}</span></button>
 {{- end}}
+            </div>
+            <div class="wann wann-sys" data-mascot="wann" data-pose="idle" data-blink aria-hidden="true"><span class="floor"></span><div class="float"><div class="sprite"><img class="base" src="/static/art/enterprise/wann/wann-idle.webp" width="480" height="416" alt=""><img class="over a" alt="" width="480" height="416"><img class="over b" alt="" width="480" height="416"><span class="palm"></span></div></div></div>
+            <p class="bubble bubble-wann" data-copy="wann.apart">{{t "wann.apart"}}</p>
           </div>
-          <div class="wann wann-sys" data-mascot="wann" data-pose="idle" data-blink aria-hidden="true"><span class="floor"></span><div class="float"><div class="sprite"><img class="base" src="/static/art/enterprise/wann/wann-idle.webp" width="480" height="416" alt=""><img class="over a" alt="" width="480" height="416"><img class="over b" alt="" width="480" height="416"><span class="palm"></span></div></div></div>
-          <p class="bubble bubble-wann" data-copy="wann.apart">{{t "wann.apart"}}</p>
         </div>
       </div>
       <div class="sys-in sys-layers">
         <ul class="layer-cards">
 {{- range seq 5}}{{$t := printf "layer%d.t" .}}{{$b := printf "layer%d.b" .}}
-          <li><span class="chip-n">{{.}}</span><h3 data-copy="{{$t}}">{{t $t}}</h3><p data-copy="{{$b}}">{{t $b}}</p></li>
+          <li data-layer="{{.}}"><span class="chip-n">{{.}}</span><h3 data-copy="{{$t}}">{{t $t}}</h3><p data-copy="{{$b}}">{{t $b}}</p></li>
 {{- end}}
         </ul>
       </div>
