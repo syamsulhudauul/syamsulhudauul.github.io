@@ -1,0 +1,19 @@
+# i18n keys retired from content/bisnis/copy.yaml (same shape: paste under id: and en:)
+id:
+  storyLabel: "Contoh cerita demo"
+  storyboardGuide: "Contoh tiga langkah: bot menjawab pertanyaan stok dari katalog. Di sini bot contohnya bernama Wann; bot toko Anda bisa punya nama dan gaya bicara sendiri."
+  videoLabel: "Rancangan video demo · ilustrasi"
+  videoPending: "Video demo sedang disiapkan"
+  filmTitle: "Bot menjawab pertanyaan stok"
+  frame1: "Pelanggan bertanya lewat chat: \"Kopi botol masih ada?\""
+  frame2: "Bot contoh (Wann) mengecek jumlah stok di katalog contoh."
+  frame3: "Bot membalas dengan stok yang tersedia. Jika datanya tidak ada, pertanyaan diteruskan ke staf."
+en:
+  storyLabel: "Demo story example"
+  storyboardGuide: "A three-step example: the bot answers a stock question from the catalogue. Here the sample bot is named Wann; your shop’s bot can have its own name and voice."
+  videoLabel: "Demo video storyboard · illustration"
+  videoPending: "Demo video pending"
+  filmTitle: "The bot answers a stock question"
+  frame1: "A customer asks in chat: “Do you still have bottled coffee?”"
+  frame2: "The sample bot (Wann) checks the quantity in the sample catalogue."
+  frame3: "The bot replies with the stock available. If the data is missing, the question goes to a staff member."

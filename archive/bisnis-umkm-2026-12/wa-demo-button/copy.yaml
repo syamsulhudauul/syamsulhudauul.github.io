@@ -1,0 +1,7 @@
+# i18n keys retired from content/bisnis/copy.yaml (same shape: paste under id: and en:)
+id:
+  waDemo: "Coba di WhatsApp Business"
+  waPending: "Akun WhatsApp Business khusus demo belum tersedia."
+en:
+  waDemo: "Try on WhatsApp Business"
+  waPending: "A dedicated WhatsApp Business demo account is pending."

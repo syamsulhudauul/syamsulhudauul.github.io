@@ -61,17 +61,11 @@ body .container { max-width: 1140px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .workflow-illustration.art-entered img { animation: artwork-entrance 520ms cubic-bezier(.2,.65,.25,1); }
-  .robot-art.art-entered img { animation: robot-arrival 760ms ease-out; }
   .consultation-art.art-entered img { animation: none; }
 }
 @keyframes artwork-entrance {
   from { opacity: .78; transform: translateY(8px) scale(.98); }
   to { opacity: 1; transform: none; }
-}
-@keyframes robot-arrival {
-  0% { transform: translateY(4px); }
-  48% { transform: translateY(-3px); }
-  100% { transform: none; }
 }
 .hero .hero-badge {
   display: block;
@@ -104,13 +98,7 @@ body .container { max-width: 1140px; }
 .service-tag { background: var(--sage); color: #254e3b; }
 #otomasi .service-tag { background: var(--yellow); color: #583d21; }
 .workflow-layout { gap: clamp(12px, 2vw, 24px); }
-#chat .demo-box { background: var(--sage); border-color: var(--sage-line); }
-#otomasi .demo-box { background: #f7edda; border-color: var(--sand-line); }
 .workflow-features { background: #faf8ee; border-color: var(--sand-line); }
-.film-placeholder { background: #25493a; border-color: #91ad9c; }
-.activity-feed { border: 1px solid var(--sand-line); }
-.activity-feed li { border-inline-start-color: var(--sage-line); }
-.activity-feed li::before { background: #456a55; }
 .final-cta {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
@@ -195,7 +183,6 @@ body .container { max-width: 1140px; }
   clip-path: inset(50%);
   overflow: hidden;
 }
-.mascot-bubble[data-who="wann"] { background: #1f5c47; }
 .mascot-bubble[data-who="uul"] { background: #28365b; }
 .mascot-bubble[data-who="zaff"] { background: #7a4d12; }
 
@@ -206,13 +193,8 @@ body .container { max-width: 1140px; }
 @media (prefers-reduced-motion: no-preference) {
   .workflow-illustration img { animation-play-state: paused; }
   .is-live img { animation-play-state: running; }
-  .robot-art.is-live .mascot-portrait { animation: wann-float 5.6s ease-in-out infinite; will-change: transform; }
-  .robot-art.is-live img { animation: wann-sway 7.3s ease-in-out infinite; will-change: transform; }
-  .robot-art.react-wann img { animation-duration: 2.4s; }
   .mascot-bubble:not(:empty) { animation: bubble-in 220ms ease-out; }
 }
-@keyframes wann-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@keyframes wann-sway { 0%, 100% { transform: scale(1.1) translateX(-5px) rotate(-1.1deg); } 50% { transform: scale(1.1) translateX(5px) rotate(1.1deg); } }
 @keyframes bubble-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* pose sequencer */
@@ -252,10 +234,8 @@ body .container { max-width: 1140px; }
 .hero-actor .sprite { scale: 1; }
 .hero-actor .layer { object-fit: fill; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-wann img { animation: wann-float 5.6s ease-in-out infinite paused; }
   .hero-uul img { transform-origin: 50% 100%; animation: uul-sway 5.2s ease-in-out infinite paused; }
   .is-live .hero-actor img { animation-play-state: running; }
-  .react-wann .hero-wann img { animation-duration: 1.6s; }
   .hero-zaff.is-live .sprite { animation: none; }
 }
 @keyframes uul-sway { 0%, 100% { rotate: 0deg; } 50% { rotate: -1.2deg; } }

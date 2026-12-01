@@ -1,0 +1,8 @@
+/* from base.css (2bcaf94) */
+.demo-disabled { margin-top: 17px; box-shadow: none; color: #45534b; background: #edece5; cursor: not-allowed; }
+
+/* from base.css (2bcaf94) */
+.btn[hidden], .demo-note[hidden] { display: none; }
+
+/* from base.css (2bcaf94) */
+.demo-note { margin-top: 6px; color: var(--muted); font-size: .875rem; }

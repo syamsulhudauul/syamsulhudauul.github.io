@@ -1,0 +1,62 @@
+/* from base.css (2bcaf94) */
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+/* from base.css (2bcaf94) */
+.chip-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid #718477;
+  border-radius: 8px;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+/* from base.css (2bcaf94) */
+.chip-btn:hover { background: var(--yellow); }
+
+/* from base.css (2bcaf94) */
+.chip-btn[aria-pressed="true"] { background: #18372a; color: #fff; border-color: #18372a; }
+
+/* from base.css (2bcaf94) */
+.demo-label { color: #324c3e; font-size: .875rem; font-weight: 700; margin-bottom: 3px; }
+
+/* from base.css (2bcaf94) */
+.activity-feed { list-style: none; border-radius: 12px; padding: 12px; background: #fff; }
+
+/* from base.css (2bcaf94) */
+.activity-feed li { position: relative; display: grid; padding: 4px 8px 8px 17px; border-inline-start: 2px solid #e5d1bc; }
+
+/* from base.css (2bcaf94) */
+.activity-feed li::before { content: ''; position: absolute; inset: 10px auto auto -5px; width: 8px; height: 8px; border-radius: 50%; background: #a25426; }
+
+/* from base.css (2bcaf94) */
+.activity-feed li span { color: var(--muted); }
+
+/* from base.css (2bcaf94) */
+#otomasi .demo-box { background: #fff7ed; border-color: #e5d1bc; }
+
+/* from base.css (2bcaf94) */
+@media (max-width: 635px) {
+  .workflow-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* from umkm-design.css (2bcaf94) */
+#otomasi .demo-box { background: #f7edda; border-color: var(--sand-line); }
+
+/* from umkm-design.css (2bcaf94) */
+.activity-feed { border: 1px solid var(--sand-line); }
+
+/* from umkm-design.css (2bcaf94) */
+.activity-feed li { border-inline-start-color: var(--sage-line); }
+
+/* from umkm-design.css (2bcaf94) */
+.activity-feed li::before { background: #456a55; }
+
+/* from base.css (2bcaf94): the chip selector was part of a shared rule */
+.chip-btn:focus-visible { outline:3px solid #147d52; outline-offset:3px; }
+
+/* from base.css (2bcaf94): the page had a two-column demo | features layout; it is one column now */
+.workflow-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }

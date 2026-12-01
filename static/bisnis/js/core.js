@@ -8,23 +8,6 @@
   try { const v = localStorage.getItem(KEY); if (v === 'id' || v === 'en') lang = v; } catch (e) {}
 
   const html = document.documentElement;
-  const feed = document.getElementById('workflow-feed');
-  const flowButtons = [...feed.querySelectorAll('.chip-btn')];
-  const feedEvents = [...feed.querySelectorAll('.activity-feed span')];
-  let selectedFlow = 0;
-  function renderFeed() {
-    const flows = I18N[lang].flows;
-    flowButtons.forEach((button, index) => {
-      button.textContent = flows[index][0];
-      button.setAttribute('aria-pressed', String(index === selectedFlow));
-    });
-    feedEvents.forEach((entry, index) => { entry.textContent = flows[selectedFlow][index + 1]; });
-  }
-  flowButtons.forEach((button, index) => button.addEventListener('click', () => {
-    selectedFlow = index;
-    renderFeed();
-  }));
-
   // Loops run only while a frame is on screen and the tab is visible.
 
   // Pose sequencer for Zaff and Uul. Frames are separate registered poses, crossfaded with
@@ -131,13 +114,7 @@
   function setLive(frame, on) {
     frame.classList.toggle('is-live', on);
     [frame, ...frame.querySelectorAll('[data-seq]')].forEach(host => { if (host.dataset.seq) { if (on) seqStart(host); else seqStop(host); } });
-    const source = frame.querySelector('[data-loop]');
-    if (source) source.srcset = on && motionOK.matches ? source.dataset.loop : source.dataset.still;
   }
-  frames.forEach(frame => {
-    const source = frame.querySelector('[data-loop]');
-    if (source) source.dataset.still = source.getAttribute('srcset');
-  });
   function syncLive() {
     frames.forEach(frame => setLive(frame, !document.hidden && liveFrames.has(frame)));
   }
@@ -167,7 +144,7 @@
     const bubble = host.querySelector('.mascot-bubble');
     bubble.textContent = I18N[lang]['react' + who[0].toUpperCase() + who.slice(1)];
     bubble.dataset.who = who;
-    host.classList.remove('react-wann', 'react-uul', 'react-zaff');
+    host.classList.remove('react-uul', 'react-zaff');
     void host.offsetWidth;
     host.classList.add('react-' + who);
     const heroZaff = who === 'zaff' && host.querySelector('.hero-zaff');
@@ -201,7 +178,6 @@
     document.querySelector('.lang-toggle').setAttribute('aria-label', t.langAria);
     document.getElementById('umkm-brand').setAttribute('aria-label', t.brandAria);
     document.querySelector('.site-links').setAttribute('aria-label', t.mainNav);
-    renderFeed();
     const cta = document.getElementById('ctaBtn');
     if (cta) cta.href = cta.dataset.wa + '?text=' + encodeURIComponent(t.waText);
     document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));

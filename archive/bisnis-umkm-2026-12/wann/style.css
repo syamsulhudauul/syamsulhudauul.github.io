@@ -1,0 +1,33 @@
+/* from umkm-design.css (2bcaf94) */
+.mascot-bubble[data-who="wann"] { background: #1f5c47; }
+
+/* from umkm-design.css (2bcaf94) */
+  .robot-art.is-live .mascot-portrait { animation: wann-float 5.6s ease-in-out infinite; will-change: transform; }
+
+/* from umkm-design.css (2bcaf94) */
+  .robot-art.is-live img { animation: wann-sway 7.3s ease-in-out infinite; will-change: transform; }
+
+/* from umkm-design.css (2bcaf94) */
+  .robot-art.react-wann img { animation-duration: 2.4s; }
+
+/* from umkm-design.css (2bcaf94) */
+@keyframes wann-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* from umkm-design.css (2bcaf94) */
+@keyframes wann-sway { 0%, 100% { transform: scale(1.1) translateX(-5px) rotate(-1.1deg); } 50% { transform: scale(1.1) translateX(5px) rotate(1.1deg); } }
+
+/* from umkm-design.css (2bcaf94) */
+  .hero-wann img { animation: wann-float 5.6s ease-in-out infinite paused; }
+
+/* from umkm-design.css (2bcaf94) */
+  .react-wann .hero-wann img { animation-duration: 1.6s; }
+
+/* from umkm-design.css (2bcaf94) */
+  .robot-art.art-entered img { animation: robot-arrival 760ms ease-out; }
+
+/* from umkm-design.css (2bcaf94) */
+@keyframes robot-arrival {
+  0% { transform: translateY(4px); }
+  48% { transform: translateY(-3px); }
+  100% { transform: none; }
+}

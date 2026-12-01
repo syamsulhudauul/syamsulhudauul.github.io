@@ -1,0 +1,261 @@
+
+/* Shopfront palette shared by the storefront and demos. */
+:root {
+  --bg: #faf7ef;
+  --text: #20372f;
+  --muted: #45594e;
+  --border: #2b483c;
+  --accent: #f1cf96;
+  --yellow: #f8e5bd;
+  --cream: #fffdf7;
+  --sage: #e7eee1;
+  --sage-line: #bac8b7;
+  --sand-line: #e2d4b9;
+  --shadow: 0 16px 36px -28px #2e493b;
+}
+body .container { max-width: 1140px; }
+.nav { border-bottom: 1px solid var(--sage-line); margin-bottom: 16px; }
+.nav-brand a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-size: clamp(.9rem, 2.3vw, 1rem);
+}
+.nav-brand img { display: block; width: 40px; height: 40px; }
+.brand-nickname { color: var(--muted); font-weight: 650; }
+.site-links a { font-size: .875rem; }
+.site-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.lang-toggle { border-width: 1px; box-shadow: none; }
+.lang-btn { min-height: 36px; }
+.lang-btn + .lang-btn { border-left-width: 1px; }
+.hero { padding: 4px 0 clamp(18px, 3vw, 32px); }
+.shop-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(12px, 2.6vw, 32px);
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--sage-line);
+  border-radius: 28px 28px 70px 28px;
+  background: linear-gradient(115deg, var(--cream) 24%, var(--sage));
+  box-shadow: var(--shadow);
+}
+.shop-hero-copy { min-width: 0; }
+.shop-hero-media, .workflow-illustration {
+  overflow: hidden;
+  border: 1px solid var(--sand-line);
+  background: #f5ead6;
+}
+.shop-hero-media { border-radius: 22px 22px 44px 22px; }
+.shop-hero-art, .workflow-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 11 / 6;
+  object-fit: contain;
+}
+.workflow-illustration {
+  margin-bottom: 14px;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-illustration.art-entered img { animation: artwork-entrance 520ms cubic-bezier(.2,.65,.25,1); }
+  .robot-art.art-entered img { animation: robot-arrival 760ms ease-out; }
+  .consultation-art.art-entered img { animation: none; }
+}
+@keyframes artwork-entrance {
+  from { opacity: .78; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes robot-arrival {
+  0% { transform: translateY(4px); }
+  48% { transform: translateY(-3px); }
+  100% { transform: none; }
+}
+.hero .hero-badge {
+  display: block;
+  width: fit-content;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+  background: var(--sage);
+  color: #254e3b;
+  padding: 6px 10px;
+  font-size: .78rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.hero h1 { font-size: clamp(2.15rem, 4.3vw, 3.23rem); line-height: 1.04; letter-spacing: -.045em; text-wrap: pretty; }
+.hero h1 span { background: none; color: #286346; }
+.hero-desc { margin-bottom: 18px; }
+.hero-actions { gap: 10px; }
+.btn { border-width: 1px; }
+.btn-primary { background: #254e3b; color: #fff; }
+.btn-primary:hover { background: #173b2b; color: #fff; }
+.btn-primary:hover, .btn-secondary:hover { box-shadow: 0 9px 26px -17px #203b2c; }
+.solution-card {
+  border: 1px solid var(--sage-line);
+  border-radius: 24px 24px 44px 24px;
+  background: var(--cream);
+  margin-bottom: clamp(16px, 2.5vw, 28px);
+}
+.solution-intro .card-title { font-size: clamp(1.55rem, 3.5vw, 2.35rem); letter-spacing: -.035em; }
+.service-tag { background: var(--sage); color: #254e3b; }
+#otomasi .service-tag { background: var(--yellow); color: #583d21; }
+.workflow-layout { gap: clamp(12px, 2vw, 24px); }
+#chat .demo-box { background: var(--sage); border-color: var(--sage-line); }
+#otomasi .demo-box { background: #f7edda; border-color: var(--sand-line); }
+.workflow-features { background: #faf8ee; border-color: var(--sand-line); }
+.film-placeholder { background: #25493a; border-color: #91ad9c; }
+.activity-feed { border: 1px solid var(--sand-line); }
+.activity-feed li { border-inline-start-color: var(--sage-line); }
+.activity-feed li::before { background: #456a55; }
+.final-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 44px);
+  padding: clamp(20px, 4vw, 48px);
+  text-align: start;
+  margin-top: 0;
+  border-radius: 24px 24px 44px 24px;
+  background: linear-gradient(115deg, var(--sage), #f3ecd8);
+  border: 1px solid var(--sage-line);
+  box-shadow: var(--shadow);
+}
+.final-cta h2 { font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.2; }
+.final-cta p, .consultation-steps { margin-inline: 0; }
+.final-cta p { color: var(--muted); }
+.consultation-art {
+  margin-bottom: 0;
+  padding: clamp(8px, 2vw, 20px);
+  border-radius: 16px 16px 36px 16px;
+  border-color: var(--sage-line);
+  /* Uul frames are transparent cut-outs: the warm panel plus a soft ground shadow seats him in the scene. */
+  background:
+    radial-gradient(ellipse 38% 5% at 50% 90%, rgba(43, 72, 60, .22), transparent),
+    radial-gradient(circle at 50% 38%, #fff8e8 0%, #f2e4c8 62%, #e5e9d8 100%);
+}
+.consultation-art .sprite { width: min(100%, 260px); margin-inline: auto; }
+.consultation-art img { width: 100%; aspect-ratio: 276 / 320; }
+.consultation-art .sprite > img:first-child { transition-property: opacity; }
+@media (max-width: 635px) {
+  .final-cta { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 840px) {
+  .shop-hero { grid-template-columns: minmax(0, 1fr); gap: 20px; border-radius: 23px 23px 46px 23px; }
+  .shop-hero-copy { max-width: 660px; }
+  .workflow-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .shop-hero { padding: 20px 15px 15px; }
+  .shop-hero-media { border-radius: 16px 16px 32px 16px; }
+  .hero .hero-badge { margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(1.9rem, 9.2vw, 2.7rem); }
+  .hero-desc { font-size: .95rem; line-height: 1.52; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover, .btn-secondary:hover { transform: none; }
+}
+
+/* Mascot hotspots and captions. */
+.shop-hero-media, .workflow-illustration { position: relative; }
+.mascot-hit, .mascot-portrait {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mascot-hit:hover, .mascot-portrait:hover { box-shadow: 0 0 0 2px rgba(20, 125, 82, .4); }
+.mascot-hit:focus-visible, .mascot-portrait:focus-visible { outline: 3px solid #147d52; outline-offset: 2px; }
+.mascot-portrait { position: static; display: block; width: 100%; border-radius: 12px; }
+.mascot-portrait img { pointer-events: none; }
+.mascot-frame { position: relative; }
+.mascot-bubble {
+  margin: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #18372a;
+  color: #fff;
+  font-size: .875rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.mascot-stage .mascot-bubble { position: absolute; inset: 0 0 auto; }
+.mascot-bubble:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.mascot-bubble[data-who="wann"] { background: #1f5c47; }
+.mascot-bubble[data-who="uul"] { background: #28365b; }
+.mascot-bubble[data-who="zaff"] { background: #7a4d12; }
+
+.mascot-hit:focus-visible { outline-offset: -3px; }
+.mascot-hit { min-width: 44px; min-height: 44px; }
+.lang-btn:focus-visible { outline-offset: -3px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .workflow-illustration img { animation-play-state: paused; }
+  .is-live img { animation-play-state: running; }
+  .robot-art.is-live .mascot-portrait { animation: wann-float 5.6s ease-in-out infinite; will-change: transform; }
+  .robot-art.is-live img { animation: wann-sway 7.3s ease-in-out infinite; will-change: transform; }
+  .robot-art.react-wann img { animation-duration: 2.4s; }
+  .mascot-bubble:not(:empty) { animation: bubble-in 220ms ease-out; }
+}
+@keyframes wann-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes wann-sway { 0%, 100% { transform: scale(1.1) translateX(-5px) rotate(-1.1deg); } 50% { transform: scale(1.1) translateX(5px) rotate(1.1deg); } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* pose sequencer */
+.sprite { position: relative; display: block; scale: 1.05; }
+.sprite > img:first-child { display: block; }
+.sprite .layer { animation: none !important; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition-property: opacity; transition-timing-function: cubic-bezier(.22, 1, .36, 1); object-fit: contain; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-seq].is-live .sprite { animation: sprite-breathe 3s cubic-bezier(.45, 0, .55, 1) infinite; will-change: transform; }
+  [data-seq] .sprite { rotate: 0deg; transition: rotate 220ms cubic-bezier(.22, 1, .36, 1); }
+  [data-seq].seq-tilt .sprite { rotate: 2deg; }
+  [data-seq].seq-nod .sprite { animation: sprite-nod 520ms ease-in-out 1; }
+}
+@keyframes sprite-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes sprite-nod { 0%, 100% { rotate: 0deg; } 50% { rotate: 1.5deg; } }
+
+/* Zaff thinking dots: live inside the sprite, appear only in the thinking state (seq-dots), same rhythm every cycle */
+.zdots { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 150ms ease-out; }
+.zaff-art.seq-dots .zdots { opacity: 1; }
+.zdots i { position: absolute; translate: -50% -50%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 35%, #f1e2c4); box-shadow: 0 0 0 1px rgba(205, 150, 70, .55), 0 3px 5px rgba(120, 80, 20, .3); }
+.zdots i:nth-child(1) { left: 62.9%; top: 18.5%; width: 1.5%; --di: 0; }
+.zdots i:nth-child(2) { left: 66%; top: 12%; width: 2%; --di: 1; }
+.zdots i:nth-child(3) { left: 70%; top: 5.2%; width: 2.7%; --di: 2; }
+@media (prefers-reduced-motion: no-preference) {
+  .zaff-art.seq-dots .zdots i {
+    animation: dot-in 220ms cubic-bezier(.22, 1, .36, 1) calc(var(--di) * 150ms - var(--dots-skip, 0ms)) both,
+      dot-beat 1.2s cubic-bezier(.45, 0, .55, 1) calc(var(--di) * 240ms + 500ms - var(--dots-skip, 0ms)) infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) { .zdots { display: none; } }
+@keyframes dot-in { from { opacity: 0; transform: translateY(8px) scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes dot-beat { 0%, 100% { transform: scale(.9); } 50% { transform: scale(1.12); } }
+
+/* Hero B uses the approved actor positions. Zaff's flipper layers over Uul's hand. */
+.hero-cast { position: absolute; inset: 0; pointer-events: none; }
+.hero-actor { position: absolute; display: block; }
+.hero-actor > img, .hero-actor .sprite > img:first-child { display: block; width: 100%; height: auto; }
+.hero-actor .sprite { scale: 1; }
+.hero-actor .layer { object-fit: fill; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-wann img { animation: wann-float 5.6s ease-in-out infinite paused; }
+  .hero-uul img { transform-origin: 50% 100%; animation: uul-sway 5.2s ease-in-out infinite paused; }
+  .is-live .hero-actor img { animation-play-state: running; }
+  .react-wann .hero-wann img { animation-duration: 1.6s; }
+  .hero-zaff.is-live .sprite { animation: none; }
+}
+@keyframes uul-sway { 0%, 100% { rotate: 0deg; } 50% { rotate: -1.2deg; } }

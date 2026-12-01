@@ -1,0 +1,44 @@
+/* from base.css (2bcaf94) */
+.storyboard-guide p { color: var(--muted); font-size: .9375rem; }
+
+/* from base.css (2bcaf94) */
+.storyboard { margin-top: 14px; }
+
+/* from base.css (2bcaf94) */
+.storyboard figcaption { font-size: .875rem; font-weight: 800; }
+
+/* from base.css (2bcaf94) */
+.film-placeholder {
+  display: grid;
+  place-content: center;
+  gap: 4px;
+  min-height: 137px;
+  margin: 6px 0 14px;
+  padding: 16px;
+  border: 1px dashed #9dbaa8;
+  border-radius: 13px;
+  background: radial-gradient(ellipse at top, #315848, #152c25);
+  color: #fff;
+  text-align: center;
+}
+
+/* from base.css (2bcaf94) */
+.film-icon { font-size: 2rem; line-height: 1; }
+
+/* from base.css (2bcaf94) */
+.storyboard ol { padding-inline-start: 21px; margin-top: 4px; }
+
+/* from base.css (2bcaf94) */
+.storyboard li + li { margin-top: 4px; }
+
+/* from base.css (2bcaf94) */
+.demo-box { background: #f6faf3; border: 1px solid #c9d9ca; }
+
+/* from umkm-design.css (2bcaf94) */
+#chat .demo-box { background: var(--sage); border-color: var(--sage-line); }
+
+/* from umkm-design.css (2bcaf94) */
+.film-placeholder { background: #25493a; border-color: #91ad9c; }
+
+/* from base.css (2bcaf94): .demo-box shared a padding rule with .workflow-features */
+.demo-box { padding: clamp(12px, 2.2vw, 20px); border-radius: 16px; }

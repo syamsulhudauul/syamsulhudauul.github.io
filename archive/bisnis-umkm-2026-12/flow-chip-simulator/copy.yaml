@@ -1,0 +1,25 @@
+# i18n keys retired from content/bisnis/copy.yaml (same shape: paste under id: and en:)
+id:
+  tryFlow: "Pilih pekerjaan untuk melihat contoh alurnya"
+  feedLabel: "Contoh alur · data ilustrasi"
+  feedStart: "Yang masuk"
+  feedCheck: "Dicek"
+  feedEnd: "Lalu"
+  flows:
+    - ["Pesanan", "Pesanan masuk dari chat.", "Alamat dan jumlah barang lengkap.", "Pesanan siap dicatat ke spreadsheet."]
+    - ["Stok", "Stok kopi botol tersisa 3.", "Stok di bawah batas minimum contoh (5 botol).", "Buat pengingat untuk restok."]
+    - ["Tagihan", "Bukti transfer pesanan A-104 masuk.", "Jumlah transfer berbeda dari tagihan.", "Teruskan selisihnya ke staf untuk dicek."]
+    - ["Pengiriman", "Paket A-105 siap dikirim.", "Nomor resi sudah tersedia.", "Siapkan pesan status untuk pelanggan."]
+    - ["Rekap harian", "Toko selesai beroperasi.", "Pesanan duplikat ditandai.", "Siapkan rekap penjualan untuk dicek pemilik toko."]
+en:
+  tryFlow: "Pick a job to see an example flow"
+  feedLabel: "Workflow examples · illustrative data"
+  feedStart: "Comes in"
+  feedCheck: "Checked"
+  feedEnd: "Then"
+  flows:
+    - ["Orders", "An order comes in from chat.", "The address and item quantities are complete.", "The order is ready to record in the spreadsheet."]
+    - ["Stock", "Three bottles of coffee remain.", "Stock is below the sample minimum (5 bottles).", "Create a reminder to restock."]
+    - ["Payments", "A receipt arrives for order A-104.", "The transferred amount differs from the invoice.", "Pass the difference to staff to check."]
+    - ["Shipping", "Parcel A-105 is ready to ship.", "A tracking number is available.", "Prepare a delivery update for the customer."]
+    - ["Daily recap", "The shop has closed for the day.", "Duplicate orders are flagged.", "Prepare the daily sales recap for the owner to check."]

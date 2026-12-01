@@ -1,0 +1,15 @@
+# i18n keys retired from content/bisnis/copy.yaml (same shape: paste under id: and en:)
+id:
+  s1r4: "<strong>Nama dan gaya bicara bot</strong> mengikuti toko Anda. Wann hanyalah maskot contoh."
+  wannAlt: "Wann, maskot robot putih dengan antena di kedua sisi kepala dan visor gelap, tampil sebagai contoh bot."
+  wannBtn: "Wann, maskot robot. Tekan untuk membaca sapaannya."
+  reactWann: "Saya Wann, maskot contoh. Bot toko Anda bisa punya nama, gaya bicara, dan aturan jawab sendiri."
+en:
+  s1r4: "<strong>The bot’s name and voice</strong> follow your shop. Wann is only a sample mascot."
+  wannAlt: "Wann, a white robot mascot with antennae on both sides of its head and a dark visor, shown as a sample bot."
+  wannBtn: "Wann, the robot mascot. Press to read its greeting."
+  reactWann: "I am Wann, a sample mascot. Your shop’s bot can have its own name, voice, and answering rules."
+
+# heroAlt as shipped on 2bcaf94 (it names Wann; the page now uses the alt text from plan 12.7)
+    "heroAlt": "Di depan warung dengan peti hijau sage, Uul berpose dengan tangan terangkat. Sirip Zaff menutupi tangan Uul yang satunya, dan Wann berdiri di sebelah mereka.",
+    "heroAlt": "In front of a shop stall with sage-green crates, Uul poses with one hand raised. Zaff’s flipper overlaps Uul’s other hand, and Wann stands beside them.",
