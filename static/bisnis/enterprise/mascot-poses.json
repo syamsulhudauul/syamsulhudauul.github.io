@@ -90,13 +90,21 @@
       "src": "/static/art/enterprise/uul/uul-point.webp",
       "w": 276,
       "h": 320,
-      "fallback": false
+      "fallback": false,
+      "note": "not used on the contact card: it points to the viewer's right, away from the email button. Uul is never mirrored."
     },
     "relief": {
       "src": "/static/art/enterprise/uul/uul-relief.webp",
       "w": 276,
       "h": 320,
       "fallback": false
+    },
+    "blink": {
+      "src": "/static/art/enterprise/uul/uul-closed.webp",
+      "w": 276,
+      "h": 320,
+      "fallback": false,
+      "note": "uul-closed from the same package"
     }
   },
   "zaff": {

@@ -875,3 +875,5 @@ What the build did differently from the plan, and what is still open. Section 15
 - The four FAQ answers, the rate line and the language-neutral brief templates are owner-confirmed drafts, not placeholders; the owner reviews them at the review batch.
 - No client, proof or engineering-work content exists; both sections are templates behind empty lists.
 - `qa-enterprise.mjs` runs locally only; deploy is the owner's call.
+
+**Update (publish):** on the contact card Uul no longer uses `point` (it aims to the viewer's right, away from the email button on the left, and Uul is never mirrored). He stays on `idle` with an occasional blink (`uul-closed`) and takes `relief` for 1.4 s after the email click, together with Zaff's cheer. Row 22 of section 11 now reads: button emphasis ring once on entering S8, no Uul pose change.

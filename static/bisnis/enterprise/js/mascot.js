@@ -70,7 +70,7 @@
     const sp = sprites.get(e.target);
     if (e.isIntersecting && sp.who === 'wann') warm('wann', NEEDS[stageOf(e.target)] || []);
     if (e.isIntersecting && sp.who === 'zaff') warm('zaff', ['cheer']);
-    if (e.isIntersecting && sp.who === 'uul') warm('uul', ['point']);
+    if (e.isIntersecting && sp.who === 'uul') warm('uul', ['relief', 'blink']);
   }), { rootMargin: '200px 0px' });
   sprites.forEach((_, el) => { live.observe(el); near.observe(el); });
   // the blink frame follows once the page is idle
@@ -107,7 +107,7 @@
     }
   }
 
-  // contact: Uul points once and the button takes one outline ring; Wann rests; Zaff only cheers on a click
+  // contact: the button takes one outline ring, Uul blinks and takes a relieved pose after the email click (never the point pose: it aims away from the button); Wann rests; Zaff only cheers on a click
   const contact = document.querySelector('.contact');
   if (contact) {
     const uul = get(contact.querySelector('[data-mascot=uul]'));
@@ -121,8 +121,7 @@
       done = true;
       bubbles.forEach(x => bubble(x, true));
       wann.set('rest');
-      if (rm.matches) { uul.set('point'); return; }
-      uul.set('point');
+      if (rm.matches) return;
       btn.classList.add('ring');
       setTimeout(() => btn.classList.remove('ring'), 900);
     }), { threshold: 0.5 });
@@ -131,8 +130,10 @@
     btn.addEventListener('click', async () => {
       if (rm.matches) return;
       zaff.set('cheer');
+      uul.set('relief');
       await sleep(1400);
       zaff.set('idle');
+      uul.set('idle');
     });
   }
 
