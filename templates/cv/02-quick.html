@@ -27,9 +27,9 @@
         <ul class="chips">{{range .}}<li>{{.}}</li>{{end}}</ul>
       </div>{{end}}
       <div class="quick-contact">
-        {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "hero.cta.cv"}} <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
+        {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download data-cta="download"><span class="cta-label">{{t "hero.cta.cv"}}</span> <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
         <span class="links">
-          {{with mailto .Site.Contact}}<a href="{{.}}">{{t "hero.cta.mail"}}</a>{{end}}
+          {{with mailto .Site.Contact}}<a href="{{.}}" data-cta="mail">{{t "hero.cta.mail"}}</a>{{end}}
           {{with .Site.Contact.LinkedIn}}<a href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
           {{with .Site.Contact.GitHub}}<a href="{{.}}" rel="noopener">GitHub</a>{{end}}
         </span>

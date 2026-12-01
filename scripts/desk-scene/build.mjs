@@ -595,7 +595,18 @@ const mascotMarkup = mascots();
 
 A.settle(R, P);
 const sorted = (file, name) => R.items.filter((i) => i.file === file && i.layer === name).sort((a, b) => a.key - b.key);
-const svgOf = (i) => (i.name === "phone.body" ? `<g data-part="phone-body">${i.svg}</g>` : i.name.startsWith("monitor.") ? `<g data-prop="monitor">${i.svg}</g>` : i.svg);
+// beat groups for the stage: monitor (beat 1), shelf by board (beat 2), phone and its lead (beat 3)
+const propOf = (name) => {
+  if (name.startsWith("monitor.")) return ["monitor"];
+  if (name.startsWith("phone.") || name === "cord.phone") return ["phone"];
+  const board = /^shelf\.(?:board|bracket)(\d)/.exec(name)?.[1] ?? (/^(books|plant)\b/.test(name) ? "0" : /^(box\d|rack)/.test(name) ? "1" : /^(binder|bookend|globe)/.test(name) ? "2" : null);
+  return board === null ? null : ["shelf", board];
+};
+const svgOf = (i) => {
+  const g = propOf(i.name);
+  const body = i.name === "phone.body" ? `<g data-part="phone-body">${i.svg}</g>` : i.svg;
+  return g ? `<g data-prop="${g[0]}"${g[1] ? ` data-board="${g[1]}"` : ""}>${body}</g>` : body;
+};
 
 const [ctaX, ctaY] = at([190, 40, TOP + 30]);
 ANCH.ctaPoint = { x: r1(ctaX), y: r1(ctaY), note: "Where Uul's point aims: right of the monitor, toward the phone" };

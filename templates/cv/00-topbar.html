@@ -8,7 +8,7 @@
     </nav>
     <div class="topbar-end">
       {{with .Site.Contact.LinkedIn}}<a class="in-link" href="{{.}}" rel="noopener">{{t "nav.linkedin"}}</a>{{end}}
-      {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "nav.cv"}}</a>{{end}}
+      {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download data-cta="download"><span class="cta-label">{{t "nav.cv"}}</span></a>{{end}}
     </div>
   </div>
 </header>{{end}}

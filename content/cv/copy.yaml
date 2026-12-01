@@ -56,4 +56,28 @@ en:
   cta.h2: Hiring for an AI or backend role?
   cta.p: The CV lists roles, dates and tech. The case studies show how the systems were built and measured. Contract work is welcome too. Email is the fastest way to reach me.
   mail.subject: Role enquiry
+  stage.aria: Interactive illustration of a developer's desk. A monitor shows project tiles, a shelf shows the tech stack and a phone stands for contact. All the same information appears as text beside it.
+  hero.alt: "Illustration: Uul at a developer's desk with Zaff beside him. The desk fills in as you scroll."
+  uul.aria: Uul, press to read the greeting
+  zaff.aria: Zaff, press to read a note
+  uul.tap: Hi, I'm Uul. Scroll down and I'll set up the desk.
+  zaff.tap: I keep the desk tidy. Uul does the talking.
+  uul.present: These are the projects. The numbers are real.
+  uul.point: The CV is right there.
+  uul.relief: Thanks for reading.
+  zaff.think: "Hmm, that one has a retrieval trade-off."
+  zaff.cheer: Nice.
+  js.downloaded: Downloaded
+  js.mail: Opening your email app
+  beat1.title: Projects
+  beat1.intro: "Real systems, real constraints. Client names withheld where under NDA."
+  beat1.hint: Hover or focus a card and the matching tile lights up on the monitor.
+  beat2.title: Stack and experience
+  beat2.intro: What I reach for, and where I have used it.
+  beat3.title: Contact
+  beat3.intro: The CV has the full history. Email is the fastest way to reach me.
+  tabs.aria: Desk topics
+  tab.projects: Projects
+  tab.stack: Stack
+  tab.contact: Contact
   footer: "© 2026 Syamsul Huda · Applied AI Engineer"

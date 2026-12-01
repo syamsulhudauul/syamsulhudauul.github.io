@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/static/cv/css/quick.css">
 <link rel="stylesheet" href="/static/cv/css/sections.css">
 <link rel="stylesheet" href="/static/cv/css/closing.css">
+<link rel="stylesheet" href="/static/cv/css/desk.css">
+<script>document.documentElement.className+=" js"</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⌘</text></svg>">
 </head>
 <body>
@@ -27,11 +29,15 @@
 <main id="top">
 {{template "hero" .}}
 {{template "quick" .}}
-{{template "projects" .}}
-{{template "stack" .}}
+{{template "desk" .}}
 {{template "closing" .}}
 </main>
 {{template "footer" .}}
+<p class="sr-only" id="cv-status" role="status" aria-live="polite"></p>
+<script type="application/json" id="cv-poses">{{.PosesJSON}}</script>
+<script type="application/json" id="cv-lines">{{.LinesJSON}}</script>
+<script defer src="/static/cv/js/core.js"></script>
+<script defer src="/static/cv/js/mascot.js"></script>
 </body>
 </html>
 {{end}}

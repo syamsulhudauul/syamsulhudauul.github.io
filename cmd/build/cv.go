@@ -2,11 +2,12 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"os"
 	"path/filepath"
-	"regexp"
+	"sort"
 	"strings"
 
 	"gopkg.in/yaml.v3"
@@ -63,8 +64,13 @@ type cvPage struct {
 	Experience  []cvRole
 	Education   []cvDegree
 	StackGroups []stackGroup
-	// Desk is the inlined desk illustration: the base scene with the props laid into its layers (static composite).
+	// Desk is the inlined desk base (room, desk and the two mascots); the props arrive later from desk-props.svg.
 	Desk template.HTML
+	// Hits are the invisible buttons over Uul and Zaff, as percentages of the stage.
+	Hits []deskHit
+	// PosesJSON and LinesJSON are inlined for mascot.js: the pose map and the speech and status lines.
+	PosesJSON template.JS
+	LinesJSON template.JS
 	// CVHref is the Download CV target and CVHint its "PDF · 120 KB" label. Empty CVHref means the button is not rendered.
 	CVHref string
 	CVHint string
@@ -139,6 +145,23 @@ func renderCV(home pageData) error {
 		return err
 	}
 	page.Desk = desk
+	if page.Hits, err = deskHits(c.EN); err != nil {
+		return err
+	}
+	if page.PosesJSON, err = posesJSON(); err != nil {
+		return err
+	}
+	lines := map[string]string{}
+	for key, v := range c.EN {
+		if strings.HasPrefix(key, "uul.") || strings.HasPrefix(key, "zaff.") || strings.HasPrefix(key, "js.") {
+			lines[key] = v
+		}
+	}
+	lj, err := json.Marshal(lines)
+	if err != nil {
+		return err
+	}
+	page.LinesJSON = template.JS(lj)
 
 	var buf bytes.Buffer
 	if err := tmpl.ExecuteTemplate(&buf, "layout.html", page); err != nil {
@@ -182,35 +205,87 @@ func sameStack(flat []string, groups []stackGroup) error {
 }
 
 const (
-	deskBaseFile  = "static/cv/scene/desk-base.svg"
-	deskPropsFile = "static/cv/scene/desk-props.svg"
+	deskBaseFile = "static/cv/scene/desk-base.svg"
+	anchorsFile  = "static/cv/scene/anchors.json"
+	posesFile    = "static/cv/mascot-poses.json"
 )
 
-var propsGroups = regexp.MustCompile(`(?s)<g data-layer="back">(.*)</g><g data-layer="front">(.*)</g></svg>\s*$`)
-
-// deskScene returns desk-base.svg with desk-props.svg laid into its back and front layers. The static
-// composite of build step 4 has no motion, so the props are inlined; a later step loads them on idle.
-// Both files come from scripts/desk-scene/build.mjs, which solved one painter's order for the two.
+// deskScene returns desk-base.svg for the hero. The props (monitor, shelf contents, phone, desk set) are a
+// separate file, static/cv/scene/desk-props.svg, which desk.js fetches on idle and lays into the layers.
 func deskScene() (template.HTML, error) {
 	base, err := os.ReadFile(deskBaseFile)
 	if err != nil {
 		return "", err
 	}
-	props, err := os.ReadFile(deskPropsFile)
+	return template.HTML(base), nil
+}
+
+type deskHit struct {
+	Who, Label      string
+	Left, Top, W, H string
+}
+
+// deskHits places one invisible button per mascot over the stage, from anchors.json.
+func deskHits(en map[string]string) ([]deskHit, error) {
+	b, err := os.ReadFile(anchorsFile)
+	if err != nil {
+		return nil, err
+	}
+	var a struct {
+		ViewBox   []float64 `json:"viewBox"`
+		UulStand  stand     `json:"uulStand"`
+		ZaffStand stand     `json:"zaffStand"`
+	}
+	if err := json.Unmarshal(b, &a); err != nil || len(a.ViewBox) != 4 {
+		return nil, fmt.Errorf("%s: %v", anchorsFile, err)
+	}
+	pct := func(v, of float64) string { return fmt.Sprintf("%.2f%%", v/of*100) }
+	mk := func(who, label string, st stand) deskHit {
+		return deskHit{Who: who, Label: label, Left: pct(st.Left, a.ViewBox[2]), Top: pct(st.Top, a.ViewBox[3]), W: pct(st.W, a.ViewBox[2]), H: pct(st.H, a.ViewBox[3])}
+	}
+	return []deskHit{mk("zaff", en["zaff.aria"], a.ZaffStand), mk("uul", en["uul.aria"], a.UulStand)}, nil
+}
+
+type stand struct{ X, Y, W, H, Left, Top float64 }
+
+// posesJSON inlines the pose map and prints the states still on a fallback (plan 8.3).
+func posesJSON() (template.JS, error) {
+	b, err := os.ReadFile(posesFile)
 	if err != nil {
 		return "", err
 	}
-	m := propsGroups.FindSubmatch(props)
-	if m == nil {
-		return "", fmt.Errorf("%s: no back and front groups", deskPropsFile)
+	var poses map[string]map[string]struct {
+		Fallback bool `json:"fallback"`
 	}
-	svg := string(base)
-	const mascots = `</g><g data-layer="mascots">`
-	const frontEnd = `</g></g></svg>`
-	if strings.Count(svg, mascots) != 1 || !strings.HasSuffix(svg, frontEnd) {
-		return "", fmt.Errorf("%s: layer markers not found", deskBaseFile)
+	raw := map[string]json.RawMessage{}
+	if err := json.Unmarshal(b, &raw); err != nil {
+		return "", fmt.Errorf("%s: %w", posesFile, err)
 	}
-	svg = strings.Replace(svg, mascots, string(m[1])+mascots, 1)
-	svg = svg[:len(svg)-len(frontEnd)] + string(m[2]) + frontEnd
-	return template.HTML(svg), nil
+	poses = map[string]map[string]struct {
+		Fallback bool `json:"fallback"`
+	}{}
+	out := map[string]json.RawMessage{}
+	var left []string
+	for who, r := range raw {
+		if strings.HasPrefix(who, "_") {
+			continue
+		}
+		out[who] = r
+		var states map[string]struct {
+			Fallback bool `json:"fallback"`
+		}
+		if err := json.Unmarshal(r, &states); err != nil {
+			return "", err
+		}
+		for st, d := range states {
+			if d.Fallback {
+				left = append(left, who+"."+st)
+			}
+		}
+	}
+	_ = poses
+	sort.Strings(left)
+	fmt.Printf("cv mascot poses still on a fallback: %s\n", strings.Join(left, ", "))
+	j, err := json.Marshal(out)
+	return template.JS(j), err
 }

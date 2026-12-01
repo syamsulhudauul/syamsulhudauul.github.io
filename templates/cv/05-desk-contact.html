@@ -1,11 +1,24 @@
-{{define "closing"}}<section class="closing" id="contact" aria-labelledby="contact-h">
+{{define "contact"}}<article class="beat" id="contact" data-beat="3" aria-labelledby="contact-h">
+  <h2 class="sec-title" id="contact-h">{{t "beat3.title"}}</h2>
+  <p class="sec-sub">{{t "beat3.intro"}}</p>
+  <div class="btn-row">
+    {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download data-cta="download"><span class="cta-label">{{t "hero.cta.cv"}}</span> <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
+    {{with mailto .Site.Contact}}<a class="btn {{if not $.CVHref}}btn-primary{{end}}" href="{{.}}" data-cta="mail"><span class="cta-label">{{t "hero.cta.mail"}}</span></a>{{end}}
+  </div>
+  <p class="beat-links">
+    {{with .Site.Contact.LinkedIn}}<a href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
+    {{with .Site.Contact.GitHub}}<a href="{{.}}" rel="noopener">GitHub</a>{{end}}
+    {{with waLink .Site.Contact}}<a href="{{.}}" rel="noopener">WhatsApp</a>{{end}}
+  </p>
+</article>{{end}}
+
+{{define "closing"}}<section class="closing" id="closing" aria-labelledby="closing-h">
   <div class="wrap">
-    <h2 id="contact-h">{{t "cta.h2"}}</h2>
+    <h2 id="closing-h">{{t "cta.h2"}}</h2>
     <p>{{t "cta.p"}}</p>
     <div class="btn-row">
-      {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "hero.cta.cv"}} <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
-      {{with mailto .Site.Contact}}<a class="btn {{if not $.CVHref}}btn-primary{{end}}" href="{{.}}">{{t "hero.cta.mail"}}</a>{{end}}
-      {{with waLink .Site.Contact}}<a class="btn" href="{{.}}" rel="noopener">WhatsApp</a>{{end}}
+      {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download data-cta="download"><span class="cta-label">{{t "hero.cta.cv"}}</span> <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
+      {{with mailto .Site.Contact}}<a class="btn {{if not $.CVHref}}btn-primary{{end}}" href="{{.}}" data-cta="mail"><span class="cta-label">{{t "hero.cta.mail"}}</span></a>{{end}}
     </div>
   </div>
 </section>{{end}}

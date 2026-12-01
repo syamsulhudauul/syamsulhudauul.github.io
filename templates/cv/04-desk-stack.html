@@ -1,11 +1,8 @@
-{{define "stack"}}<section class="section" id="stack" aria-labelledby="stack-h">
-  <div class="wrap">
-    <div class="stack-head">
-      <h2 class="sec-title" id="stack-h">{{t "stack.title"}}</h2>
-      <p class="sec-sub">{{t "stack.sub"}}</p>
-    </div>
-    <div class="tiers">
-      {{range .StackGroups}}<div class="tier"><h3>{{.Title}}</h3><ul class="chips">{{range .Items}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
-    </div>
+{{define "stack"}}<article class="beat" id="stack" data-beat="2" aria-labelledby="stack-h">
+  <h2 class="sec-title" id="stack-h">{{t "beat2.title"}}</h2>
+  <p class="sec-sub">{{t "beat2.intro"}}</p>
+  <div class="tiers">
+    {{range $i, $g := .StackGroups}}<div class="tier" data-board="{{$i}}" tabindex="0" role="group" aria-label="{{$g.Title}}"><h3>{{$g.Title}}</h3><ul class="chips">{{range $g.Items}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
   </div>
-</section>{{end}}
+  {{with .Experience}}<ol class="roles">{{range .}}<li><h3>{{.Title}} · {{.Employer}}</h3><p class="card-top"><span>{{.Start}} – {{.End}}{{with .Place}} · {{.}}{{end}}</span></p>{{with .Summary}}<p>{{.}}</p>{{end}}</li>{{end}}</ol>{{end}}
+</article>{{end}}

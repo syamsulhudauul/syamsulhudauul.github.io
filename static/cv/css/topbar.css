@@ -15,3 +15,7 @@
   .topbar nav { order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
   .topbar nav a { min-height: 40px; white-space: nowrap; }
 }
+
+.topbar { border-bottom-color: transparent; transition: border-color 150ms; }
+.topbar.is-scrolled { border-bottom-color: var(--line); }
+html:not(.js) .topbar { border-bottom-color: var(--line); }

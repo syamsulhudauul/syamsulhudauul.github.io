@@ -1,23 +1,31 @@
-{{define "projects"}}<section class="section" id="work" aria-labelledby="work-h">
-  <div class="wrap">
-    <div class="work-head">
-      <h2 class="sec-title" id="work-h">{{t "work.title"}}</h2>
-      <p class="sec-sub">{{t "work.sub"}}</p>
-    </div>
-    <div class="cards">
-      {{range .Works}}
-      <a class="card" href="{{.URL}}">
-        <div class="card-top">
-          {{with .Client}}<span>{{.}}</span>{{end}}
-          {{with .Period}}<span>{{.}}</span>{{end}}
-        </div>
-        <h3>{{.Title}}</h3>
-        <p>{{.Summary}}</p>
-        {{with .Metrics}}<ul class="card-metrics">{{range .}}<li><b>{{.Value}}</b> {{.Label}}</li>{{end}}</ul>{{end}}
-        {{with .Tags}}<ul class="chips">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
-        <span class="card-more">{{t "case.more"}} &rarr;</span>
-      </a>
-      {{end}}
+{{define "desk"}}<section class="desk" id="desk-section" aria-label="{{t "stage.aria"}}">
+  <div class="wrap desk-grid">
+    <div class="desk-slot" data-desk-slot hidden></div>
+    <div class="beats" data-beats>
+      {{template "projects" .}}
+      {{template "stack" .}}
+      {{template "contact" .}}
     </div>
   </div>
 </section>{{end}}
+
+{{define "projects"}}<article class="beat" id="work" data-beat="1" aria-labelledby="work-h">
+  <h2 class="sec-title" id="work-h">{{t "beat1.title"}}</h2>
+  <p class="sec-sub">{{t "beat1.intro"}}</p>
+  <p class="beat-hint" data-js-only>{{t "beat1.hint"}}</p>
+  <div class="cards">
+    {{range $i, $w := .Works}}
+    <a class="card" href="{{$w.URL}}" data-tile="{{$i}}">
+      <div class="card-top">
+        {{with $w.Client}}<span>{{.}}</span>{{end}}
+        {{with $w.Period}}<span>{{.}}</span>{{end}}
+      </div>
+      <h3>{{$w.Title}}</h3>
+      <p>{{$w.Summary}}</p>
+      {{with $w.Metrics}}<ul class="card-metrics">{{range .}}<li><b>{{.Value}}</b> {{.Label}}</li>{{end}}</ul>{{end}}
+      {{with $w.Tags}}<ul class="chips">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+      <span class="card-more">{{t "case.more"}} &rarr;</span>
+    </a>
+    {{end}}
+  </div>
+</article>{{end}}

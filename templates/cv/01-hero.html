@@ -6,13 +6,16 @@
       <p class="lede">{{t "hero.lede"}}</p>
       {{template "proof" .}}
       <div class="btn-row">
-        {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "hero.cta.cv"}} <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
-        {{with mailto .Site.Contact}}<a class="btn {{if not $.CVHref}}btn-primary{{end}}" href="{{.}}">{{t "hero.cta.mail"}}</a>{{end}}
+        {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download data-cta="download"><span class="cta-label">{{t "hero.cta.cv"}}</span> <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
+        {{with mailto .Site.Contact}}<a class="btn {{if not $.CVHref}}btn-primary{{end}}" href="{{.}}" data-cta="mail">{{t "hero.cta.mail"}}</a>{{end}}
       </div>
       <p class="hero-status">{{t "hero.status"}}</p>
       <a class="hero-skip" href="#quick">{{t "hero.skip"}} &darr;</a>
     </div>
-    <div class="hero-desk" id="desk">{{.Desk}}</div>
+    <div class="hero-desk stage" id="desk" data-stage="hero">{{.Desk}}
+      {{range .Hits}}<button class="mascot-hit" type="button" data-who="{{.Who}}" aria-label="{{.Label}}" style="left:{{.Left}};top:{{.Top}};width:{{.W}};height:{{.H}}"></button>{{end}}
+      <p class="bubble" data-bubble role="status" aria-live="polite" hidden></p>
+    </div>
   </div>
 </section>{{end}}
 

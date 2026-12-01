@@ -1,0 +1,79 @@
+/* The desk stage: mascot buttons, speech bubble, breath, tap and bounce. Transform and opacity only. */
+.stage { position: relative; }
+.stage > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.desk-scene image { transition-property: opacity; transition-timing-function: var(--ease-out); }
+.desk-scene [data-slot] { rotate: var(--tilt, 0deg); transition: rotate 180ms var(--ease-out), translate 180ms var(--ease-out); }
+.stage.is-live .desk-scene [data-slot] { animation: cv-breath 3s var(--ease-inout) infinite; }
+.stage.is-live .desk-scene [data-slot="zaff"] { animation-delay: -2.4s; }
+.desk-scene [data-slot].tapped { rotate: 2deg; translate: 0 -2px; }
+.desk-scene [data-slot].bounce { animation: cv-bounce 320ms var(--ease-out) 1; }
+@keyframes cv-breath { 50% { transform: translateY(-1.5px); } }
+@keyframes cv-bounce { 40% { transform: translateY(-2px); } }
+
+.mascot-hit { position: absolute; border: 0; background: transparent; cursor: pointer; border-radius: 40% 40% 12px 12px; padding: 0; }
+.mascot-hit:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+.bubble { position: absolute; left: 6%; top: 4%; max-width: min(260px, 70%); margin: 0; padding: var(--s2) var(--s3); background: var(--uul-navy); color: #fff; font-size: .875rem; line-height: 1.4; border-radius: 16px 16px 16px 4px; box-shadow: var(--shadow); animation: cv-pop 180ms var(--ease-out); }
+.bubble[data-who="zaff"] { background: var(--zaff); color: var(--ink); }
+.bubble[hidden] { display: none; }
+@keyframes cv-pop { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) {
+  .stage .desk-scene [data-slot], .desk-scene [data-slot].tapped, .desk-scene [data-slot].bounce, .bubble { animation: none !important; transition: none !important; rotate: 0deg; translate: none; }
+  .desk-scene image { transition: none !important; }
+}
+
+/* ---- S3 to S5: the sticky stage and its beat column ---- */
+.js [data-desk-slot] { display: block; }
+[data-desk-slot][hidden] { display: none; }
+.desk { padding-block: var(--pad-section); }
+.desk-grid { display: grid; gap: var(--s6); }
+.desk-stage { aspect-ratio: 760 / 570; width: 100%; max-width: 760px; margin-inline: auto; }
+.beat { padding-block: var(--s5); }
+.beat + .beat { border-top: 1px solid var(--line); margin-top: var(--s5); padding-top: var(--s7); }
+.beat-hint { color: var(--muted); font-size: .9375rem; margin-top: var(--s2); }
+html:not(.js) .beat-hint { display: none; }
+.beat .cards, .beat .tiers { margin-top: var(--s5); grid-template-columns: 1fr; }
+.beat-links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-top: var(--s4); font-weight: 600; }
+.beat-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.roles { margin-top: var(--s5); display: grid; gap: var(--s4); }
+.roles h3 { font-size: 1.0625rem; }
+.tier:focus-visible, .card:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+.desk-tabs { display: none; }
+
+@media (min-width: 900px) {
+  .desk-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .js .desk-slot { position: sticky; top: calc(var(--topbar-h) + var(--s5)); }
+  .beat { min-height: 78vh; }
+  .beat + .beat { margin-top: 0; }
+}
+@media (max-width: 899px) {
+  .js .desk-slot { order: -1; }
+  .js .desk-tabs { display: flex; gap: var(--s2); margin-top: var(--s3); }
+  .desk-tabs button { flex: 1; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font: 600 .9375rem var(--font-body); color: var(--ink); cursor: pointer; }
+  .desk-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .js .beat { display: none; border: 0; margin: 0; padding-top: 0; }
+  .js .beat.is-active { display: block; }
+}
+
+/* props arrive with the beats (the stage only; the hero shows the finished desk) */
+.desk-stage [data-prop] { transition: opacity 240ms var(--ease-out), translate 480ms var(--ease-out); }
+.desk-stage:not(.has-monitor) [data-prop="monitor"] { opacity: 0; translate: 0 16px; }
+.desk-stage:not(.has-shelf) [data-prop="shelf"] { opacity: 0; translate: 14px 0; }
+.desk-stage:not(.has-phone) [data-prop="phone"] { opacity: 0; translate: 0 6px; }
+.desk-stage [data-prop="shelf"] { transition-duration: 220ms, 420ms; }
+.desk-stage .dk-phone-lit { opacity: 0; transition: opacity 200ms; }
+.desk-stage.has-phone .dk-phone-lit { opacity: .6; }
+/* a hovered or focused card lights its tile (and thickens its outline); a tier lights its board and dims the others */
+.dk-tile-glow { transition: opacity 180ms; }
+.desk-stage[data-tile="0"] g[data-tile="0"] .dk-tile-glow, .desk-stage[data-tile="1"] g[data-tile="1"] .dk-tile-glow, .desk-stage[data-tile="2"] g[data-tile="2"] .dk-tile-glow, .desk-stage[data-tile="3"] g[data-tile="3"] .dk-tile-glow, .desk-stage[data-tile="4"] g[data-tile="4"] .dk-tile-glow { opacity: 1; }
+.desk-stage[data-board] [data-prop="shelf"] { opacity: .7; }
+.desk-stage[data-board="0"] [data-prop="shelf"][data-board="0"], .desk-stage[data-board="1"] [data-prop="shelf"][data-board="1"], .desk-stage[data-board="2"] [data-prop="shelf"][data-board="2"] { opacity: 1; }
+.desk-stage[data-board="0"] [data-prop="shelf"][data-board="0"] .iso-edge, .desk-stage[data-board="1"] [data-prop="shelf"][data-board="1"] .iso-edge, .desk-stage[data-board="2"] [data-prop="shelf"][data-board="2"] .iso-edge { stroke: var(--accent); stroke-width: 1.2px; }
+[data-part="phone-body"] { transform-box: fill-box; transform-origin: 50% 100%; }
+[data-part="phone-body"].ring { animation: cv-ring 450ms var(--spring-fallback) 1; }
+@keyframes cv-ring { 0%, 100% { rotate: 0deg; } 25% { rotate: -3deg; } 60% { rotate: 3deg; } }
+.btn.pulse { animation: cv-pulse 600ms var(--spring-fallback) 1; }
+@keyframes cv-pulse { 40% { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) {
+  .desk-stage [data-prop], .dk-tile-glow { transition: none !important; }
+  [data-part="phone-body"].ring, .btn.pulse { animation: none !important; }
+}

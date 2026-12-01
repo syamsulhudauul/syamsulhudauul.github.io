@@ -9,6 +9,12 @@
 // skim    390 px, DPR 2, 4x CPU throttle, slow 4G: first paint, then within 1 s of it the name, role, H1,
 //         the three proof numbers, Email (and Download CV when the gate is open) are visible, inside the
 //         first viewport and clickable (hit test); no text node is under an opacity animation; initial bytes
+// beats   desktop: props arrive with the beats and stay, card and tier hover light the tile and board, sticky stage stays in view
+// reduced prefers-reduced-motion: no loops, finished desk at once, mascots on still poses
+// keyboard Tab order, skip link, focus on cards and tiers lights the stage, mascot buttons answer Enter
+// offscreen loops stop when the desk is off screen and when the tab is hidden
+// phone   390 px: three tabs replace the scroll track, arrow keys, the first view runs the beats once
+// frames  four frames of the motion beats (greet, projects, stack, contact) and the Email reaction
 // shots   1440 and 390 page-top, desk composite and a 2x close-up of the mascots against the desk (build step 4)
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -20,7 +26,7 @@ const argv = process.argv.slice(2);
 const opt = (name, d) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : d; };
 const BASE = opt('--base', 'http://localhost:8091');
 const OUT = opt('--out', join(tmpdir(), 'cv-qa'));
-const ONLY = (opt('--only', 'widths,skim,shots')).split(',');
+const ONLY = (opt('--only', 'widths,beats,reduced,keyboard,offscreen,phone,skim,frames,shots')).split(',');
 const ZOOM = opt('--zoom', '');
 mkdirSync(OUT, { recursive: true });
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -180,6 +186,138 @@ async function skim(s) {
   out.skimBytes = bytes;
 }
 
+const ctlState = `(() => { const c = CV.controllers[1]; return c ? { uul: c.who.uul.current, zaff: c.who.zaff.current, tilt: c.who.uul.tilt, live: c.live } : null; })()`;
+const stageClasses = `(() => { const e = document.querySelector('.desk-stage'); return e ? { m: e.classList.contains('has-monitor'), sh: e.classList.contains('has-shelf'), p: e.classList.contains('has-phone'), tile: e.dataset.tile ?? null, board: e.dataset.board ?? null } : null; })()`;
+const center = sel => `(() => { const e = document.querySelector(${JSON.stringify(sel)}); const r = e.getBoundingClientRect(); window.scrollBy(0, r.top + r.height / 2 - innerHeight / 2); })()`;
+
+async function beats(s) {
+  console.log('== beats (1440)');
+  const r = []; out.beats = r;
+  await s.open({ width: 1440, height: 900 });
+  await sleep(2500);
+  check(r, 'props are laid into the hero desk on idle', await s.ev("document.querySelectorAll('[data-stage=hero] [data-prop]').length") > 40);
+  check(r, 'the stage exists and starts bare', JSON.stringify(await s.ev(stageClasses)) === JSON.stringify({ m: false, sh: false, p: false, tile: null, board: null }));
+  await s.ev(center('#work')); await sleep(900);
+  let c = await s.ev(stageClasses);
+  check(r, 'beat 1: monitor assembled, shelf and phone not yet', c.m && !c.sh && !c.p, JSON.stringify(c));
+  const st = await s.ev(ctlState);
+  check(r, 'beat 1: Uul asks for present (stand-in: idle with a 2 degree tilt)', st.uul === 'idle' && st.tilt === 2, JSON.stringify(st));
+  const card = await s.ev("(() => { const e = document.querySelector('.card[data-tile=\"2\"]'); const b = e.getBoundingClientRect(); return [b.x + b.width / 2, b.y + 40]; })()");
+  await s.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: card[0], y: card[1] });
+  await sleep(500);
+  c = await s.ev(stageClasses);
+  check(r, 'hovering case card 3 lights tile 3 and Zaff thinks', c.tile === '2' && (await s.ev(ctlState)).zaff === 'think', JSON.stringify([c, await s.ev(ctlState)]));
+  out.shots.push(await s.shot('beat1-hover.png'));
+  await s.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 5, y: 5 }); await sleep(400);
+  check(r, 'leaving the card clears the tile and Zaff relaxes', (await s.ev(stageClasses)).tile === null && (await s.ev(ctlState)).zaff === 'idle');
+  await s.ev(center('#stack')); await sleep(1500);
+  c = await s.ev(stageClasses);
+  check(r, 'beat 2: shelf assembled', c.m && c.sh && !c.p, JSON.stringify(c));
+  await s.ev("document.querySelector('.tier[data-board=\"1\"]').focus()"); await sleep(400);
+  check(r, 'focusing a tier lights its board', (await s.ev(stageClasses)).board === '1');
+  out.shots.push(await s.shot('beat2-board.png'));
+  await s.ev("document.activeElement.blur()");
+  await s.ev(center('#contact')); await sleep(1200);
+  c = await s.ev(stageClasses);
+  check(r, 'beat 3: phone assembled and lit', c.m && c.sh && c.p, JSON.stringify(c));
+  const pt = await s.ev(ctlState);
+  check(r, 'beat 3: Uul points', pt.uul === 'point', JSON.stringify(pt));
+  out.shots.push(await s.shot('beat3-point.png'));
+  const box = await s.ev("(() => { const e = document.querySelector('.desk-slot').getBoundingClientRect(); return [e.top, e.bottom, innerHeight]; })()");
+  check(r, 'the sticky stage stays inside the window at beat 3', box[0] >= 0 && box[1] <= box[2], JSON.stringify(box));
+  await s.ev('window.scrollTo(0, 0)'); await sleep(600);
+  c = await s.ev(stageClasses);
+  check(r, 'scrolling back up takes nothing apart', c.m && c.sh && c.p);
+  check(r, 'no console errors', s.problems.length === 0, s.problems.join(' | '));
+}
+
+async function reducedRun(s) {
+  console.log('== reduced motion');
+  const r = []; out.reduced = r;
+  await s.open({ width: 1440, height: 900, reduced: true });
+  await sleep(3000);
+  const m = await s.ev(`({ anims: document.getAnimations().filter(a => a.playState === 'running' && a.effect && a.effect.getTiming().iterations === Infinity).length, live: document.querySelectorAll('.stage.is-live').length, stage: ${stageClasses}, uul: CV.hero.who.uul.current, layers: document.querySelectorAll('image.pose').length, trans: [...document.querySelectorAll('.desk-stage [data-prop]')].every(e => getComputedStyle(e).transitionDuration === '0s') })`);
+  check(r, 'no infinite animation is running', m.anims === 0, String(m.anims));
+  check(r, 'no scene is live (no breath, no blink)', m.live === 0);
+  check(r, 'the finished desk is there at once', m.stage.m && m.stage.sh && m.stage.p, JSON.stringify(m.stage));
+  check(r, 'hero shows the grin still', m.uul === 'greet', m.uul);
+  check(r, 'props do not transition', m.trans);
+  check(r, 'no console errors', s.problems.length === 0, s.problems.join(' | '));
+}
+
+async function keyboard(s) {
+  console.log('== keyboard');
+  const r = []; out.keyboard = r;
+  await s.open({ width: 1440, height: 900 });
+  await sleep(2500);
+  await s.key('Tab', 'Tab', 9);
+  check(r, 'the first Tab stop is the skip link, visible on focus', await s.ev("(() => { const a = document.activeElement; return a.classList.contains('skip') && a.getBoundingClientRect().top >= 0; })()"));
+  const order = [];
+  for (let i = 0; i < 40; i++) { await s.key('Tab', 'Tab', 9); order.push(await s.ev("(() => { const a = document.activeElement; return (a.className || a.tagName).toString().split(' ')[0] + ':' + (a.textContent || a.getAttribute('aria-label') || '').trim().slice(0, 18); })()")); }
+  check(r, 'Tab reaches the mascot buttons, the cards and the tiers', ['mascot-hit', 'card', 'tier'].every(k => order.some(o => o.startsWith(k))), order.filter(o => /mascot|card|tier/.test(o)).join(' | '));
+  await s.ev("document.querySelector('.card[data-tile=\"1\"]').focus()"); await sleep(400);
+  check(r, 'focus on a card lights its tile', (await s.ev(stageClasses)).tile === '1');
+  const ring = await s.ev("(() => { const e = document.activeElement; const cs = getComputedStyle(e); return cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2; })()");
+  check(r, 'a visible focus ring on the card', ring);
+  await s.ev("document.querySelector('[data-stage=hero] .mascot-hit[data-who=uul]').focus()");
+  await s.key('Enter', 'Enter', 13); await sleep(300);
+  check(r, 'Enter on Uul shows his line', (await s.ev("document.querySelector('[data-stage=hero] [data-bubble]').textContent")).startsWith("Hi, I'm Uul"));
+}
+
+async function offscreen(s) {
+  console.log('== offscreen');
+  const r = []; out.offscreen = r;
+  await s.open({ width: 1440, height: 900 });
+  await sleep(2500);
+  check(r, 'the hero desk is live while on screen', await s.ev("document.querySelector('[data-stage=hero]').classList.contains('is-live')"));
+  await s.ev("window.scrollTo(0, document.body.scrollHeight)"); await sleep(1200);
+  check(r, 'the hero desk stops when it is off screen', !(await s.ev("document.querySelector('[data-stage=hero]').classList.contains('is-live')")));
+  await s.ev('window.scrollTo(0, 0)'); await sleep(900);
+  check(r, 'and resumes on return', await s.ev("document.querySelector('[data-stage=hero]').classList.contains('is-live')"));
+  await s.ev("Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange'))"); await sleep(300);
+  check(r, 'a hidden tab stops it', !(await s.ev("document.querySelector('[data-stage=hero]').classList.contains('is-live')")));
+  await s.ev("Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange'))"); await sleep(300);
+  check(r, 'and a visible one starts it again', await s.ev("document.querySelector('[data-stage=hero]').classList.contains('is-live')"));
+}
+
+async function phoneTabs(s) {
+  console.log('== phone tabs (390)');
+  const r = []; out.phone = r;
+  await s.open({ width: 390, height: 844, mobile: true, dpr: 2 });
+  await sleep(2500);
+  const m = await s.ev(`({ tabs: document.querySelectorAll('[role=tab]').length, vis: [...document.querySelectorAll('[data-beat]')].filter(e => getComputedStyle(e).display !== 'none').length, sticky: getComputedStyle(document.querySelector('.desk-slot')).position, sw: document.documentElement.scrollWidth })`);
+  check(r, 'three tabs, one panel visible, no sticky', m.tabs === 3 && m.vis === 1 && m.sticky !== 'sticky', JSON.stringify(m));
+  check(r, 'no horizontal scroll', m.sw <= 390, String(m.sw));
+  await s.tap('#tab-stack'); await sleep(700);
+  check(r, 'Stack tab: shelf assembled and its panel is the one visible', (await s.ev(stageClasses)).sh && await s.ev("document.querySelector('#stack').classList.contains('is-active') && getComputedStyle(document.querySelector('#work')).display === 'none'"));
+  await s.ev("document.querySelector('#tab-stack').focus()"); await s.key('ArrowRight', 'ArrowRight', 39); await sleep(500);
+  check(r, 'ArrowRight moves to the Contact tab', await s.ev("document.querySelector('#tab-contact').getAttribute('aria-selected') === 'true'") && (await s.ev(stageClasses)).p);
+  await s.open({ width: 390, height: 844, mobile: true, dpr: 2 });
+  await s.ev(center('.desk-slot')); await sleep(4800);
+  check(r, 'the first view runs the beats once and the desk ends up assembled', (c => c.m && c.sh && c.p)(await s.ev(stageClasses)));
+  check(r, 'no console errors', s.problems.length === 0, s.problems.join(' | '));
+}
+
+async function frames(s) {
+  console.log('== frames');
+  const r = []; out.frames = r;
+  await s.sessionReset?.();
+  await s.open({ width: 1440, height: 900 });
+  await s.ev("try { sessionStorage.clear() } catch (e) {}");
+  await s.open({ width: 1440, height: 900 });
+  const hero = await s.ev("(() => { const r = document.querySelector('.hero-desk').getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: r.height }; })()");
+  for (const [i, t] of [250, 600, 1000, 1500].entries()) { await sleep(i ? t - [250, 600, 1000, 1500][i - 1] : t); out.shots.push(await s.shot(`frame-greet-${i + 1}.png`, { clip: hero })); }
+  await s.ev(center('#contact')); await sleep(900);
+  await s.ev("document.addEventListener('click', e => { if (e.target.closest('a[data-cta]')) e.preventDefault(); }, true)");
+  await s.ev("document.querySelector('#contact a[data-cta=mail]').click()"); await sleep(700);
+  const st = await s.ev(ctlState);
+  check(r, 'Email click: Uul relief, Zaff cheer', st.uul === 'relief' && st.zaff === 'cheer', JSON.stringify(st));
+  const slot = await s.ev("(() => { const r = document.querySelector('.desk-slot').getBoundingClientRect(); return { x: r.x, y: r.y + scrollY, width: r.width, height: r.height }; })()");
+  out.shots.push(await s.shot('frame-relief-cheer.png', { clip: slot }));
+  await sleep(3500);
+  check(r, 'and both are back on idle after about 3 s', (st2 => st2.uul === 'idle' && st2.zaff === 'idle')(await s.ev(ctlState)));
+}
+
 async function shots(s) {
   console.log('== shots');
   for (const [name, w, mobile, dpr] of [['1440', 1440, false, 1], ['390', 390, true, 2]]) {
@@ -221,12 +359,18 @@ async function zoom(s) {
 const s = await session();
 try {
   if (ONLY.includes('widths')) await widths(s);
+  if (ONLY.includes('beats')) await beats(s);
+  if (ONLY.includes('reduced')) await reducedRun(s);
+  if (ONLY.includes('keyboard')) await keyboard(s);
+  if (ONLY.includes('offscreen')) await offscreen(s);
+  if (ONLY.includes('phone')) await phoneTabs(s);
   if (ONLY.includes('skim')) await skim(s);
+  if (ONLY.includes('frames')) await frames(s);
   if (ONLY.includes('shots')) await shots(s);
   if (ZOOM) await zoom(s);
 } finally { await s.close(); }
 writeFileSync(join(OUT, 'qa.json'), JSON.stringify(out, null, 1));
 console.log('\nshots:'); out.shots.forEach(f => console.log('  ' + f));
-const failed = ['widths', 'skim'].flatMap(k => out[k] || []).filter(c => !c.ok);
+const failed = ['widths', 'beats', 'reduced', 'keyboard', 'offscreen', 'phone', 'skim', 'frames'].flatMap(k => out[k] || []).filter(c => !c.ok);
 if (failed.length) { console.log(`\n${failed.length} check(s) failed`); process.exit(1); }
 console.log('\nqa-cv: all checks passed');
