@@ -153,7 +153,7 @@ func build() error {
 		Desc:  site.Tagline,
 		URL:   site.BaseURL + "/",
 	}
-	if err := render(tmpl, "index.html", filepath.Join(outDir, "index.html"), home); err != nil {
+	if err := renderCV(home); err != nil {
 		return err
 	}
 

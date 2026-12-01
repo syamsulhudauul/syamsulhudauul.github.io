@@ -1,0 +1,30 @@
+{{define "layout.html"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<meta name="description" content="{{.Desc}}">
+<link rel="canonical" href="{{.URL}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:description" content="{{.Desc}}">
+<meta property="og:url" content="{{.URL}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/static/style.css?v=20261129-artwork">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⌘</text></svg>">
+</head>
+<body>
+{{template "topbar" .}}
+<main class="portfolio-home">
+{{template "hero" .}}
+{{template "projects" .}}
+{{template "services" .}}
+{{template "stack" .}}
+{{template "closing" .}}
+</main>
+{{template "footer" .}}
+<script defer src="/static/animations.js?v=20261124-signal-motion"></script>
+</body>
+</html>
+{{end}}

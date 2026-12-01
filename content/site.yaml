@@ -6,12 +6,11 @@ handle: syamsulhudauul
 role: Applied AI Engineer
 tagline: I ship AI systems that survive production traffic.
 intro: >-
-  Backend and applied-AI engineer. I build RAG pipelines, LLM agents, and the Go
-  services underneath them — for products serving millions of users, not demos.
-  Available for freelance and contract work.
+  Backend and applied-AI engineer. RAG pipelines, LLM agents and the Go services
+  under them, for real traffic, not demos.
 
 available: true
-availability_note: Taking on 1–2 freelance projects · remote · GMT+7
+availability_note: Open to full-time roles · contract work welcome · remote · GMT+7
 
 base_url: https://syamsulhudauul.github.io
 
@@ -59,15 +58,22 @@ stack:
   - Datadog
   - FastAPI
 
-# Shown under the hero as hard proof. Keep to 3 — more reads as noise.
+# Shown under the hero as hard proof. Keep to 3 visible items — more reads as noise.
+# hidden: true holds an item back until the owner clears it (the builder skips it).
 proof:
+  # Hidden until the owner confirms it is cleared under the NDA.
   - value: "10M+"
     label: users served by systems I build on
+    hidden: true
   - value: "8+ yrs"
     label: backend & applied AI
-  - value: "p95 < 1s"
-    label: typical LLM endpoint target
+  - value: "Target p95 < 1 s"
+    label: for typical LLM endpoints
+  # Real case-study number (content/work/conversational-commerce-agent.md).
+  - value: "NDCG@10 0.808"
+    label: golden-set retrieval relevance
 
+# Retired from the page (archive/cv-2026-12/); kept as data, not rendered.
 process:
   - title: Scope call
     body: 30 minutes. What breaks, what success looks like, whether I'm the right fit. Free.

@@ -93,6 +93,49 @@ else
   pass "all case studies carry metrics"
 fi
 
+echo "== CV approval gate (plans/cv/SITE_PLAN.md 13.5, 14.4)"
+# Fails until the owner approves the CV. The PDF is binary and grep -I skips it, so the marker check
+# also scans the source (content/cv/cv.html), not only dist/.
+grep -Eq '^cv_approved:[[:space:]]*true' content/cv/copy.yaml \
+  && pass "cv_approved is true" || fail "cv_approved is not true in content/cv/copy.yaml (owner has not approved the CV)"
+if grep -Eq '\[(INSERT|OWNER TO CONFIRM)' content/cv/cv.html; then
+  fail "content/cv/cv.html still has [INSERT ...] / [OWNER TO CONFIRM ...] markers"
+else
+  pass "cv.html has no unconfirmed markers"
+fi
+[ -f static/cv/files/Syamsul-Huda-CV.pdf ] \
+  && pass "approved CV file exists" || fail "static/cv/files/Syamsul-Huda-CV.pdf is missing"
+if find dist -iname '*.draft.pdf' | grep -q .; then
+  fail "a draft CV PDF is in dist/"; find dist -iname '*.draft.pdf'
+else
+  pass "no draft CV in dist/"
+fi
+cvlink=$(grep -oE 'href="[^"]*\.pdf"' dist/index.html | head -1 | sed 's/href="//; s/"//')
+if [ -n "$cvlink" ]; then
+  [ -f "dist${cvlink}" ] && pass "Download CV target exists in dist/" || fail "Download CV link points to a missing file: $cvlink"
+else
+  warn "no Download CV link on dist/index.html (hidden until the CV is approved)"
+fi
+refbad=0
+while read -r ref; do
+  path=${ref%%[?#]*}
+  case "$path" in */) target="dist${path}index.html" ;; *) target="dist${path}" ;; esac
+  [ -e "$target" ] || { fail "dist/index.html references a missing file: $ref"; refbad=1; }
+done < <(grep -oE '(href|src)="/[^"]*"' dist/index.html | sed -E 's/^(href|src)="//; s/"$//' | sort -u)
+[ "$refbad" -eq 0 ] && pass "every local reference on dist/index.html resolves"
+# No link to the other two sites from the CV pages (sitemap.xml is generated and not a page).
+if grep -lE '/bisnis' dist/index.html dist/404.html dist/work/*/index.html 2>/dev/null | grep -q .; then
+  fail "a CV page mentions /bisnis"; grep -lE '/bisnis' dist/index.html dist/404.html dist/work/*/index.html
+else
+  pass "no /bisnis reference on the CV pages"
+fi
+# NDA hold: "10M+ users" and "millions of users" stay out until the owner confirms clearance.
+if grep -qE '^[[:space:]]*hidden:[[:space:]]*true' content/site.yaml && grep -rqE '10M(\+|&#43;)|millions of users' dist/index.html dist/work; then
+  fail "10M+ / millions-of-users text reached the CV pages while hidden: true is set"
+else
+  pass "NDA-held user-count claims are not on the CV pages"
+fi
+
 echo
 if [ "$fails" -gt 0 ]; then
   printf '\033[31m%d check(s) failed — do not push.\033[0m\n' "$fails"

@@ -1,0 +1,17 @@
+{{define "services"}}<section id="services">
+  <h2 class="sec-title">{{t "services.title"}}</h2>
+  <div class="services">
+    {{range .Site.Services}}
+    <article class="service">
+      <h3>{{.Title}}</h3>
+      <p>{{.Body}}</p>
+      {{with .Deliverables}}<p class="deliver"><span>Deliverable</span> {{.}}</p>{{end}}
+    </article>
+    {{end}}
+  </div>
+</section>{{end}}
+
+{{define "stack"}}{{with .Site.Stack}}<section id="stack">
+  <h2 class="sec-title">{{t "stack.title"}}</h2>
+  <ul class="tags tags-lg">{{range .}}<li>{{.}}</li>{{end}}</ul>
+</section>{{end}}{{end}}

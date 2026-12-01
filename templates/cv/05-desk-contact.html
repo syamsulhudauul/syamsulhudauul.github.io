@@ -1,0 +1,10 @@
+{{define "closing"}}<section class="cta" id="contact">
+  <h2>{{t "cta.h2"}}</h2>
+  <p class="cta-sub">{{t "cta.p"}}</p>
+  <div class="btn-row">
+    {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "hero.cta.cv"}}</a>{{end}}
+    {{with mailto .Site.Contact}}<a class="btn {{if $.CVHref}}btn-ghost{{else}}btn-primary{{end}}" href="{{.}}">{{t "hero.cta.mail"}}</a>{{end}}
+    {{with waLink .Site.Contact}}<a class="btn" href="{{.}}" rel="noopener">WhatsApp</a>{{end}}
+    {{with .Site.Contact.ChatDemo}}<a class="btn btn-ghost" href="{{.}}" rel="noopener">{{$.Site.Contact.ChatDemoLabel}} &rarr;</a>{{end}}
+  </div>
+</section>{{end}}

@@ -1,0 +1,9 @@
+{{define "topbar"}}<header class="topbar">
+  <a class="mark" href="/">{{.Site.Name}}</a>
+  <nav>
+    <a href="/#work">{{t "nav.work"}}</a>
+    <a href="/#stack">{{t "nav.stack"}}</a>
+    <a href="/#contact">{{t "nav.contact"}}</a>
+    {{with .CVHref}}<a href="{{.}}" class="nav-cta" download>{{t "hero.cta.cv"}}</a>{{end}}
+  </nav>
+</header>{{end}}
