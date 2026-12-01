@@ -1,19 +1,20 @@
 {{define "hero"}}<section class="hero">
-  <div class="hero-grid">
+  <div class="wrap hero-grid">
     <div class="hero-copy">
-      {{if .Site.Available}}<p class="badge"><span class="dot"></span>{{t "hero.status"}}</p>{{end}}
+      <p class="hero-eyebrow">{{t "hero.eyebrow"}}</p>
       <h1>{{t "hero.h1"}}</h1>
       <p class="lede">{{t "hero.lede"}}</p>
+      {{template "proof" .}}
       <div class="btn-row">
-        {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "hero.cta.cv"}}</a>{{end}}
-        <a class="btn {{if .CVHref}}btn-ghost{{else}}btn-primary{{end}}" href="#contact">{{t "hero.cta.primary"}}</a>
-        <a class="btn btn-ghost" href="#work">{{t "hero.cta.work"}}</a>
+        {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "hero.cta.cv"}} <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
+        {{with mailto .Site.Contact}}<a class="btn {{if not $.CVHref}}btn-primary{{end}}" href="{{.}}">{{t "hero.cta.mail"}}</a>{{end}}
       </div>
+      <p class="hero-status">{{t "hero.status"}}</p>
+      <a class="hero-skip" href="#quick">{{t "hero.skip"}} &darr;</a>
     </div>
   </div>
-  {{with .Proof}}
-  <dl class="proof">
-    {{range .}}<div><dt>{{.Value}}</dt><dd>{{.Label}}</dd></div>{{end}}
-  </dl>
-  {{end}}
 </section>{{end}}
+
+{{define "proof"}}{{with .Proof}}<dl class="proof">
+  {{range .}}<div><dt>{{.Value}}</dt><dd>{{.Label}}</dd></div>{{end}}
+</dl>{{end}}{{end}}

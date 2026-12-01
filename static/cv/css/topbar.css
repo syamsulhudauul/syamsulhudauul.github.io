@@ -1,0 +1,17 @@
+/* S0 top bar: 56 px, name, links, Download CV (when approved), LinkedIn. Solid, no glass. */
+.topbar { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.topbar-in { display: flex; align-items: center; gap: var(--s5); min-height: var(--topbar-h); }
+.topbar .mark { font: 800 1.0625rem/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); text-decoration: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+.topbar nav { display: flex; gap: var(--s1); margin-right: auto; }
+.topbar nav a, .topbar .in-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); color: var(--muted); text-decoration: none; font-weight: 500; font-size: .9375rem; border-radius: 999px; }
+.topbar nav a:hover, .topbar .in-link:hover { color: var(--ink); }
+.topbar-end { display: flex; align-items: center; gap: var(--s2); }
+.topbar .btn { min-height: 40px; padding: 0 var(--s4); font-size: .9375rem; }
+
+@media (max-width: 640px) {
+  .topbar-in { flex-wrap: wrap; gap: 0 var(--s3); min-height: 0; padding-top: 2px; }
+  .topbar .mark { min-height: 48px; }
+  .topbar-end { margin-left: auto; }
+  .topbar nav { order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter); overflow-x: auto; scrollbar-width: none; }
+  .topbar nav a { min-height: 40px; white-space: nowrap; }
+}

@@ -1,23 +1,23 @@
-{{define "projects"}}<section id="work">
-  <h2 class="sec-title">{{t "work.title"}}</h2>
-  <p class="sec-sub">{{t "work.sub"}}</p>
-  <div class="cards">
-    {{range .Works}}
-    <a class="card" href="{{.URL}}">
-      <div class="card-top">
-        {{with .Client}}<span class="card-client">{{.}}</span>{{end}}
-        {{with .Period}}<span class="card-period">{{.}}</span>{{end}}
-      </div>
-      <h3>{{.Title}}</h3>
-      <p>{{.Summary}}</p>
-      {{with .Metrics}}
-      <ul class="card-metrics">
-        {{range .}}<li><b>{{.Value}}</b> {{.Label}}</li>{{end}}
-      </ul>
+{{define "projects"}}<section class="section" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="work-head">
+      <h2 class="sec-title" id="work-h">{{t "work.title"}}</h2>
+      <p class="sec-sub">{{t "work.sub"}}</p>
+    </div>
+    <div class="cards">
+      {{range .Works}}
+      <a class="card" href="{{.URL}}">
+        <div class="card-top">
+          {{with .Client}}<span>{{.}}</span>{{end}}
+          {{with .Period}}<span>{{.}}</span>{{end}}
+        </div>
+        <h3>{{.Title}}</h3>
+        <p>{{.Summary}}</p>
+        {{with .Metrics}}<ul class="card-metrics">{{range .}}<li><b>{{.Value}}</b> {{.Label}}</li>{{end}}</ul>{{end}}
+        {{with .Tags}}<ul class="chips">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
+        <span class="card-more">{{t "case.more"}} &rarr;</span>
+      </a>
       {{end}}
-      {{with .Tags}}<ul class="tags">{{range .}}<li>{{.}}</li>{{end}}</ul>{{end}}
-      <span class="card-more">{{t "case.more"}} &rarr;</span>
-    </a>
-    {{end}}
+    </div>
   </div>
 </section>{{end}}

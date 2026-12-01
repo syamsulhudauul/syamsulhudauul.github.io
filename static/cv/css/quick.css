@@ -1,0 +1,23 @@
+/* S2 quick card (#quick): the 30-second read. Plain HTML, no motion except a hover lift. */
+.quick { padding-block: 0 var(--pad-section); }
+.quick-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card); box-shadow: var(--shadow); padding: clamp(20px, 3vw, 32px); display: grid; gap: var(--s4); }
+.kicker { font-weight: 800; font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.quick-line { font: 800 clamp(1.15rem, 1rem + .8vw, 1.5rem)/1.25 var(--font-display); letter-spacing: -0.02em; margin-top: var(--s2); }
+.quick-hiring { color: var(--muted); margin-top: var(--s1); }
+.quick .proof { box-shadow: none; background: var(--bg); }
+.quick-best { display: grid; gap: var(--s2); counter-reset: best; }
+.best-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s3); align-items: start; padding: var(--s2) var(--s3); margin-inline: calc(-1 * var(--s3)); border-radius: 10px; text-decoration: none; color: var(--ink); transition: background-color 150ms, transform 150ms var(--ease-out); }
+.best-row::before { counter-increment: best; content: counter(best); font: 800 .875rem/28px var(--font-display); width: 28px; height: 28px; text-align: center; border-radius: 50%; background: var(--accent-soft); color: var(--accent-deep); }
+.best-row:hover, .best-row:focus-visible { background: var(--bg); transform: translateY(-2px); color: var(--ink); }
+.best-title { display: block; font-weight: 700; line-height: 1.35; }
+.best-meta { display: block; color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+.best-meta b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.best-sum { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--muted); font-size: .9375rem; margin-top: 2px; }
+.best-more { color: var(--accent); font-weight: 600; font-size: .9375rem; }
+.quick-own { color: var(--muted); font-size: .9375rem; }
+.quick-own b { color: var(--ink); }
+.quick-contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+.quick-contact .links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); font-weight: 600; }
+.quick-contact .links a { display: inline-flex; align-items: center; min-height: 44px; }
+.quick h3 { font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: var(--s2); }
+@media (max-width: 560px) { .quick-contact .btn { flex: 1 1 100%; } }

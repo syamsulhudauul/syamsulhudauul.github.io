@@ -1,8 +1,10 @@
 {{define "footer"}}<footer class="foot">
-  <div>&copy; {{.Site.Name}} · {{.Site.Role}}</div>
-  <div class="foot-links">
-    {{with .Site.Contact.GitHub}}<a href="{{.}}" rel="noopener">GitHub</a>{{end}}
-    {{with .Site.Contact.LinkedIn}}<a href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
-    {{with .Site.Contact.Email}}<a href="mailto:{{.}}">{{.}}</a>{{end}}
+  <div class="wrap">
+    <div>{{t "footer"}}</div>
+    <div class="foot-links">
+      {{with .Site.Contact.GitHub}}<a href="{{.}}" rel="noopener">GitHub</a>{{end}}
+      {{with .Site.Contact.LinkedIn}}<a href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
+      {{with .Site.Contact.Email}}<a href="mailto:{{.}}">{{.}}</a>{{end}}
+    </div>
   </div>
 </footer>{{end}}

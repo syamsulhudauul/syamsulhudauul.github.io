@@ -1,4 +1,11 @@
-{{define "stack"}}{{with .Site.Stack}}<section id="stack">
-  <h2 class="sec-title">{{t "stack.title"}}</h2>
-  <ul class="tags tags-lg">{{range .}}<li>{{.}}</li>{{end}}</ul>
-</section>{{end}}{{end}}
+{{define "stack"}}<section class="section" id="stack" aria-labelledby="stack-h">
+  <div class="wrap">
+    <div class="stack-head">
+      <h2 class="sec-title" id="stack-h">{{t "stack.title"}}</h2>
+      <p class="sec-sub">{{t "stack.sub"}}</p>
+    </div>
+    <div class="tiers">
+      {{range .StackGroups}}<div class="tier"><h3>{{.Title}}</h3><ul class="chips">{{range .Items}}<li>{{.}}</li>{{end}}</ul></div>{{end}}
+    </div>
+  </div>
+</section>{{end}}

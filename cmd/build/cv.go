@@ -21,8 +21,14 @@ type cvCopy struct {
 	CVFile     string            `yaml:"cv_file"`
 	Experience []cvRole          `yaml:"experience"`
 	Education  []cvDegree        `yaml:"education"`
+	Stack      []stackGroup      `yaml:"stack_groups"`
 	ID         map[string]string `yaml:"id"`
 	EN         map[string]string `yaml:"en"`
+}
+
+type stackGroup struct {
+	Title string   `yaml:"title"`
+	Items []string `yaml:"items"`
 }
 
 type cvRole struct {
@@ -52,10 +58,12 @@ type cvPage struct {
 	pageData
 	Proof []cvProof
 	// Experience and Education are empty until the owner supplies them; templates render them only then.
-	Experience []cvRole
-	Education  []cvDegree
-	// CVHref is the Download CV target. Empty means the button is not rendered.
+	Experience  []cvRole
+	Education   []cvDegree
+	StackGroups []stackGroup
+	// CVHref is the Download CV target and CVHint its "PDF · 120 KB" label. Empty CVHref means the button is not rendered.
 	CVHref string
+	CVHint string
 }
 
 // renderCV renders the home page (dist/index.html) from content/cv/copy.yaml, content/site.yaml,
@@ -64,6 +72,13 @@ func renderCV(home pageData) error {
 	var c cvCopy
 	if err := readYAML(cvCopyFile, &c); err != nil {
 		return err
+	}
+	site, err := loadSite()
+	if err != nil {
+		return err
+	}
+	if err := sameStack(site.Stack, c.Stack); err != nil {
+		return fmt.Errorf("%s: %w", cvCopyFile, err)
 	}
 	var siteProof struct {
 		Proof []cvProof `yaml:"proof"`
@@ -93,17 +108,25 @@ func renderCV(home pageData) error {
 			return "mailto:" + ct.Email + "?subject=" + urlEncode(c.EN["mail.subject"])
 		},
 		"waLink": funcs()["waLink"],
+		// first returns the first n case studies (the list is already sorted by order).
+		"first": func(n int, ws []Work) []Work {
+			if len(ws) > n {
+				return ws[:n]
+			}
+			return ws
+		},
 	}
 	tmpl, err := template.New("").Funcs(fm).ParseGlob(filepath.Join(cvTmplDir, "*.html"))
 	if err != nil {
 		return fmt.Errorf("parse cv templates: %w", err)
 	}
 
-	page := cvPage{pageData: home, Proof: proof, Experience: c.Experience, Education: c.Education}
+	page := cvPage{pageData: home, Proof: proof, Experience: c.Experience, Education: c.Education, StackGroups: c.Stack}
 	// The CV approval gate: no button until the owner approves and the approved file is in static/.
 	if c.CVApproved && c.CVFile != "" {
-		if _, err := os.Stat(filepath.Join(staticDir, c.CVFile)); err == nil {
+		if fi, err := os.Stat(filepath.Join(staticDir, c.CVFile)); err == nil {
 			page.CVHref = "/static/" + c.CVFile
+			page.CVHint = fmt.Sprintf("PDF · %d KB", (fi.Size()+1023)/1024)
 		}
 	}
 
@@ -121,6 +144,29 @@ func readYAML(path string, v any) error {
 	}
 	if err := yaml.Unmarshal(b, v); err != nil {
 		return fmt.Errorf("%s: %w", path, err)
+	}
+	return nil
+}
+
+// sameStack fails unless the grouped stack holds exactly the items of site.yaml `stack`: the grouping
+// is a layout decision, it must never add or drop a technology.
+func sameStack(flat []string, groups []stackGroup) error {
+	want := map[string]int{}
+	for _, it := range flat {
+		want[it]++
+	}
+	for _, g := range groups {
+		for _, it := range g.Items {
+			if want[it] == 0 {
+				return fmt.Errorf("stack_groups has %q, which is not in site.yaml stack", it)
+			}
+			want[it]--
+		}
+	}
+	for it, n := range want {
+		if n > 0 {
+			return fmt.Errorf("site.yaml stack item %q is in no stack group", it)
+		}
 	}
 	return nil
 }

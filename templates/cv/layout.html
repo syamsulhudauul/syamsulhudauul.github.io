@@ -10,14 +10,23 @@
 <meta property="og:title" content="{{.Title}}">
 <meta property="og:description" content="{{.Desc}}">
 <meta property="og:url" content="{{.URL}}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/static/style.css?v=20261129-artwork">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="/static/cv/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/cv/css/tokens.css">
+<link rel="stylesheet" href="/static/cv/css/base.css">
+<link rel="stylesheet" href="/static/cv/css/topbar.css">
+<link rel="stylesheet" href="/static/cv/css/hero.css">
+<link rel="stylesheet" href="/static/cv/css/quick.css">
+<link rel="stylesheet" href="/static/cv/css/sections.css">
+<link rel="stylesheet" href="/static/cv/css/closing.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⌘</text></svg>">
 </head>
 <body>
+<a class="skip" href="#quick">{{t "skip"}}</a>
 {{template "topbar" .}}
-<main class="portfolio-home">
+<main id="top">
 {{template "hero" .}}
+{{template "quick" .}}
 {{template "projects" .}}
 {{template "stack" .}}
 {{template "closing" .}}

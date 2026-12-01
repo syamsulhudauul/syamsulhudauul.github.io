@@ -1,0 +1,9 @@
+/* S6 closing call to action and S7 footer. */
+.closing { background: var(--surface); border-block: 1px solid var(--line); padding-block: var(--pad-section); margin-top: var(--pad-section); }
+.closing h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; max-width: 22ch; }
+.closing p { color: var(--muted); margin-top: var(--s3); max-width: 60ch; }
+.closing .btn-row { margin-top: var(--s5); }
+.foot { padding-block: var(--s6); color: var(--muted); font-size: .9375rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s3) var(--s5); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 0 var(--s4); }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; }

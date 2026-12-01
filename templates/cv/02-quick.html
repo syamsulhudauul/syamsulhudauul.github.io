@@ -1,0 +1,39 @@
+{{define "quick"}}<section class="quick" id="quick" aria-labelledby="quick-h">
+  <div class="wrap">
+    <div class="quick-card">
+      <div>
+        <h2 class="kicker" id="quick-h">{{t "quick.kicker"}}</h2>
+        <p class="quick-line">{{t "quick.line"}}</p>
+        <p class="quick-hiring">{{t "quick.hiring"}}</p>
+      </div>
+      {{template "proof" .}}
+      <div>
+        <h3>{{t "quick.best"}}</h3>
+        <div class="quick-best">
+          {{range first 3 .Works}}
+          <a class="best-row" href="{{.URL}}">
+            <span>
+              <span class="best-title">{{.Title}}</span>
+              <span class="best-meta">{{with .Client}}{{.}}{{end}}{{with .Metrics}} · {{range $i, $m := .}}{{if $i}} · {{end}}<b>{{$m.Value}}</b> {{$m.Label}}{{end}}{{end}}</span>
+              {{if not .Metrics}}<span class="best-sum">{{.Summary}}</span>{{end}}
+            </span>
+          </a>
+          {{end}}
+        </div>
+      </div>
+      <p class="quick-own"><b>{{t "quick.own"}}</b> {{t "quick.own.1"}} · {{t "quick.own.2"}} · {{t "quick.own.3"}}</p>
+      {{with .Site.Stack}}<div>
+        <h3>{{t "quick.stack"}}</h3>
+        <ul class="chips">{{range .}}<li>{{.}}</li>{{end}}</ul>
+      </div>{{end}}
+      <div class="quick-contact">
+        {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "hero.cta.cv"}} <span class="file-hint">{{$.CVHint}}</span></a>{{end}}
+        <span class="links">
+          {{with mailto .Site.Contact}}<a href="{{.}}">{{t "hero.cta.mail"}}</a>{{end}}
+          {{with .Site.Contact.LinkedIn}}<a href="{{.}}" rel="noopener">LinkedIn</a>{{end}}
+          {{with .Site.Contact.GitHub}}<a href="{{.}}" rel="noopener">GitHub</a>{{end}}
+        </span>
+      </div>
+    </div>
+  </div>
+</section>{{end}}

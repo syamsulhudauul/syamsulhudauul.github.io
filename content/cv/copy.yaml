@@ -15,23 +15,45 @@ education: []
 # Reserved for an Indonesian toggle later (plan 0.3.1). Not planned for v1.
 id: {}
 
+# The stack, regrouped for the shelf and the #stack section (plan 12.5). A layout decision, approved at the
+# static-composite gate. The builder fails if these 13 items are not exactly content/site.yaml `stack`.
+stack_groups:
+  - title: Languages and frameworks
+    items: [Go, Python, TypeScript / Next.js, FastAPI]
+  - title: Data and retrieval
+    items: [PostgreSQL / pgvector, Elasticsearch, Qdrant, LiteLLM, MCP]
+  - title: Platform and ops
+    items: [gRPC, Docker, Kubernetes, Datadog]
+
 en:
+  skip: Skip the desk, read the 30-second version
   nav.work: Work
-  nav.contact: Contact
   nav.stack: Stack
-  hero.status: Open to full-time roles · contract work welcome · remote · GMT+7
+  nav.contact: Contact
+  nav.cv: Download CV
+  nav.linkedin: LinkedIn
+  hero.eyebrow: Syamsul Huda · Applied AI Engineer
   hero.h1: I ship AI systems that survive production traffic.
-  hero.lede: >-
-    Backend and applied-AI engineer. RAG pipelines, LLM agents and the Go services under
-    them, for real traffic, not demos.
+  hero.lede: Backend and applied-AI engineer. RAG pipelines, LLM agents and the Go services under them, for real traffic, not demos.
+  hero.status: Open to full-time roles · contract work welcome · remote · GMT+7
   hero.cta.cv: Download CV (PDF)
   hero.cta.mail: Email Syamsul
-  hero.cta.primary: Get in touch
-  hero.cta.work: View selected work
+  hero.skip: Skip to the 30-second read
+  quick.kicker: 30-second read
+  quick.line: Applied AI Engineer · 8+ years · Go, Python, TypeScript
+  quick.hiring: Open to full-time roles. Contract work is welcome too.
+  quick.best: Best case studies
+  quick.own: "Roles I fit:"
+  quick.own.1: applied AI / LLM engineer (agents, RAG)
+  quick.own.2: Go backend and API engineer
+  quick.own.3: the person who rescues an AI feature that falls over in production
+  quick.stack: Stack
   work.title: Selected work
   work.sub: Real systems, real constraints. Client names withheld where under NDA.
+  case.more: Read the case study
   stack.title: Stack
+  stack.sub: What I reach for.
   cta.h2: Hiring for an AI or backend role?
   cta.p: The CV lists roles, dates and tech. The case studies show how the systems were built and measured. Contract work is welcome too. Email is the fastest way to reach me.
   mail.subject: Role enquiry
-  case.more: Read the case study
+  footer: "© 2026 Syamsul Huda · Applied AI Engineer"

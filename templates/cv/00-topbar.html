@@ -1,9 +1,14 @@
 {{define "topbar"}}<header class="topbar">
-  <a class="mark" href="/">{{.Site.Name}}</a>
-  <nav>
-    <a href="/#work">{{t "nav.work"}}</a>
-    <a href="/#stack">{{t "nav.stack"}}</a>
-    <a href="/#contact">{{t "nav.contact"}}</a>
-    {{with .CVHref}}<a href="{{.}}" class="nav-cta" download>{{t "hero.cta.cv"}}</a>{{end}}
-  </nav>
+  <div class="wrap topbar-in">
+    <a class="mark" href="#top">{{.Site.Name}}</a>
+    <nav aria-label="Sections">
+      <a href="#work">{{t "nav.work"}}</a>
+      <a href="#stack">{{t "nav.stack"}}</a>
+      <a href="#contact">{{t "nav.contact"}}</a>
+    </nav>
+    <div class="topbar-end">
+      {{with .Site.Contact.LinkedIn}}<a class="in-link" href="{{.}}" rel="noopener">{{t "nav.linkedin"}}</a>{{end}}
+      {{with .CVHref}}<a class="btn btn-primary" href="{{.}}" download>{{t "nav.cv"}}</a>{{end}}
+    </div>
+  </div>
 </header>{{end}}

@@ -1,0 +1,38 @@
+/* Tokens: plans/cv/SITE_PLAN.md section 10. Cool paper, one blue accent for action, one warm lamp note. */
+@font-face {
+  font-family: "Figtree";
+  src: url("/static/cv/fonts/figtree-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --line: #d5dce5;
+  --ink: #131c2b;
+  --muted: #4a5568;
+  --accent: #1f5fd1;
+  --accent-deep: #1749a3;
+  --accent-soft: #e6eefb;
+  --lamp: #f0b955;
+  --ok: #1f8f5f;
+  --uul-navy: #3f4863;
+  --zaff: #f3c95f;
+
+  --font-display: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 72px; --s9: 112px;
+  --pad-section: clamp(48px, 7vw, 104px);
+  --gutter: 16px;
+  --radius-card: 14px;
+  --shadow: 0 14px 32px -24px #131c2b;
+
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-inout: cubic-bezier(.45, 0, .55, 1);
+  --dur-tap: 180ms; --dur-card: 400ms;
+
+  --topbar-h: 56px;
+}
