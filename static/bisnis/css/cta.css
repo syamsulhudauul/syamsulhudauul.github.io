@@ -4,8 +4,11 @@
 .cta-uul { display: block; width: min(62%, 210px); }
 .cta-sprite { position: relative; display: block; }
 .cta-sprite img { display: block; width: 100%; height: auto; }
-.cta-point { position: absolute; inset: 0; opacity: 0; transition: opacity 160ms var(--ease-out); }
-.cta-base { transition: opacity 160ms var(--ease-out); }
+.cta-point, .cta-mid { position: absolute; inset: 0; opacity: 0; }
+/* separate renders swap with a quick cut (a dissolve shows two arms), through the bridge frame: idle, point-mid for 90 ms, point */
+.cta-point, .cta-mid, .cta-base { transition: opacity 80ms linear; }
+.cta-cast.is-bridging .cta-mid { opacity: 1; }
+.cta-cast.is-bridging .cta-base { opacity: 0; }
 .cta-cast.is-pointing .cta-point { opacity: 1; }
 .cta-cast.is-pointing .cta-base { opacity: 0; }
 .cta-zaff { position: absolute; right: -4%; bottom: -2%; width: 66%; height: auto; pointer-events: none; }

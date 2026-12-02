@@ -1,5 +1,5 @@
 {
-  "_source": "GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses (VERIFY.md and PROVENANCE.md live in that package). Files come from its uul/ and zaff/ folders. The full sprites and the zaff cheer and idle waist crops were re-encoded from the package PNGs with cwebp (quality 78-89, alpha 90, sharp-yuv, PSNR 39.4 to 45.5 dB against the PNG) to stay under the 14 KB per-pose cap; the other waist crops are the package files unchanged. h is the waist-crop height, fullH the full sprite height (same width). The counter scene places the full sprite with its waist line on the counter edge (the edge slopes on screen, so a flat waist-crop bottom would float) and lets the counter cover the rest. fallback:true marks a state still on a stand-in.",
+  "_source": "GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses; point-mid, cheer (ground), blink and explain come from the Antigravity packages 2026-12-01-uul-zaff-p0 and -p1, copied unchanged (VERIFY.md and PROVENANCE.md live in that package). Files come from its uul/ and zaff/ folders. The full sprites and the zaff cheer and idle waist crops were re-encoded from the package PNGs with cwebp (quality 78-89, alpha 90, sharp-yuv, PSNR 39.4 to 45.5 dB against the PNG) to stay under the 14 KB per-pose cap; the other waist crops are the package files unchanged. h is the waist-crop height, fullH the full sprite height (same width). The counter scene places the full sprite with its waist line on the counter edge (the edge slopes on screen, so a flat waist-crop bottom would float) and lets the counter cover the rest. fallback:true marks a state still on a stand-in.",
   "_package": "googleai-master/2026-12-01-umkm-counter-poses (dist-package/characters)",
   "uul": {
     "idle":   { "src": "/static/art/umkm/uul-idle-waist.webp",   "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-idle.webp",   "fallback": false },
@@ -7,11 +7,14 @@
     "greet":  { "src": "/static/art/umkm/uul-grin-waist.webp",   "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-grin.webp",   "fallback": false, "note": "grin is the waving pose" },
     "worry":  { "src": "/static/art/umkm/uul-worry-waist.webp",  "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-worry.webp",  "fallback": false },
     "relief": { "src": "/static/art/umkm/uul-relief-waist.webp", "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-relief.webp", "fallback": false },
-    "point":  { "src": "/static/art/umkm/uul-point-waist.webp",  "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-point.webp",  "fallback": false, "note": "redone 2026-12-01 (skin dE 3.0), on-model" }
+    "point":  { "src": "/static/art/umkm/uul-point-waist.webp",  "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-point.webp",  "fallback": false, "note": "redone 2026-12-01 (skin dE 3.0), on-model" },
+    "point-mid": { "src": "/static/art/umkm/uul-point-mid-waist.webp", "w": 276, "h": 216, "fullH": 320, "full": "/static/art/umkm/uul-point-mid.webp", "fallback": false, "note": "bridge (class B) between idle and point: held 90 ms, never a resting state" }
   },
   "zaff": {
     "idle":  { "src": "/static/art/umkm/zaff-idle-waist.webp",  "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-idle.webp",  "fallback": false },
     "think": { "src": "/static/art/umkm/zaff-think-waist.webp", "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-think.webp", "fallback": false },
-    "cheer": { "src": "/static/art/umkm/zaff-cheer-waist.webp", "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-cheer.webp", "fallback": false, "note": "anchored on the chin line, not the feet: use the waist crop behind the counter" }
+    "cheer": { "src": "/static/art/umkm/zaff-cheer-ground-waist.webp", "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-cheer-ground.webp", "fallback": false, "note": "zaff-cheer-ground: feet on y=360 and chin on y=130 together, so the feet no longer sit 13 px high" },
+    "blink": { "src": "/static/art/umkm/zaff-blink-waist.webp", "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-blink.webp", "fallback": false, "note": "transparent closed-eye partner of idle (class X, eyes only)" },
+    "explain": { "src": "/static/art/umkm/zaff-explain-waist.webp", "w": 704, "h": 300, "fullH": 384, "full": "/static/art/umkm/zaff-explain.webp", "fallback": false, "note": "grounded, flippers forward; used by the how-it-works step" }
   }
 }

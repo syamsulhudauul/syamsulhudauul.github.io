@@ -117,15 +117,16 @@
   // ---- scene mascots (SVG) --------------------------------------------------------------------------
   const FADE = 140; // ms, inside the 90-160 ms crossfade window of the plan
   const CUT = 80;   // ms, quick opacity swap for pairs whose torsos differ too much to dissolve without ghosting
-  // Only these pairs are close enough renders to crossfade (UUL_ZAFF_ANIMATION_PLAN 5.1); every other swap is a cut.
-  const fadeSafe = (a, b) => (a === 'idle' && b === 'relief') || (a === 'relief' && b === 'idle');
+  // Only these pairs are close enough renders to crossfade (UUL_ZAFF_ANIMATION_PLAN 5.1: class X); every other swap is a cut.
+  // idle and blink are the same render with the eyes closed (class X for both characters).
+  const fadeSafe = (a, b) => (a === 'idle' && (b === 'relief' || b === 'blink')) || (b === 'idle' && (a === 'relief' || a === 'blink'));
   let poses = null;
   const posesReady = fetch('/bisnis/mascot-poses.json').then(r => r.json()).then(j => { poses = j; return j; }).catch(() => null);
 
   // stateFor is pure: inputs in, one pose name per character out.
   function stateFor(who, inp) {
     if (who === 'uul') return inp.pointing ? 'point' : inp.sorted ? 'relief' : inp.chaos > 0 ? 'worry' : 'idle';
-    return inp.sorted ? 'cheer' : inp.book ? 'think' : 'idle';
+    return inp.sorted ? 'cheer' : inp.explaining ? 'explain' : inp.book ? 'think' : 'idle';
   }
   // bind(slot): the slot <g data-slot> already holds the idle image; add one layer per other state on demand.
   function bind(slot, who) {
@@ -165,16 +166,16 @@
       base.style.transitionDuration = dur + 'ms';
       setTimeout(() => { if (current === name) base.style.opacity = '0'; }, dur);
     };
-    // blink: idle only, every 4-6 s while the scene is live
+    // blink: idle only, every 4-6 s while the scene is live (Zaff 5-8 s, so the two never close together)
     const blink = () => {
       clearTimeout(blinkTimer);
       blinkTimer = setTimeout(async () => {
-        if (current === 'idle' && who === 'uul' && motionOK.matches && !document.hidden) {
+        if (current === 'idle' && motionOK.matches && !document.hidden) {
           const img = await ensure('blink');
           if (img) { img.style.transitionDuration = '0ms'; img.style.opacity = '1'; setTimeout(() => { img.style.opacity = '0'; }, 110); }
         }
         blink();
-      }, 4000 + Math.random() * 2000);
+      }, who === 'uul' ? 4000 + Math.random() * 2000 : 5000 + Math.random() * 3000);
     };
     return {
       show,

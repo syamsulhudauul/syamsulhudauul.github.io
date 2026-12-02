@@ -15,8 +15,12 @@
   const btn = document.getElementById('ctaBtn');
   if (cast && Umkm) {
     let seen = false;
-    const point = () => cast.classList.add('is-pointing');
-    // reduced motion: the pointing pose is simply shown, no pulse
+    // idle, then the bridge frame for 90 ms, then point (plan 5.2 class B); reduced motion shows point at once
+    const point = () => {
+      if (!Umkm.motionOK.matches) { cast.classList.add('is-pointing'); return; }
+      cast.classList.add('is-bridging');
+      setTimeout(() => { cast.classList.add('is-pointing'); cast.classList.remove('is-bridging'); }, 90);
+    };
     if (!Umkm.motionOK.matches) point();
     Umkm.onLive((frame, on) => {
       if (frame !== cast || !on || seen) return;
