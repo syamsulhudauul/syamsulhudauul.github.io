@@ -1,7 +1,8 @@
 /* S6 CTA, the pinned phone bar, and the footer. */
 .cta { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); align-items: center; gap: clamp(16px, 4vw, 48px); margin: clamp(40px, 7vw, 96px) 0 24px; padding: clamp(20px, 4vw, 48px); border: 1px solid var(--sage-line); border-radius: 24px 24px 44px 24px; background: linear-gradient(115deg, var(--sage), #f3ecd8); box-shadow: var(--shadow, 0 16px 36px -28px #2e493b); }
-.cta-cast { position: relative; display: flex; align-items: flex-end; justify-content: center; min-height: 220px; }
-.cta-uul { display: block; width: min(62%, 210px); }
+/* Zaff stands to Uul's left on a shared ground line so Uul points unobstructed at the WhatsApp button. */
+.cta-cast { position: relative; display: flex; align-items: flex-end; justify-content: center; gap: clamp(4px, 0.8vw, 10px); min-height: 220px; }
+.cta-uul { display: block; flex: 0 0 auto; width: min(60%, 200px); }
 .cta-sprite { position: relative; display: block; }
 .cta-sprite img { display: block; width: 100%; height: auto; }
 .cta-point, .cta-mid { position: absolute; inset: 0; opacity: 0; }
@@ -11,7 +12,9 @@
 .cta-cast.is-bridging .cta-base { opacity: 0; }
 .cta-cast.is-pointing .cta-point { opacity: 1; }
 .cta-cast.is-pointing .cta-base { opacity: 0; }
-.cta-zaff { position: absolute; right: -4%; bottom: -2%; width: 66%; height: auto; pointer-events: none; }
+/* zaff-idle.webp is 704x384 with wide transparent margins (visible x:237..467, y:44..363); crop to Zaff's frame and align feet with Uul's. */
+.cta-zaff { position: relative; display: block; flex: 0 0 auto; width: clamp(72px, 28%, 94px); aspect-ratio: 234 / 328; overflow: hidden; pointer-events: none; }
+.cta-zaff img { position: absolute; left: calc(-235 / 234 * 100%); top: calc(-42 / 328 * 100%); width: calc(704 / 234 * 100%); max-width: none; height: auto; }
 .cta-copy h2 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.55rem, 3.2vw, 2.15rem); line-height: 1.15; letter-spacing: -.03em; text-wrap: balance; }
 .cta-copy p { margin: 0 0 18px; max-width: 52ch; font-size: 1.0625rem; line-height: 1.6; color: var(--muted); }
 .cta-copy .cta-note { margin: 14px 0 0; font-weight: 700; color: var(--forest); }
@@ -23,16 +26,15 @@
 @media (max-width: 840px) {
   /* Uul points to his right, so on phones he stands in the same row as the button, on its left: the pointing
      arm lands on the button. The copy block dissolves into the grid (display: contents) to make that row. */
-  .cta { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "h h" "p p" "cast btn" "note note"; gap: 12px 14px; align-items: center; }
+  .cta { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "h h" "p p" "cast btn" "note note"; gap: 12px 12px; align-items: center; padding: 20px 16px; }
   .cta-copy { display: contents; }
   .cta-copy h2 { grid-area: h; margin: 0; }
   .cta-copy p:not(.cta-note) { grid-area: p; margin: 0; }
-  .cta-copy .btn { grid-area: btn; align-self: center; text-align: center; justify-content: center; }
+  .cta-copy .btn { grid-area: btn; align-self: center; text-align: center; justify-content: center; padding: 12px 14px; }
   .cta-copy .cta-note { grid-area: note; margin: 4px 0 0; }
-  .cta-cast { grid-area: cast; min-height: 0; width: 118px; justify-content: flex-start; }
-  .cta-uul { width: 100%; }
-  .cta-zaff { left: -22px; right: auto; width: 82%; bottom: -4px; }
-  .cta-uul { position: relative; z-index: 1; }
+  .cta-cast { grid-area: cast; min-height: 0; gap: 4px; justify-content: flex-start; }
+  .cta-zaff { width: clamp(44px, 12vw, 76px); }
+  .cta-uul { width: clamp(92px, 25vw, 160px); }
 }
 .site-foot { padding: 18px 0 32px; text-align: center; font-size: .875rem; color: var(--muted); }
 .site-foot p { margin: 0; }
