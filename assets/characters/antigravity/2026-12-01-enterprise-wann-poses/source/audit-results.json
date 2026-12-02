@@ -1,0 +1,290 @@
+{
+  "gains": {
+    "wann-block": {
+      "body_p1": [
+        1.1212,
+        1.1513,
+        1.1282
+      ],
+      "mint_p1": [
+        1.1166,
+        1.0686,
+        1.087
+      ],
+      "visor_p1": [
+        1.0175,
+        1.0192,
+        0.9821
+      ],
+      "body_p2": [
+        0.9649,
+        0.9682,
+        0.9689
+      ],
+      "mint_p2": [
+        1.0448,
+        1.0462,
+        1.0455
+      ],
+      "visor_p2": [
+        1.0,
+        1.0196,
+        1.0182
+      ]
+    },
+    "wann-approve": {
+      "body_p1": [
+        1.0109,
+        1.0671,
+        1.0476
+      ],
+      "mint_p1": [
+        1.1098,
+        1.1179,
+        1.0989
+      ],
+      "visor_p1": [
+        0.9206,
+        0.9636,
+        0.9322
+      ],
+      "body_p2": [
+        1.0339,
+        1.0581,
+        1.05
+      ],
+      "mint_p2": [
+        0.9537,
+        0.9756,
+        0.9733
+      ],
+      "visor_p2": [
+        1.0161,
+        1.0185,
+        1.0172
+      ]
+    },
+    "wann-rest": {
+      "body_p1": [
+        1.0211,
+        1.0925,
+        1.0682
+      ],
+      "mint_p1": [
+        0.976,
+        1.0253,
+        0.9944
+      ],
+      "visor_p1": [
+        0.9667,
+        1.0,
+        0.9649
+      ],
+      "body_p2": [
+        0.9948,
+        1.0117,
+        1.0057
+      ],
+      "mint_p2": [
+        0.994,
+        1.0102,
+        0.9995
+      ],
+      "visor_p2": [
+        1.0169,
+        1.0392,
+        1.0179
+      ]
+    },
+    "wann-present": {
+      "body_p1": [
+        1.0104,
+        1.08,
+        1.0621
+      ],
+      "mint_p1": [
+        0.9261,
+        0.9854,
+        0.9482
+      ],
+      "visor_p1": [
+        0.9355,
+        0.9815,
+        0.9483
+      ],
+      "body_p2": [
+        1.0003,
+        1.0121,
+        1.0057
+      ],
+      "mint_p2": [
+        0.9888,
+        1.0049,
+        0.9948
+      ],
+      "visor_p2": [
+        1.0164,
+        1.0189,
+        1.0175
+      ]
+    }
+  },
+  "results": [
+    {
+      "sprite": "wann-block",
+      "raw_head": 240.0,
+      "iso_head": 240.0,
+      "base_head": 239.0,
+      "iso_err": 0.42,
+      "visor_w": 141.2,
+      "base_visor_w": 142.0,
+      "visor_err": 0.56,
+      "top_y": 14,
+      "ring_y": 398,
+      "ring_cx": 240.5,
+      "bbox": [
+        81,
+        14,
+        386,
+        399
+      ],
+      "side_margin": 81,
+      "dE": {
+        "body": 1.68,
+        "mint": 6.16,
+        "visor": 2.34
+      },
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.41,
+      "cbcr_std": [
+        1.18,
+        1.81
+      ],
+      "q": 87,
+      "bytes": 16214,
+      "psnr": 47.36,
+      "iou": 0.88,
+      "torso_mad": 26.52,
+      "verify_identity": "# Identity check \u2014 wann-block\n\nFrames compared: 2\n\n| frame | size | subject bbox | aspect | fill | body colour | \u0394E vs first |\n|---|---|---|---|---|---|---|\n| wann-idle.png | 480\u00d7416 | 292\u00d7374 | 0.781 | 0.364 | #A1CCB6 | 0.0 |\n| wann-block.png | 480\u00d7416 | 305\u00d7373 | 0.818 | 0.370 | #B9E1CE | 15.0 |\n\n- Silhouette aspect spread: **4.7%** (DRIFT \u2014 re-roll)\n- Subject placement drift across frames: **13 px** (stable) \u2014 compare shape below, not raw pixels, or the shift shows up as a fake change\n- Palette drift, worst \u0394E: **15.0** (DRIFT \u2014 re-roll)\n- Spec body #F3EFE4 vs frame 1: \u0394E 38.0 (OFF SPEC)\n- Changed pixels: 57103 (y band 0.00\u20131.00 of the subject, face band is 0\u20130.42) \u2014 LEAKS OUTSIDE THE FACE",
+      "failures": []
+    },
+    {
+      "sprite": "wann-approve",
+      "raw_head": 239.2,
+      "iso_head": 239.2,
+      "base_head": 239.0,
+      "iso_err": 0.08,
+      "visor_w": 136.0,
+      "base_visor_w": 142.0,
+      "visor_err": 4.23,
+      "top_y": 14,
+      "ring_y": 398,
+      "ring_cx": 240.5,
+      "bbox": [
+        83,
+        14,
+        386,
+        398
+      ],
+      "side_margin": 83,
+      "dE": {
+        "body": 0.85,
+        "mint": 2.1,
+        "visor": 1.6
+      },
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.41,
+      "cbcr_std": [
+        1.12,
+        1.74
+      ],
+      "q": 88,
+      "bytes": 15746,
+      "psnr": 47.87,
+      "iou": 0.887,
+      "torso_mad": 22.44,
+      "verify_identity": "# Identity check \u2014 wann-approve\n\nFrames compared: 2\n\n| frame | size | subject bbox | aspect | fill | body colour | \u0394E vs first |\n|---|---|---|---|---|---|---|\n| wann-idle.png | 480\u00d7416 | 292\u00d7374 | 0.781 | 0.364 | #A1CCB6 | 0.0 |\n| wann-approve.png | 480\u00d7416 | 303\u00d7375 | 0.808 | 0.372 | #B0D9C6 | 9.5 |\n\n- Silhouette aspect spread: **3.5%** (stable)\n- Subject placement drift across frames: **11 px** (stable) \u2014 compare shape below, not raw pixels, or the shift shows up as a fake change\n- Palette drift, worst \u0394E: **9.5** (DRIFT \u2014 re-roll)\n- Spec body #F3EFE4 vs frame 1: \u0394E 38.0 (OFF SPEC)\n- Changed pixels: 47429 (y band 0.00\u20131.00 of the subject, face band is 0\u20130.42) \u2014 LEAKS OUTSIDE THE FACE",
+      "failures": []
+    },
+    {
+      "sprite": "wann-rest",
+      "raw_head": 240.0,
+      "iso_head": 240.0,
+      "base_head": 239.0,
+      "iso_err": 0.42,
+      "visor_w": 147.0,
+      "base_visor_w": 142.0,
+      "visor_err": 3.52,
+      "top_y": 14,
+      "ring_y": 398,
+      "ring_cx": 240.5,
+      "bbox": [
+        95,
+        14,
+        386,
+        398
+      ],
+      "side_margin": 93,
+      "dE": {
+        "body": 3.33,
+        "mint": 0.71,
+        "visor": 2.28
+      },
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.41,
+      "cbcr_std": [
+        1.13,
+        1.06
+      ],
+      "q": 88,
+      "bytes": 15676,
+      "psnr": 48.18,
+      "iou": 0.959,
+      "torso_mad": 14.68,
+      "verify_identity": "# Identity check \u2014 wann-rest\n\nFrames compared: 2\n\n| frame | size | subject bbox | aspect | fill | body colour | \u0394E vs first |\n|---|---|---|---|---|---|---|\n| wann-idle.png | 480\u00d7416 | 292\u00d7374 | 0.781 | 0.364 | #A1CCB6 | 0.0 |\n| wann-rest.png | 480\u00d7416 | 291\u00d7372 | 0.782 | 0.370 | #A4CEBA | 2.0 |\n\n- Silhouette aspect spread: **0.1%** (stable)\n- Subject placement drift across frames: **1 px** (stable) \u2014 compare shape below, not raw pixels, or the shift shows up as a fake change\n- Palette drift, worst \u0394E: **2.0** (stable)\n- Spec body #F3EFE4 vs frame 1: \u0394E 38.0 (OFF SPEC)\n- Changed pixels: 22432 (y band 0.00\u20131.00 of the subject, face band is 0\u20130.42) \u2014 LEAKS OUTSIDE THE FACE",
+      "failures": []
+    },
+    {
+      "sprite": "wann-present",
+      "raw_head": 239.2,
+      "iso_head": 239.2,
+      "base_head": 239.0,
+      "iso_err": 0.08,
+      "visor_w": 140.89999999999998,
+      "base_visor_w": 142.0,
+      "visor_err": 0.77,
+      "top_y": 14,
+      "ring_y": 398,
+      "ring_cx": 240.5,
+      "bbox": [
+        27,
+        14,
+        452,
+        398
+      ],
+      "side_margin": 27,
+      "dE": {
+        "body": 3.34,
+        "mint": 3.7,
+        "visor": 1.69
+      },
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.41,
+      "cbcr_std": [
+        1.12,
+        1.06
+      ],
+      "q": 86,
+      "bytes": 16264,
+      "psnr": 47.07,
+      "iou": 0.859,
+      "torso_mad": 16.97,
+      "verify_identity": "# Identity check \u2014 wann-present\n\nFrames compared: 2\n\n| frame | size | subject bbox | aspect | fill | body colour | \u0394E vs first |\n|---|---|---|---|---|---|---|\n| wann-idle.png | 480\u00d7416 | 292\u00d7374 | 0.781 | 0.364 | #A1CCB6 | 0.0 |\n| wann-present.png | 480\u00d7416 | 424\u00d7372 | 1.140 | 0.391 | #A4CEB9 | 1.7 |\n\n- Silhouette aspect spread: **46.0%** (DRIFT \u2014 re-roll)\n- Subject placement drift across frames: **66 px** (DRIFT) \u2014 compare shape below, not raw pixels, or the shift shows up as a fake change\n- Palette drift, worst \u0394E: **1.7** (stable)\n- Spec body #F3EFE4 vs frame 1: \u0394E 38.0 (OFF SPEC)\n- Changed pixels: 53417 (y band 0.00\u20131.00 of the subject, face band is 0\u20130.42) \u2014 LEAKS OUTSIDE THE FACE",
+      "failures": []
+    }
+  ]
+}

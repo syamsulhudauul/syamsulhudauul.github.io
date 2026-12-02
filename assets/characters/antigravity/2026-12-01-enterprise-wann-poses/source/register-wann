@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""register-wann — fit a Wann pose onto the 480x416 enterprise canvas.
+
+  register-wann pose.png --name idle --outdir out
+
+Anchor is the bottom centre of the mint hover ring (the robot floats): the ring
+bottom sits at y=398 and the body axis at x=240. Scale is matched to the existing
+`wann-hover-1` sprite by silhouette height, so the head keeps the same apparent
+size across poses and no CSS offset is ever needed.
+"""
+import argparse
+import pathlib
+import sys
+
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+CANVAS = (480, 416)
+AXIS_X = 240
+RING_Y = 398
+REF_HEIGHT = 386.0          # wann-hover-1 silhouette height
+REF_HEAD = None             # filled on first call, reported for VERIFY
+
+
+def silhouette(im):
+    a = np.asarray(im.convert("RGBA"))
+    return ndimage.binary_opening(a[..., 3] > 32, np.ones((3, 3)))
+
+
+def head_width(im):
+    m = silhouette(im)
+    ys, _ = np.where(m)
+    h = ys.max() - ys.min() + 1
+    band = m[ys.min() + int(h * 0.08): ys.min() + int(h * 0.26)]
+    return float(np.percentile(band.sum(1), 80))
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("pose")
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--outdir", default=".")
+    ap.add_argument("--ref-head", type=float, default=0.0,
+                    help="override: scale by head width instead of silhouette height")
+    args = ap.parse_args(argv)
+
+    im = Image.open(args.pose).convert("RGBA")
+    if args.ref_head:
+        s = args.ref_head / head_width(im)
+    else:
+        m = silhouette(im)
+        ys, _ = np.where(m)
+        s = REF_HEIGHT / (ys.max() - ys.min() + 1)
+    im = im.resize((max(1, round(im.width * s)), max(1, round(im.height * s))), Image.LANCZOS)
+
+    m = silhouette(im)
+    ys, xs = np.where(m)
+    cx = (xs.min() + xs.max()) / 2
+    bottom = ys.max()
+    dx = round(AXIS_X - cx)
+    dy = round(RING_Y - bottom)
+
+    canvas = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
+    canvas.alpha_composite(im, (dx, dy))
+
+    out = pathlib.Path(args.outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    canvas.save(out / f"{args.name}.png", optimize=True)
+
+    a = np.asarray(canvas)
+    m2 = a[..., 3] > 32
+    ys2, xs2 = np.where(m2)
+    print(f"{args.name}: head {head_width(canvas):.1f}px, top y {ys2.min()}, "
+          f"ring y {ys2.max()}, x {xs2.min()}..{xs2.max()}, canvas {CANVAS[0]}x{CANVAS[1]}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

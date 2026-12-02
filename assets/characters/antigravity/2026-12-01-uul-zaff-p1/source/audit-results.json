@@ -1,0 +1,938 @@
+{
+  "gains": {
+    "uul-work": {
+      "face": [
+        1.0237,
+        1.0392,
+        1.0413
+      ],
+      "hands_up": [
+        0.8805,
+        0.7709,
+        0.76
+      ],
+      "hands_lo": [
+        0.99,
+        1.0073,
+        1.0481
+      ],
+      "hoodie": [
+        1.0476,
+        1.04,
+        1.0275
+      ]
+    },
+    "uul-point-mid": {
+      "face": [
+        1.0189,
+        1.0392,
+        1.05
+      ],
+      "lhand": [
+        0.9213,
+        0.86,
+        0.86
+      ],
+      "rhand": [
+        1.0474,
+        1.0073,
+        1.0093
+      ],
+      "hoodie": [
+        1.0312,
+        1.0263,
+        1.009
+      ]
+    },
+    "zaff-explain": {
+      "gear": [
+        1.0,
+        1.0317,
+        1.0253
+      ],
+      "belly": [
+        1.0182,
+        1.0343,
+        1.0389
+      ]
+    },
+    "zaff-think-mid": {
+      "gear": [
+        1.0458,
+        1.0773,
+        1.08
+      ],
+      "belly": [
+        1.0561,
+        1.0547,
+        1.06
+      ]
+    }
+  },
+  "blink_meta": {
+    "uul-work-closed": {
+      "eye_boxes": [
+        [
+          91,
+          79,
+          134,
+          108
+        ],
+        [
+          159,
+          79,
+          202,
+          108
+        ]
+      ],
+      "changed_px": 1856,
+      "changed_bbox": [
+        92,
+        79,
+        200,
+        107
+      ],
+      "alpha_identical": true
+    },
+    "uul-point-closed": {
+      "eye_boxes": [
+        [
+          91,
+          79,
+          134,
+          108
+        ],
+        [
+          159,
+          79,
+          202,
+          108
+        ]
+      ],
+      "changed_px": 1855,
+      "changed_bbox": [
+        91,
+        79,
+        200,
+        107
+      ],
+      "alpha_identical": true
+    },
+    "zaff-think-closed": {
+      "eye_boxes": [
+        [
+          293,
+          86,
+          334,
+          125
+        ],
+        [
+          373,
+          86,
+          404,
+          116
+        ]
+      ],
+      "changed_px": 1919,
+      "changed_bbox": [
+        293,
+        86,
+        403,
+        124
+      ],
+      "alpha_identical": true
+    }
+  },
+  "results": [
+    {
+      "sprite": "uul-work",
+      "char": "uul",
+      "waist": false,
+      "head": 148.0,
+      "chroma_head": 148.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.6802721088435382,
+      "chroma_err_target": 0.6802721088435382,
+      "band": [
+        28,
+        83
+      ],
+      "dE": {
+        "skin": 1.121542640341127,
+        "face": 0.9546796992172013,
+        "hands": 1.9862298351588397,
+        "hoodie": 0.7913434461888266
+      },
+      "parent_dE": null,
+      "bbox": [
+        40,
+        4,
+        253,
+        314
+      ],
+      "side_margin": 22,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.6880066905887374,
+        1.8737945423371785
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 89,
+      "bytes": 14078,
+      "psnr": 46.18,
+      "iou": 0.9183936477582157,
+      "face_mad": 23.475997924804688,
+      "torso_mad": 31.802846908569336,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "C",
+      "failures": []
+    },
+    {
+      "sprite": "uul-work-waist",
+      "char": "uul",
+      "waist": true,
+      "head": 148.0,
+      "chroma_head": 148.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.6802721088435382,
+      "chroma_err_target": 0.6802721088435382,
+      "band": [
+        28,
+        83
+      ],
+      "dE": {
+        "skin": 0.47578846714587114,
+        "face": 0.9546796992172013,
+        "hands": 2.990826648890094,
+        "hoodie": 0.7913434461888266
+      },
+      "parent_dE": null,
+      "bbox": [
+        40,
+        4,
+        253,
+        215
+      ],
+      "side_margin": 22,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.6880066905887374,
+        1.8737945423371785
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 89,
+      "bytes": 10368,
+      "psnr": 45.76,
+      "iou": 0.9532891500014471,
+      "face_mad": 23.475997924804688,
+      "torso_mad": 24.9322566986084,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "C",
+      "failures": []
+    },
+    {
+      "sprite": "uul-work-closed",
+      "char": "uul",
+      "waist": false,
+      "head": 148.0,
+      "chroma_head": 148.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.6802721088435382,
+      "chroma_err_target": 0.6802721088435382,
+      "band": [
+        28,
+        83
+      ],
+      "dE": {
+        "skin": 1.1728337852663961,
+        "face": 0.704758821194164,
+        "hands": 1.9862298351588397,
+        "hoodie": 0.7913434461888266
+      },
+      "parent_dE": {
+        "skin": 0.053,
+        "face": 0.345,
+        "hands": 0.0,
+        "hoodie": 0.0
+      },
+      "bbox": [
+        40,
+        4,
+        253,
+        314
+      ],
+      "side_margin": 22,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.6880066905887374,
+        1.8737945423371785
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 89,
+      "bytes": 13818,
+      "psnr": 46.34,
+      "iou": 0.9183936477582157,
+      "face_mad": 25.222932815551758,
+      "torso_mad": 31.802846908569336,
+      "parent_iou": 1.0,
+      "parent_torso_mad": 0.0,
+      "trans_class": "X (vs parent)",
+      "failures": []
+    },
+    {
+      "sprite": "uul-work-closed-waist",
+      "char": "uul",
+      "waist": true,
+      "head": 148.0,
+      "chroma_head": 148.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.6802721088435382,
+      "chroma_err_target": 0.6802721088435382,
+      "band": [
+        28,
+        83
+      ],
+      "dE": {
+        "skin": 0.6816102020721485,
+        "face": 0.704758821194164,
+        "hands": 2.990826648890094,
+        "hoodie": 0.7913434461888266
+      },
+      "parent_dE": {
+        "skin": 0.268,
+        "face": 0.345,
+        "hands": 0.0,
+        "hoodie": 0.0
+      },
+      "bbox": [
+        40,
+        4,
+        253,
+        215
+      ],
+      "side_margin": 22,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.6880066905887374,
+        1.8737945423371785
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 89,
+      "bytes": 10074,
+      "psnr": 45.88,
+      "iou": 0.9532891500014471,
+      "face_mad": 25.222932815551758,
+      "torso_mad": 24.9322566986084,
+      "parent_iou": 1.0,
+      "parent_torso_mad": 0.0,
+      "trans_class": "X (vs parent)",
+      "failures": []
+    },
+    {
+      "sprite": "uul-point-mid",
+      "char": "uul",
+      "waist": false,
+      "head": 147.0,
+      "chroma_head": 147.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.0,
+      "chroma_err_target": 0.0,
+      "band": [
+        29,
+        84
+      ],
+      "dE": {
+        "skin": 0.11960031928608889,
+        "face": 0.7088846865624931,
+        "hands": 1.6102037682362875,
+        "hoodie": 0.7678046707550725
+      },
+      "parent_dE": null,
+      "bbox": [
+        20,
+        4,
+        269,
+        314
+      ],
+      "side_margin": 6,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.5841722670283356,
+        2.062829236022585
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 88,
+      "bytes": 14112,
+      "psnr": 45.84,
+      "iou": 0.9757515362896528,
+      "face_mad": 21.211179733276367,
+      "torso_mad": 9.365004539489746,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "B",
+      "failures": []
+    },
+    {
+      "sprite": "uul-point-mid-waist",
+      "char": "uul",
+      "waist": true,
+      "head": 147.0,
+      "chroma_head": 147.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.0,
+      "chroma_err_target": 0.0,
+      "band": [
+        29,
+        84
+      ],
+      "dE": {
+        "skin": 0.7088846865624931,
+        "face": 0.7088846865624931,
+        "hands": null,
+        "hoodie": 0.7678046707550725
+      },
+      "parent_dE": null,
+      "bbox": [
+        21,
+        4,
+        269,
+        215
+      ],
+      "side_margin": 6,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.5841722670283356,
+        2.062829236022585
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 89,
+      "bytes": 10058,
+      "psnr": 46.18,
+      "iou": 0.9843564069075605,
+      "face_mad": 21.211179733276367,
+      "torso_mad": 7.457986354827881,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "B",
+      "failures": []
+    },
+    {
+      "sprite": "uul-point-closed",
+      "char": "uul",
+      "waist": false,
+      "head": 148.0,
+      "chroma_head": 148.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.6802721088435382,
+      "chroma_err_target": 0.6802721088435382,
+      "band": [
+        30,
+        85
+      ],
+      "dE": {
+        "skin": 0.6482319291353057,
+        "face": 0.8291601008544294,
+        "hands": 3.8188042804212468,
+        "hoodie": 0.5048241372619514
+      },
+      "parent_dE": {
+        "skin": 0.185,
+        "face": 0.292,
+        "hands": 0.0,
+        "hoodie": 0.0
+      },
+      "bbox": [
+        22,
+        5,
+        269,
+        314
+      ],
+      "side_margin": 6,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.753039588985991,
+        2.2807415319506803
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 89,
+      "bytes": 13474,
+      "psnr": 46.48,
+      "iou": 0.9234690743811805,
+      "face_mad": 13.855877876281738,
+      "torso_mad": 16.83306312561035,
+      "parent_iou": 1.0,
+      "parent_torso_mad": 0.0,
+      "trans_class": "X (vs parent)",
+      "failures": []
+    },
+    {
+      "sprite": "uul-point-closed-waist",
+      "char": "uul",
+      "waist": true,
+      "head": 148.0,
+      "chroma_head": 148.0,
+      "base_head": 147.0,
+      "base_chroma_head": 147.0,
+      "head_err_idle": 0.6802721088435382,
+      "chroma_err_target": 0.6802721088435382,
+      "band": [
+        30,
+        85
+      ],
+      "dE": {
+        "skin": 1.381956177213067,
+        "face": 0.8291601008544294,
+        "hands": 6.846725251447969,
+        "hoodie": 0.5048241372619514
+      },
+      "parent_dE": {
+        "skin": 0.135,
+        "face": 0.292,
+        "hands": 0.0,
+        "hoodie": 0.0
+      },
+      "bbox": [
+        23,
+        5,
+        269,
+        215
+      ],
+      "side_margin": 6,
+      "nose_y": null,
+      "base_nose_y": null,
+      "rp_chin": null,
+      "base_rp_chin": null,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 2.0,
+      "cbcr_std": [
+        2.753039588985991,
+        2.2807415319506803
+      ],
+      "base_cbcr_std": [
+        2.7752558948162602,
+        2.02153665925529
+      ],
+      "q": 89,
+      "bytes": 9848,
+      "psnr": 46.07,
+      "iou": 0.9342325238729421,
+      "face_mad": 13.855877876281738,
+      "torso_mad": 20.410261154174805,
+      "parent_iou": 1.0,
+      "parent_torso_mad": 0.0,
+      "trans_class": "X (vs parent)",
+      "failures": []
+    },
+    {
+      "sprite": "zaff-explain",
+      "char": "zaff",
+      "waist": false,
+      "head": 163.0,
+      "chroma_head": 146.0,
+      "base_head": 164.0,
+      "base_chroma_head": 145.0,
+      "head_err_idle": 0.6097560975609762,
+      "chroma_err_target": 1.1080332409972193,
+      "band": [
+        73,
+        128
+      ],
+      "dE": {
+        "body": 3.773541590471079,
+        "belly": 1.4721574662825174,
+        "gear": 0.5624559474102477
+      },
+      "parent_dE": null,
+      "bbox": [
+        241,
+        48,
+        461,
+        360
+      ],
+      "side_margin": 241,
+      "nose_y": 133.0,
+      "base_nose_y": 132.0,
+      "rp_chin": 140,
+      "base_rp_chin": 139,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 1.4142135623730951,
+      "cbcr_std": [
+        9.755220013540155,
+        9.751257275319148
+      ],
+      "base_cbcr_std": [
+        9.82844795194157,
+        10.816413837861818
+      ],
+      "q": 89,
+      "bytes": 12120,
+      "psnr": 50.97,
+      "iou": 0.9654820141058132,
+      "face_mad": 10.748457908630371,
+      "torso_mad": 15.549654006958008,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "C",
+      "failures": []
+    },
+    {
+      "sprite": "zaff-explain-waist",
+      "char": "zaff",
+      "waist": true,
+      "head": 163.0,
+      "chroma_head": 146.0,
+      "base_head": 164.0,
+      "base_chroma_head": 145.0,
+      "head_err_idle": 0.6097560975609762,
+      "chroma_err_target": 1.1080332409972193,
+      "band": [
+        73,
+        128
+      ],
+      "dE": {
+        "body": 3.773541590471079,
+        "belly": 1.4721574662825174,
+        "gear": 0.5624559474102477
+      },
+      "parent_dE": null,
+      "bbox": [
+        241,
+        48,
+        461,
+        299
+      ],
+      "side_margin": 241,
+      "nose_y": 133.0,
+      "base_nose_y": 132.0,
+      "rp_chin": 140,
+      "base_rp_chin": 139,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 1.4142135623730951,
+      "cbcr_std": [
+        9.755220013540155,
+        9.751257275319148
+      ],
+      "base_cbcr_std": [
+        9.82844795194157,
+        10.816413837861818
+      ],
+      "q": 89,
+      "bytes": 9726,
+      "psnr": 50.79,
+      "iou": 0.960938949712377,
+      "face_mad": 10.748457908630371,
+      "torso_mad": 16.77674674987793,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "C",
+      "failures": []
+    },
+    {
+      "sprite": "zaff-think-mid",
+      "char": "zaff",
+      "waist": false,
+      "head": 163.0,
+      "chroma_head": 144.8,
+      "base_head": 164.0,
+      "base_chroma_head": 145.0,
+      "head_err_idle": 0.6097560975609762,
+      "chroma_err_target": 0.27700831024930483,
+      "band": [
+        73,
+        129
+      ],
+      "dE": {
+        "body": 1.9893969429719707,
+        "belly": 3.672869165170628,
+        "gear": 1.1180374977658227
+      },
+      "parent_dE": null,
+      "bbox": [
+        261,
+        49,
+        464,
+        360
+      ],
+      "side_margin": 239,
+      "nose_y": 134.0,
+      "base_nose_y": 132.0,
+      "rp_chin": 141,
+      "base_rp_chin": 139,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 1.4142135623730951,
+      "cbcr_std": [
+        10.314537494041879,
+        10.871854785884114
+      ],
+      "base_cbcr_std": [
+        9.82844795194157,
+        10.816413837861818
+      ],
+      "q": 89,
+      "bytes": 12172,
+      "psnr": 51.04,
+      "iou": 0.9436451792385343,
+      "face_mad": 13.154876708984375,
+      "torso_mad": 11.62648868560791,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "B",
+      "failures": []
+    },
+    {
+      "sprite": "zaff-think-mid-waist",
+      "char": "zaff",
+      "waist": true,
+      "head": 163.0,
+      "chroma_head": 144.8,
+      "base_head": 164.0,
+      "base_chroma_head": 145.0,
+      "head_err_idle": 0.6097560975609762,
+      "chroma_err_target": 0.27700831024930483,
+      "band": [
+        73,
+        129
+      ],
+      "dE": {
+        "body": 1.9893969429719707,
+        "belly": 3.672869165170628,
+        "gear": 1.1180374977658227
+      },
+      "parent_dE": null,
+      "bbox": [
+        261,
+        49,
+        464,
+        299
+      ],
+      "side_margin": 239,
+      "nose_y": 134.0,
+      "base_nose_y": 132.0,
+      "rp_chin": 141,
+      "base_rp_chin": 139,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 1.4142135623730951,
+      "cbcr_std": [
+        10.314537494041879,
+        10.871854785884114
+      ],
+      "base_cbcr_std": [
+        9.82844795194157,
+        10.816413837861818
+      ],
+      "q": 89,
+      "bytes": 9844,
+      "psnr": 50.9,
+      "iou": 0.9354633939906898,
+      "face_mad": 13.154876708984375,
+      "torso_mad": 14.27748966217041,
+      "parent_iou": null,
+      "parent_torso_mad": null,
+      "trans_class": "B",
+      "failures": []
+    },
+    {
+      "sprite": "zaff-think-closed",
+      "char": "zaff",
+      "waist": false,
+      "head": 164.0,
+      "chroma_head": 160.0,
+      "base_head": 164.0,
+      "base_chroma_head": 145.0,
+      "head_err_idle": 0.0,
+      "chroma_err_target": 0.0,
+      "band": [
+        59,
+        117
+      ],
+      "dE": {
+        "body": 9.988181028936413,
+        "belly": null,
+        "gear": 2.8527064261626296
+      },
+      "parent_dE": {
+        "body": 0.0,
+        "gear": 0.0
+      },
+      "bbox": [
+        257,
+        34,
+        446,
+        357
+      ],
+      "side_margin": 257,
+      "nose_y": 119.0,
+      "base_nose_y": 132.0,
+      "rp_chin": 130,
+      "base_rp_chin": 139,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 1.4142135623730951,
+      "cbcr_std": [
+        12.06549949475554,
+        9.625024705737514
+      ],
+      "base_cbcr_std": [
+        9.82844795194157,
+        10.816413837861818
+      ],
+      "q": 89,
+      "bytes": 12222,
+      "psnr": 51.13,
+      "iou": 0.8748958570021965,
+      "face_mad": 34.187068939208984,
+      "torso_mad": 22.882312774658203,
+      "parent_iou": 1.0,
+      "parent_torso_mad": 0.0,
+      "trans_class": "X (vs parent)",
+      "failures": []
+    },
+    {
+      "sprite": "zaff-think-closed-waist",
+      "char": "zaff",
+      "waist": true,
+      "head": 164.0,
+      "chroma_head": 160.0,
+      "base_head": 164.0,
+      "base_chroma_head": 145.0,
+      "head_err_idle": 0.0,
+      "chroma_err_target": 0.0,
+      "band": [
+        59,
+        117
+      ],
+      "dE": {
+        "body": 9.988181028936413,
+        "belly": null,
+        "gear": 2.8527064261626296
+      },
+      "parent_dE": {
+        "body": 0.0,
+        "gear": 0.0
+      },
+      "bbox": [
+        257,
+        34,
+        446,
+        299
+      ],
+      "side_margin": 257,
+      "nose_y": 119.0,
+      "base_nose_y": 132.0,
+      "rp_chin": 130,
+      "base_rp_chin": 139,
+      "pink_png": 0,
+      "pink_webp": 0,
+      "edge_w": 1.4142135623730951,
+      "base_edge_w": 1.4142135623730951,
+      "cbcr_std": [
+        12.06549949475554,
+        9.625024705737514
+      ],
+      "base_cbcr_std": [
+        9.82844795194157,
+        10.816413837861818
+      ],
+      "q": 89,
+      "bytes": 9860,
+      "psnr": 50.93,
+      "iou": 0.8675076758777199,
+      "face_mad": 34.187068939208984,
+      "torso_mad": 25.008480072021484,
+      "parent_iou": 1.0,
+      "parent_torso_mad": 0.0,
+      "trans_class": "X (vs parent)",
+      "failures": []
+    }
+  ]
+}
