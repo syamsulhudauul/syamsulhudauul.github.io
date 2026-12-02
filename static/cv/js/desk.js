@@ -73,7 +73,9 @@
       st = M.enter(st, n);
       const d = render();
       if (n === before) return;
-      if (d.uul !== 'idle') ctl.hold('uul', d.uul, d.uulMaxMs, d.uul === 'point' ? 'uul.point' : 'uul.present');
+      // work is ambient (no timer, no line) and ends the previous beat's hold; present and point are held, then return to idle
+      if (d.uul === 'work') ctl.rest('uul', 'work');
+      else { ctl.rest('uul', 'idle', false); if (d.uul !== 'idle') ctl.hold('uul', d.uul, d.uulMaxMs, d.uul === 'point' ? 'uul.point' : 'uul.present'); }
       if (n === 3 && !hadPhone && !ringed && CV.motionOK.matches && phoneBody) {
         ringed = true; phoneBody.classList.add('ring'); setTimeout(() => phoneBody.classList.remove('ring'), 500);
       }
@@ -96,6 +98,16 @@
     beatsEl.addEventListener('pointerover', e => { const c = e.target.closest('[data-tile],[data-board]'); if (c) hover(c.dataset.tile != null ? { tile: +c.dataset.tile } : { board: +c.dataset.board }); });
     beatsEl.addEventListener('focusin', e => { const c = e.target.closest('[data-tile],[data-board]'); if (c) hover(c.dataset.tile != null ? { tile: +c.dataset.tile } : { board: +c.dataset.board }); });
     ['pointerout', 'focusout'].forEach(ev => beatsEl.addEventListener(ev, e => { if (!e.relatedTarget || !beatsEl.contains(e.relatedTarget) || !e.relatedTarget.closest('[data-tile],[data-board]')) hover({}); }));
+
+    // contact: Uul listens while the Email button has focus or hover (there is no text field on this page)
+    const mail = beatsEl.querySelector('[data-cta="mail"]');
+    if (mail) {
+      const listen = on => { if (st.beat === 3 && !CV.reduced.matches) ctl.listen(on); };
+      mail.addEventListener('focus', () => listen(true));
+      mail.addEventListener('blur', () => listen(false));
+      mail.addEventListener('pointerenter', () => listen(true));
+      mail.addEventListener('pointerleave', () => { if (document.activeElement !== mail) listen(false); });
+    }
 
     // desktop: the beat under the centre line of the window is the current one
     const articles = [...beatsEl.querySelectorAll('[data-beat]')];

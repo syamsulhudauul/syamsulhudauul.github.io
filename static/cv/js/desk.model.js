@@ -3,6 +3,7 @@
 //   assembled: { monitor, shelf, phone }, monotonic: entering beat n assembles every prop up to n and nothing
 //              is ever taken apart again, so scrolling back up is stable
 //   hover:     tile (a case card) and board (a stack tier), both null when nothing is hovered or focused
+// uul: present on beat 1, work (ambient, no timer) on beat 2, point on beat 3. zaff: think on a case card, explain on a stack tier.
 // Reduced motion or no motion: everything is assembled from the start and the mascots stay on idle.
 (function (root) {
   'use strict';
@@ -24,9 +25,9 @@
   function derive(state) {
     const calm = state.reduced;
     return {
-      uul: calm ? 'idle' : state.beat === 1 ? 'present' : state.beat === 3 ? 'point' : 'idle',
+      uul: calm ? 'idle' : state.beat === 1 ? 'present' : state.beat === 3 ? 'point' : state.beat === 2 ? 'work' : 'idle',
       uulMaxMs: state.beat === 3 ? 8000 : 6000,
-      zaff: !calm && state.beat === 1 && state.tile != null ? 'think' : 'idle',
+      zaff: calm ? 'idle' : state.beat === 1 && state.tile != null ? 'think' : state.beat === 2 && state.board != null ? 'explain' : 'idle',
       props: Object.assign({}, state.assembled),
       tile: state.beat >= 1 ? state.tile : null,
       board: state.beat >= 2 ? state.board : null,

@@ -289,7 +289,11 @@ func deskPosesJSON() (template.JS, error) {
 	}
 	_ = poses
 	sort.Strings(left)
-	fmt.Printf("cv mascot poses still on a fallback: %s\n", strings.Join(left, ", "))
+	if len(left) == 0 {
+		fmt.Println("cv mascot poses: every state uses a real pose")
+	} else {
+		fmt.Printf("cv mascot poses still on a fallback: %s\n", strings.Join(left, ", "))
+	}
 	j, err := json.Marshal(out)
 	return template.JS(j), err
 }

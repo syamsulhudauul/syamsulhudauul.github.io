@@ -1,5 +1,5 @@
 {
-  "_source": "Existing poses copied from static/art/umkm (GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses) and static/art/seq. No cross-reference between sites. fallback:true marks a state still on a stand-in; the builder prints those. h is the image height as a multiple of the idle image height (wave frames are full sprites, 320/216, and the desk covers what hangs below the crop).",
+  "_source": "Existing poses copied from static/art/umkm (GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses) and static/art/seq. The Antigravity P0 and P1 waist crops (assets/characters/antigravity/2026-12-01-uul-zaff-p0 and -p1) are copied unchanged: uul present, listen, listen-closed, work, work-closed, point-mid; zaff cheer (ground), blink, explain, think-mid, think-closed. No cross-reference between sites. fallback:true marks a state still on a stand-in (none left); the builder prints those. h is the image height as a multiple of the idle image height (wave frames are full sprites, 320/216, and the desk covers what hangs below the crop). Transition class (plan 5.2): X crossfade only between a pose and its own eyes-closed partner and for idle/relief; B bridge frames point-mid and think-mid (held 90 ms between idle and point, idle and think); every other pair is a quick cut.",
   "uul": {
     "idle":    { "src": "/static/cv/art/uul-idle-waist.webp",   "fallback": false },
     "blink":   { "src": "/static/cv/art/uul-closed-waist.webp", "fallback": false },
@@ -8,12 +8,20 @@
     "wave2":   { "src": "/static/cv/art/uul-wave-up.webp",      "h": 1.4815, "fallback": false },
     "relief":  { "src": "/static/cv/art/uul-relief-waist.webp", "fallback": false },
     "point":   { "src": "/static/cv/art/uul-point-waist.webp",  "fallback": false },
-    "present": { "use": "idle", "tilt": 2, "fallback": true, "note": "P0 uul-present not rendered yet: idle with a 2 degree tilt toward the monitor (viewer's right)" }
+    "point-mid": { "src": "/static/cv/art/uul-point-mid-waist.webp", "fallback": false, "note": "bridge (class B) idle to point, never a resting state" },
+    "present": { "src": "/static/cv/art/uul-present-waist.webp", "fallback": false, "note": "open palm toward the viewer's right (the monitor), never mirrored" },
+    "listen":  { "src": "/static/cv/art/uul-listen-waist.webp", "fallback": false, "note": "attentive, shown while the Email button has focus or hover" },
+    "listen-closed": { "src": "/static/cv/art/uul-listen-closed-waist.webp", "fallback": false, "note": "blink partner of listen" },
+    "work":    { "src": "/static/cv/art/uul-work-waist.webp", "fallback": false, "note": "ambient at the desk while the stack is read" },
+    "work-closed": { "src": "/static/cv/art/uul-work-closed-waist.webp", "fallback": false, "note": "blink partner of work" }
   },
   "zaff": {
     "idle":  { "src": "/static/cv/art/zaff-idle-waist.webp",  "fallback": false },
+    "blink": { "src": "/static/cv/art/zaff-blink-waist.webp", "fallback": false },
     "think": { "src": "/static/cv/art/zaff-think-waist.webp", "fallback": false },
-    "cheer": { "src": "/static/cv/art/zaff-cheer-waist.webp", "fallback": true, "note": "stand-in until zaff-cheer-ground exists; the desk return hides the feet" },
-    "blink": { "use": "idle", "fallback": true, "note": "P0 zaff-blink not rendered yet: Zaff breathes but does not blink" }
+    "think-mid": { "src": "/static/cv/art/zaff-think-mid-waist.webp", "fallback": false, "note": "bridge (class B) idle to think" },
+    "think-closed": { "src": "/static/cv/art/zaff-think-closed-waist.webp", "fallback": false, "note": "blink partner of think" },
+    "explain": { "src": "/static/cv/art/zaff-explain-waist.webp", "fallback": false, "note": "one line about a step: shown while a stack tier is focused" },
+    "cheer": { "src": "/static/cv/art/zaff-cheer-ground-waist.webp", "fallback": false, "note": "zaff-cheer-ground: feet and chin on the idle anchors" }
   }
 }

@@ -1,12 +1,18 @@
 // Pose state machine for Uul and Zaff on the CV desk (plan 8). Poses are separate registered renders, so they
 // are swapped with opacity only: a 140 ms dissolve for the two close pairs (idle and closed, idle and relief),
 // an 80 ms cut for every other pair. A scene is a .stage element holding the desk SVG with two <g data-slot>.
-// Names: Uul idle, blink, greet, wave1, wave2, relief, point, present; Zaff idle, think, cheer, blink.
+// Names: Uul idle, blink, greet, wave1, wave2, relief, point, present, listen, work; Zaff idle, blink, think, explain, cheer.
+// Bridge frames (point-mid, think-mid) hold 90 ms between idle and point or think; eyes-closed partners
+// (listen-closed, work-closed, think-closed) take a blink while their pose is held.
 (() => {
   'use strict';
   const CV = window.CV;
   const FADE = 140, CUT = 80;
   const fadeSafe = (a, b) => (a === 'idle' && (b === 'relief' || b === 'blink')) || (b === 'idle' && (a === 'relief' || a === 'blink'));
+  const BRIDGE = { uul: { 'idle>point': 'point-mid', 'point>idle': 'point-mid' }, zaff: { 'idle>think': 'think-mid', 'think>idle': 'think-mid' } };
+  const BRIDGE_MS = 90;
+  // the eyes-closed render of each held pose, same body and alpha, so the blink is an opacity flick
+  const CLOSED = { uul: { idle: 'blink', listen: 'listen-closed', work: 'work-closed' }, zaff: { idle: 'blink', think: 'think-closed' } };
   const SESSION = 'cv-greeted';
 
   CV.mascot = { bind };
@@ -27,7 +33,7 @@
     ['uul', 'zaff'].forEach(name => {
       const slot = svg.querySelector(`[data-slot="${name}"]`);
       const base = slot.querySelector('image[data-pose="idle"]');
-      const w = { name, slot, base, layers: { idle: base }, current: 'idle', tilt: 0, timer: 0, blinkTimer: 0 };
+      const w = { name, slot, base, layers: { idle: base }, current: 'idle', rest: 'idle', hop: false, want: null, tilt: 0, timer: 0, blinkTimer: 0 };
       who[name] = w;
     });
 
@@ -50,13 +56,25 @@
     }
     const setTilt = (w, deg) => { w.tilt = deg; w.slot.style.setProperty('--tilt', deg + 'deg'); };
 
-    // show(name, pose): the pose is one of the state names; a fallback state maps to its stand-in (idle plus a tilt)
+    // show(name, pose): the pose is one of the state names; a fallback state maps to its stand-in (idle plus a tilt).
+    // idle to point and idle to think go through a bridge frame for 90 ms; a request that arrives meanwhile lands after it.
     function show(name, pose) {
       const w = who[name];
       const def = defOf(name, pose);
       if (!def) return;
       const real = def.use || pose;
       setTilt(w, def.tilt && CV.motionOK.matches ? def.tilt : 0);
+      if (w.hop) { w.want = real; return; }
+      const mid = CV.motionOK.matches && BRIDGE[name][`${w.current}>${real}`];
+      if (mid && layer(w, mid)) {
+        w.hop = true; w.want = real;
+        swap(w, mid);
+        setTimeout(() => { w.hop = false; swap(w, w.want); }, BRIDGE_MS);
+        return;
+      }
+      swap(w, real);
+    }
+    function swap(w, real) {
       if (real === w.current) return;
       const img = layer(w, real);
       if (!img) return;
@@ -75,13 +93,29 @@
       setTimeout(() => { if (w.current === real) w.base.style.opacity = '0'; }, dur);
     }
 
-    // hold(name, pose, ms): show a pose, then return to idle (a newer hold replaces an older one)
+    // hold(name, pose, ms): show a pose, then return to the resting pose (a newer hold replaces an older one)
     function hold(name, pose, ms, line) {
       const w = who[name];
       clearTimeout(w.timer);
       show(name, pose);
       if (line) say(name, line);
-      w.timer = setTimeout(() => show(name, 'idle'), ms);
+      w.timer = setTimeout(() => show(name, w.rest), ms);
+    }
+    // rest(name, pose, apply): the pose a character settles into between holds (idle, or Uul's ambient work at the
+    // desk). apply shows it now and ends any hold left over from an earlier beat; without it only the target changes.
+    function rest(name, pose, apply = true) {
+      const w = who[name];
+      w.rest = pose;
+      if (!apply || w.busy) return;
+      clearTimeout(w.timer);
+      show(name, pose);
+    }
+    // listen(on): Uul attends while the Email button has focus or hover; pointing wins, so it never cuts a point short
+    function listen(on) {
+      const w = who.uul;
+      if (!live || w.busy || (w.current === 'point' && on)) return;
+      clearTimeout(w.timer);
+      show('uul', on ? 'listen' : w.rest);
     }
 
     function say(name, key) {
@@ -93,24 +127,29 @@
       bubble.__t = setTimeout(() => { bubble.textContent = ''; bubble.hidden = true; }, 7000);
     }
 
-    // breath and blink run only while the scene is live (CSS on .is-live handles the breath)
-    function blink() {
-      clearTimeout(who.uul.blinkTimer);
-      who.uul.blinkTimer = setTimeout(() => {
-        const w = who.uul;
-        if (w.current === 'idle' && CV.motionOK.matches && !document.hidden && !who.uul.busy) {
-          const img = layer(w, 'blink');
-          if (img) { img.style.transitionDuration = '0ms'; img.style.opacity = '1'; setTimeout(() => { img.style.opacity = '0'; }, 110); }
+    // breath and blink run only while the scene is live (CSS on .is-live handles the breath). Each character closes
+    // its eyes in any pose that has a closed partner; Zaff is on a slower, offset clock so the two never blink together.
+    function blink(w) {
+      clearTimeout(w.blinkTimer);
+      w.blinkTimer = setTimeout(() => {
+        const partner = CLOSED[w.name][w.current];
+        if (partner && !w.hop && CV.motionOK.matches && !document.hidden && !w.busy) {
+          const img = layer(w, partner);
+          if (img) {
+            img.style.transitionDuration = '0ms'; img.style.opacity = '1';
+            w.slot.append(img); // closed partner paints above whatever is showing
+            setTimeout(() => { img.style.opacity = '0'; }, 110);
+          }
         }
-        blink();
-      }, 4000 + Math.random() * 2000);
+        blink(w);
+      }, w.name === 'uul' ? 4000 + Math.random() * 2000 : 5500 + Math.random() * 3000);
     }
     let live = false;
     function setLive(on) {
       live = on;
       stage.classList.toggle('is-live', on && CV.motionOK.matches);
-      clearTimeout(who.uul.blinkTimer);
-      if (on) { blink(); if (greet) maybeGreet(); }
+      Object.values(who).forEach(w => clearTimeout(w.blinkTimer));
+      if (on) { Object.values(who).forEach(blink); if (greet) maybeGreet(); Object.values(who).forEach(w => { if (!w.busy && w.rest !== 'idle') show(w.name, w.rest); }); }
       else { Object.values(who).forEach(w => { clearTimeout(w.timer); show(w.name, 'idle'); }); }
     }
 
@@ -149,7 +188,7 @@
       }, 200);
     }
 
-    const ctl = { stage, who, show, hold, say, react, setLive, get live() { return live; } };
+    const ctl = { stage, who, show, hold, rest, listen, say, react, setLive, get live() { return live; } };
     return ctl;
   }
 })();
