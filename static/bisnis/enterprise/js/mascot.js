@@ -1,7 +1,7 @@
 // Pose-sprite machine for /bisnis/enterprise/ (forked idea, own file: nothing shared with the other sites).
 // Every sprite has an always-opaque base (idle) and two overlays that crossfade, so a swap never shows a gap.
-// States with no real art yet (fallback:true in mascot-poses.json) stay on idle and are acted with small CSS
-// moves instead (block: a palm bar and a lean; approve: a nod; rest: a settle). Calm: no overshoot, no loops
+// A state with no real art (fallback:true in mascot-poses.json) stays on idle; every Wann pose has art now
+// except inspect, which is a CPU composite served as a real file. Calm: no overshoot, no loops
 // beyond the CSS float and an occasional blink; everything pauses offscreen, when the tab is hidden, and
 // under prefers-reduced-motion (still pose, static bubbles).
 (() => {
@@ -57,7 +57,7 @@
     const i = new Image(); i.src = d.src;
   });
   // only the poses a stage can ask for, and only when it is near: the hero wave, the stage gestures, the blink at idle
-  const NEEDS = { hero: ['greet-1', 'greet-2'], sys: ['point', 'inspect', 'hold'], contact: ['hold'] };
+  const NEEDS = { hero: ['greet-1', 'greet-2'], sys: ['point', 'inspect', 'hold', 'block', 'approve'], contact: ['hold', 'rest'] };
   const stageOf = el => (el.closest('.hero-stage') ? 'hero' : el.closest('.sys-stage') ? 'sys' : 'contact');
 
   // visibility: a stage is live when at least 20% shows; loops and timers stop otherwise
@@ -69,7 +69,7 @@
   const near = new IntersectionObserver(es => es.forEach(e => {
     const sp = sprites.get(e.target);
     if (e.isIntersecting && sp.who === 'wann') warm('wann', NEEDS[stageOf(e.target)] || []);
-    if (e.isIntersecting && sp.who === 'zaff') warm('zaff', ['cheer']);
+    if (e.isIntersecting && sp.who === 'zaff') warm('zaff', ['cheer', 'blink']);
     if (e.isIntersecting && sp.who === 'uul') warm('uul', ['relief', 'blink']);
   }), { rootMargin: '200px 0px' });
   sprites.forEach((_, el) => { live.observe(el); near.observe(el); });

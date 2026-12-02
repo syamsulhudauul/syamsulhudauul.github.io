@@ -10,12 +10,6 @@
 .wann img { display: block; width: 100%; height: auto; }
 .wann .over, .uul .over, .zaff .over { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 80ms var(--ease-out); }
 .wann .over.on, .uul .over.on, .zaff .over.on { opacity: 1; }
-.wann .palm { position: absolute; right: 17%; top: 44%; width: 7%; height: 14%; border-radius: 40% 40% 30% 30%; background: var(--cream-ink); border: 1px solid rgba(23, 56, 43, .35); opacity: 0; transition: opacity 140ms var(--ease-out); }
-/* stand-in states for poses with no art yet: small, eased, no overshoot */
-.wann[data-pose="block"] .sprite { transform: translateY(4.3%) rotate(-2deg); }
-.wann[data-pose="block"] .palm { opacity: 1; }
-.wann[data-pose="approve"] .sprite { transform: translateY(4.3%) rotate(2deg); }
-.wann[data-pose="rest"] .sprite { transform: translateY(calc(4.3% + 1px)) rotate(-1deg); }
 .wann.is-live .float { animation: float 4.5s var(--ease-inout) infinite; }
 @keyframes float { 50% { transform: translateY(-2px); } }
 .bubble { transition: opacity 220ms var(--ease-out); }

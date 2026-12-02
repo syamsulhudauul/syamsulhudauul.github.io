@@ -1,5 +1,5 @@
 {
-  "_source": "Wann: GOOGLEAI_MASTER 2026-12-01-enterprise-wann-poses (dist-package/characters/googleai-master), sprites/*.webp copied unchanged. Canvas 480x416, body axis x=240, hover-ring bottom y=398, so one CSS anchor serves every pose. Uul: GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses uul/*.webp (full sprites, 276x320, baseline 313), copied unchanged into static/art/enterprise/uul/. fallback:true marks a state with no real pose yet: block, approve, rest and present wait for image credits; until then the page uses the stand-in named in 'standIn' (plan 7.3). Zaff: the same umkm-counter-poses package, zaff/*-waist.webp copied unchanged (704x300 waist crops, subject centred, chin-anchored cheer). Zaff appears only on the cream contact card; think and greet exist in the package but are not used here.",
+  "_source": "Wann: GOOGLEAI_MASTER 2026-12-01-enterprise-wann-poses (dist-package/characters/googleai-master), sprites/*.webp copied unchanged; block, approve, rest and present are the Antigravity renders (assets/characters/antigravity/2026-12-01-enterprise-wann-poses), copied unchanged. inspect is still the CPU composite: its real render is blocked on image quota. Canvas 480x416, body axis x=240, hover-ring bottom y=398, so one CSS anchor serves every pose. Uul: GOOGLEAI_MASTER 2026-12-01-umkm-counter-poses uul/*.webp (full sprites, 276x320, baseline 313), copied unchanged into static/art/enterprise/uul/. fallback:true marks a state with no real pose yet (none left). Zaff cheer is zaff-cheer-ground and Zaff blinks, both Antigravity P0 (waist crops, copied unchanged). Zaff: the same umkm-counter-poses package, zaff/*-waist.webp copied unchanged (704x300 waist crops, subject centred, chin-anchored cheer). Zaff appears only on the cream contact card; think and greet exist in the package but are not used here.",
   "_package": "googleai-master/2026-12-01-enterprise-wann-poses; googleai-master/2026-12-01-umkm-counter-poses",
   "_canvas": {
     "wann": {
@@ -59,24 +59,20 @@
       "h": 192
     },
     "block": {
-      "src": "/static/art/enterprise/wann/wann-idle.webp",
-      "fallback": true,
-      "standIn": "idle + a small cream palm bar over the right glove (overlay) and a 2 deg lean"
+      "src": "/static/art/enterprise/wann/wann-block.webp",
+      "fallback": false
     },
     "approve": {
-      "src": "/static/art/enterprise/wann/wann-idle.webp",
-      "fallback": true,
-      "standIn": "idle + a 2 deg nod (CSS, 140 ms, returns)"
+      "src": "/static/art/enterprise/wann/wann-approve.webp",
+      "fallback": false
     },
     "rest": {
-      "src": "/static/art/enterprise/wann/wann-idle.webp",
-      "fallback": true,
-      "standIn": "idle + 1 deg tilt and 1 px settle (CSS)"
+      "src": "/static/art/enterprise/wann/wann-rest.webp",
+      "fallback": false
     },
     "present": {
-      "src": "/static/art/enterprise/wann/wann-idle.webp",
-      "fallback": true,
-      "standIn": "idle (not used on the page)"
+      "src": "/static/art/enterprise/wann/wann-present.webp",
+      "fallback": false
     }
   },
   "uul": {
@@ -115,11 +111,18 @@
       "fallback": false
     },
     "cheer": {
-      "src": "/static/art/enterprise/zaff/zaff-cheer-waist.webp",
+      "src": "/static/art/enterprise/zaff/zaff-cheer-ground-waist.webp",
       "w": 704,
       "h": 300,
       "fallback": false,
-      "note": "chin-anchored: swaps over idle on the same crop, never a different scale"
+      "note": "zaff-cheer-ground: feet and chin both on the idle anchors, so it swaps over idle on the same crop with no hop"
+    },
+    "blink": {
+      "src": "/static/art/enterprise/zaff/zaff-blink-waist.webp",
+      "w": 704,
+      "h": 300,
+      "fallback": false,
+      "note": "transparent closed-eye partner of idle (class X)"
     }
   }
 }

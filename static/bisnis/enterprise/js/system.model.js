@@ -44,7 +44,7 @@ export function traceSteps(variant) {
   ];
 }
 
-/** Which Wann pose each moment asks for (plan 6.4). block, approve and rest run on idle stand-ins until art exists. */
+/** Which Wann pose each moment asks for (plan 6.4). */
 export function mascotFor({ explode = 0, focus = null, step = null, variant = 'ok', done = false }) {
   if (step !== null) {
     const steps = traceSteps(variant);
